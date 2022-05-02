@@ -1,0 +1,43 @@
+package sk.momosilabs.accessdb.helper.persistence
+
+import org.springframework.jdbc.core.JdbcTemplate
+import org.springframework.jdbc.core.RowMapper
+import org.springframework.stereotype.Service
+import sk.momosilabs.accessdb.helper.entity.*
+import java.math.BigDecimal
+import java.math.RoundingMode
+import java.time.LocalDate
+
+@Service
+class GetUserDividers(
+        private val jdbcTemplate: JdbcTemplate,
+) {
+
+    fun retrieveAll(start: LocalDate, end: LocalDate): Collection<UserShareTo> {
+        val validityStart = start.format(msAccessDateFormatter)
+        val validityEnd = end.plusDays(1).format(msAccessDateFormatter)
+
+        return jdbcTemplate.query("""
+            SELECT Rozdelovace.id_rozdelovac AS id,
+              Rozdelovace.${USER_ID.f()} AS userId,
+              [Rozdelovace Doklady].${USER_SHARE_TO_ID.f()} AS shareToId,
+              [Rozdelovace Doklady].${PERCENTAGE_LIFE.f()} AS percentageLife,
+              [Rozdelovace Doklady].${PERCENTAGE_DEATH.f()} AS percentageDeath
+            FROM Rozdelovace
+              INNER JOIN [Rozdelovace Doklady] ON Rozdelovace.id_rozdelovac = [Rozdelovace Doklady].id_rozdelovac
+            WHERE (Rozdelovace.${VALIDITY_END.f()} IS NULL OR Rozdelovace.${VALIDITY_END.f()} >= $validityStart)
+             AND (Rozdelovace.${VALIDITY_START.f()} < $validityEnd);
+                    """.trimMargin(), RowMapper { rs, rowNum ->
+            return@RowMapper UserShareTo(
+                    id = rs.getLong("id"),
+                    userId = rs.getLong("userId"),
+                    shareToId = rs.getLong("shareToId"),
+                    sharePercentageLife = rs.getBigDecimal("percentageLife")
+                            .divide(BigDecimal.TEN, 2, RoundingMode.HALF_UP),
+                    sharePercentageDeath = rs.getBigDecimal("percentageDeath")
+                            .divide(BigDecimal.TEN, 2, RoundingMode.HALF_UP),
+            )
+        })
+    }
+
+}

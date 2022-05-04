@@ -4,24 +4,26 @@ import sk.momosilabs.accessdb.helper.entity.Agreement
 import java.math.BigDecimal
 
 data class UserNode(
-        val id: Long,
-        val firstName: String,
-        val lastName: String,
-        val level: Double,
+    val id: Long,
+    val firstName: String,
+    val lastName: String,
+    val level: Double,
 
         // structure
-        val treeDepth: Int,
-        val parent: UserNode? = null,
-        val children: MutableSet<UserNode> = mutableSetOf(),
+    val treeDepth: Int,
+    val parent: UserNode? = null,
+    val children: MutableSet<UserNode> = mutableSetOf(),
 
         // data for calculation
-        var agreementsLife: List<Agreement> = emptyList(),
-        var agreementsDeath: List<Agreement> = emptyList(),
+    var agreementsLife: List<Agreement> = emptyList(),
+    var agreementsDeath: List<Agreement> = emptyList(),
 
         // ranking fields
-        var personalRanking: BigDecimal = BigDecimal.ZERO,
-        var bonusFromChildren: BigDecimal = BigDecimal.ZERO,
-        var bonusFromChildrenCounter: Int = 0,
+    var personalRanking: BigDecimal = BigDecimal.ZERO,
+    var bonusFromChildrenLife: BigDecimal = BigDecimal.ZERO,
+    val bonusFromChildrenLifeAgreementIds: MutableList<Long> = mutableListOf(),
+    var bonusFromChildrenDeath: BigDecimal = BigDecimal.ZERO,
+    val bonusFromChildrenDeathAgreementIds: MutableList<Long> = mutableListOf(),
 ) {
     override fun equals(other: Any?) = other is UserNode && id == other.id
 
@@ -40,14 +42,16 @@ data class UserNode(
 
     fun isLeaf() = children.isEmpty()
 
-    fun getHierarchy(showAgreementsCount: Boolean = true): String = if (parent == null)
-        "ID=$id ($firstName $lastName)"
-    else
-        "${parent.getHierarchy(false)} -> ID=$id ($firstName $lastName, lvl=$level)".let {
-            if (showAgreementsCount) "$it, agreementsLife=${agreementsLife.size}, agreementsDeath=${agreementsDeath.size}, pointsLife=${getScoreSumLife()}, pointsDeath=${getScoreSumDeath()}" else it
-        }
+//    fun getHierarchy(showAgreementsCount: Boolean = true): String = if (parent == null)
+//        "ID=$id ($firstName $lastName)"
+//    else
+//        "${parent.getHierarchy(false)} -> ID=$id ($firstName $lastName, lvl=$level)".let {
+//            if (showAgreementsCount) "$it, agreementsLife=${agreementsLife.size}, agreementsDeath=${agreementsDeath.size}, pointsLife=${getScoreSumLife()}, pointsDeath=${getScoreSumDeath()}" else it
+//        }
 
-    fun getSortedListOfParentsWithMyself(): List<UserNode> =
+    fun getSortedListOfParents() = getSortedListOfParentsWithMyself().drop(1 /* drop first = ignore myself */)
+
+    private fun getSortedListOfParentsWithMyself(): List<UserNode> =
         if (parent == null)
             listOf(this)
         else

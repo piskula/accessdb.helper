@@ -9,6 +9,8 @@ import sk.momosilabs.accessdb.helper.persistence.GetAgreements
 import sk.momosilabs.accessdb.helper.persistence.GetUserDividers
 import sk.momosilabs.accessdb.helper.persistence.GetUserRelations
 import java.time.LocalDate
+import java.time.temporal.TemporalAdjusters.firstDayOfMonth
+import java.time.temporal.TemporalAdjusters.lastDayOfMonth
 
 @RestController
 class RankingController(
@@ -21,13 +23,22 @@ class RankingController(
         private val logger = LoggerFactory.getLogger(RankingController::class.java)
 
         private const val ROOT_ID = 31L
-        // TODO solve last day elements missing
-        private val start = LocalDate.of(2022, 1, 1)
-        private val end = LocalDate.of(2022, 2, 28)
+        private const val YEAR = 2022
+        private const val MONTH_START = 3
+        private const val MONTH_END = 3
+
+        private fun atStartOf(year: Int, month: Int): LocalDate {
+            return LocalDate.of(year, month, 1).with(firstDayOfMonth())
+        }
+        private fun atEndOf(year: Int, month: Int): LocalDate {
+            return LocalDate.of(year, month, 1).with(lastDayOfMonth())
+        }
     }
 
     override fun calculateRanking() {
         logger.info("calculateRanking triggered")
+        val start = atStartOf(YEAR, MONTH_START)
+        val end = atEndOf(YEAR, MONTH_END)
 
         val relationsByUserId = getUserRelations.retrieveAll().groupBy { it.adopter.id }
         val rootUser = buildTree(relationsByUserId, rootId = ROOT_ID)
@@ -35,7 +46,7 @@ class RankingController(
         val agreements = getAgreements.getBetween(start = start, end = end)
         fillDividersIntoAgreements(
                 agreements = agreements,
-                dividers = getUserDividers.retrieveAll(start.minusDays(1), end),
+                dividers = getUserDividers.retrieveAll(start, end),
         )
         val agreementsByUserId = agreements.groupBy { it.userId }
 
@@ -45,8 +56,7 @@ class RankingController(
         }
 
         // remove empty leaves (empty s.r.o. companies)
-        val leaves = allUsersCollection.filter { it.isLeaf() }
-        leaves.forEach { node ->
+        allUsersCollection.filter { it.isLeaf() }.forEach { node ->
             if (node.isEmpty()) {
                 node.deleteFromParent()
                 allUsersCollection.removeIf { it.id == node.id }
@@ -61,18 +71,10 @@ class RankingController(
             usersWithinThisLevel.forEach { user -> user.performCalculation() }
         }
 
-//        leaves.forEach { System.out.println(it.value.getHierarchy()) }
         logger.info("calculateRanking finished")
-
-        allUsersCollection.sortedBy { it.personalRanking }.asReversed()
-                .take(25)
-                .forEach { System.out.println(
-                        "${it.lastName} ${it.firstName} (ID ${it.id}),\n" +
-                                "    OV=${it.personalRanking}, SV=${it.bonusFromChildren} (${it.bonusFromChildrenCounter}),\n" +
-                                "    life=${it.getScoreSumLife()} (${it.agreementsLife.size})," +
-                                " death=${it.getScoreSumDeath()} (${it.agreementsDeath.size})"
-                ) }
+        allUsersCollection.printTopN(25)
     }
+
 
     private fun buildTree(relationsByUserId: Map<Long, List<UserRelation>>, rootId: Long) =
         buildTreeRecursively(
@@ -154,5 +156,16 @@ class RankingController(
 
     private fun UserNode.isEmpty() =
             children.isEmpty() && agreementsLife.isEmpty() && agreementsDeath.isEmpty() && parent != null
+
+    private fun List<UserNode>.printTopN(topN: Int) = sortedBy { it.personalRanking }.asReversed()
+        .take(topN)
+        .forEachIndexed { index, it -> System.out.println(
+            "${index + 1} ${it.lastName} ${it.firstName} (ID ${it.id}),\n" +
+                    "    OV=${it.personalRanking}, " +
+                    "life=${it.getScoreSumLife()} (${it.agreementsLife.size}), " +
+                    "death=${it.getScoreSumDeath()} (${it.agreementsDeath.size}),\n" +
+                    "      GroupLife=${it.bonusFromChildrenLife} (${it.bonusFromChildrenLifeAgreementIds.size}), " +
+                    "GroupDeath=${it.bonusFromChildrenDeath} (${it.bonusFromChildrenDeathAgreementIds.size}),"
+        ) }
 
 }

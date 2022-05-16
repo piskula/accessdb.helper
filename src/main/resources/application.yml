@@ -1,5 +1,0 @@
-spring:
-  datasource:
-    url: 'specify/accessdb/location'
-    password: 'pwd'
-    driver-class-name: net.ucanaccess.jdbc.UcanaccessDriver

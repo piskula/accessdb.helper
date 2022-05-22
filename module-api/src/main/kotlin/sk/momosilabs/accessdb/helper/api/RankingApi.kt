@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping
 interface RankingApi {
 
     companion object {
-        private const val ENDPOINT = "/ranking"
+        private const val ENDPOINT = "/api/ranking"
     }
 
     @ApiOperation("Perform calculation for given time period and returns result")

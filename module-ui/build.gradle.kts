@@ -1,0 +1,48 @@
+import com.github.gradle.node.npm.task.NpmTask
+import org.hidetake.gradle.swagger.generator.GenerateSwaggerCode
+
+plugins {
+  id("com.github.node-gradle.node") version "3.3.0"
+  id("org.hidetake.swagger.generator") version "2.19.2"
+}
+
+val apiProject = project(":module-api")
+
+dependencies {
+  compileOnly(apiProject)
+  swaggerCodegen("io.swagger.codegen.v3:swagger-codegen-cli:3.0.34")
+}
+
+swaggerSources {
+  create("frontendFromApi").apply {
+    setInputFile(file("${apiProject.buildDir}/swagger/${apiProject.name}.json"))
+    code(closureOf<GenerateSwaggerCode> {
+      language = "typescript-angular"
+      outputDir = file("${buildDir}/generated-sources/project-name")
+      templateDir = file("customSwaggerTemplate")
+    })
+  }
+}
+
+// extend cleanup also to angular build directory
+tasks.clean {
+    doFirst { delete("dist") }
+}
+
+val generationTask = tasks.findByPath("generateSwaggerCodeFrontendFromApi")!!
+
+generationTask.dependsOn += apiProject.tasks.findByPath("generateSwaggerDocumentation")
+
+tasks.npmInstall {
+  dependsOn(generationTask)
+}
+
+val npmBuild = tasks.create("npmBuild", NpmTask::class) {
+    args.set(listOf("run", "build"))
+    dependsOn(tasks.npmInstall)
+}
+
+// make swagger codegen and npm build part of build task
+tasks.build {
+    dependsOn(npmBuild)
+}

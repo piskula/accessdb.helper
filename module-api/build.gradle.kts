@@ -18,6 +18,7 @@ swagger {
         swaggerDirectory = "$buildDir/swagger"
         swaggerFileName = project.name
         info = infoExtension
+        attachSwaggerArtifact = true
     })
 }
 

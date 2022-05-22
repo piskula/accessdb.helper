@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="AccessDbHelperApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+    <option name="ACTIVE_PROFILES" />
+    <module name="accessdb.helper.module-server.main" />
+    <option name="SPRING_BOOT_MAIN_CLASS" value="sk.momosilabs.accessdb.helper.server.AccessDbHelperApplication" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

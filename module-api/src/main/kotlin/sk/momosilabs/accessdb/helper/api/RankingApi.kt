@@ -2,7 +2,11 @@ package sk.momosilabs.accessdb.helper.api
 
 import io.swagger.annotations.Api
 import io.swagger.annotations.ApiOperation
-import org.springframework.web.bind.annotation.GetMapping
+import org.springframework.http.MediaType
+import org.springframework.web.bind.annotation.PostMapping
+import org.springframework.web.bind.annotation.RequestBody
+import sk.momosilabs.accessdb.helper.api.dto.RankingInputDTO
+import sk.momosilabs.accessdb.helper.api.dto.RankingOutputDTO
 
 @Api("User Ranking Calculator")
 interface RankingApi {
@@ -12,7 +16,7 @@ interface RankingApi {
     }
 
     @ApiOperation("Perform calculation for given time period and returns result")
-    @GetMapping(ENDPOINT)
-    fun calculateRanking()
+    @PostMapping(ENDPOINT, consumes = [MediaType.APPLICATION_JSON_VALUE])
+    fun calculateRanking(@RequestBody input: RankingInputDTO): RankingOutputDTO
 
 }

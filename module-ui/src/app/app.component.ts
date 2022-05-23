@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { UserRankingCalculatorService } from '@cpm/api'
 
 @Component({
   selector: 'app-root',
@@ -10,9 +9,6 @@ export class AppComponent {
   title = 'module-ui';
 
   constructor(
-    // TODO remove this
-    private userRankingCalculatorService: UserRankingCalculatorService
   ) {
-    userRankingCalculatorService.calculateRanking().subscribe();
   }
 }

@@ -1,0 +1,76 @@
+<h2>Ranking</h2>
+<mat-card>
+
+    <mat-stepper [linear]="true" #stepper>
+        <mat-step [stepControl]="userSelectGroup">
+            <form [formGroup]="userSelectGroup" style="margin-top: 1rem">
+                <ng-template matStepLabel>Please, select user</ng-template>
+                <mat-form-field appearance="fill">
+                    <mat-label>User Identifier</mat-label>
+                    <input matInput placeholder="31" formControlName="userId" required>
+                </mat-form-field>
+                <div>
+                    <button mat-mini-fab color="primary" matStepperNext>
+                        <mat-icon>chevron_right</mat-icon>
+                    </button>
+                </div>
+            </form>
+        </mat-step>
+
+        <mat-step [stepControl]="dateRangeGroup" label="Select date range">
+            <form [formGroup]="dateRangeGroup" style="margin-top: 1rem">
+                <mat-form-field appearance="fill" style="margin-right: 1rem">
+                    <mat-label>Month From</mat-label>
+                    <input matInput [matDatepicker]="dpFrom" formControlName="dateFrom">
+                    <mat-hint>MM.YYYY</mat-hint>
+                    <mat-datepicker-toggle matSuffix [for]="dpFrom"></mat-datepicker-toggle>
+                    <mat-datepicker #dpFrom
+                                    startView="year"
+                                    (monthSelected)="setMonthAndYear($event, dpFrom, true)"
+                                    panelClass="example-month-picker">
+                    </mat-datepicker>
+                </mat-form-field>
+
+                <mat-form-field appearance="fill">
+                    <mat-label>Month Until</mat-label>
+                    <input matInput [matDatepicker]="dpTo" formControlName="dateTo">
+                    <mat-hint>MM.YYYY</mat-hint>
+                    <mat-datepicker-toggle matSuffix [for]="dpTo"></mat-datepicker-toggle>
+                    <mat-datepicker #dpTo
+                                    startView="year"
+                                    (monthSelected)="setMonthAndYear($event, dpTo, false)"
+                                    panelClass="example-month-picker">
+                    </mat-datepicker>
+                </mat-form-field>
+
+                <div style="margin: 1rem 0">
+                    <button
+                            mat-raised-button
+                            (click)="performCalculation()"
+                            [disabled]="!dateFrom().valid || !dateTo().valid">
+                        Retrieve ranking
+                    </button>
+                </div>
+
+                <div>
+                    <button mat-mini-fab matStepperPrevious style="margin-right: 1rem">
+                        <mat-icon>chevron_left</mat-icon>
+                    </button>
+                    <button mat-mini-fab color="primary" matStepperNext>
+                        <mat-icon>chevron_right</mat-icon>
+                    </button>
+                </div>
+            </form>
+        </mat-step>
+        <mat-step>
+            <ng-template matStepLabel>Ranking for selected user</ng-template>
+            <p>Here you go:</p>
+            <pre>{{ result | json }}</pre>
+            <div>
+                <button mat-button matStepperPrevious>Back</button>
+                <button mat-button (click)="reset()">Reset</button>
+            </div>
+        </mat-step>
+    </mat-stepper>
+
+</mat-card>

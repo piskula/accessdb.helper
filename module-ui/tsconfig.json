@@ -26,7 +26,8 @@
       "@cpm/api": [
         "build/generated-sources/project-name/index.ts"
       ]
-    }
+    },
+    "strictPropertyInitialization": false,
   },
   "include": [
     "build/generated-sources/**/*.ts"

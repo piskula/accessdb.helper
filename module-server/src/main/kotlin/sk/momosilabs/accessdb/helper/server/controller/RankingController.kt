@@ -3,6 +3,9 @@ package sk.momosilabs.accessdb.helper.server.controller
 import org.slf4j.LoggerFactory
 import org.springframework.web.bind.annotation.RestController
 import sk.momosilabs.accessdb.helper.api.RankingApi
+import sk.momosilabs.accessdb.helper.api.dto.RankingInputDTO
+import sk.momosilabs.accessdb.helper.api.dto.RankingOutputDTO
+import sk.momosilabs.accessdb.helper.api.dto.UserWithRankingDTO
 import sk.momosilabs.accessdb.helper.server.entity.*
 import sk.momosilabs.accessdb.helper.server.model.UserNode
 import sk.momosilabs.accessdb.helper.server.persistence.GetAgreements
@@ -35,7 +38,7 @@ class RankingController(
         }
     }
 
-    override fun calculateRanking() {
+    override fun calculateRanking(input: RankingInputDTO): RankingOutputDTO {
         logger.info("calculateRanking triggered")
         val start = atStartOf(YEAR, MONTH_START)
         val end = atEndOf(YEAR, MONTH_END)
@@ -73,6 +76,19 @@ class RankingController(
 
         logger.info("calculateRanking finished")
         allUsersCollection.printTopN(25)
+
+        return RankingOutputDTO(
+            rankingList = allUsersCollection.sortedBy { it.personalRanking }.asReversed().map {
+                UserWithRankingDTO(
+                    userId = it.id,
+                    userFirstName = it.firstName,
+                    userLastName = it.lastName,
+                    personalRanking = it.personalRanking,
+                    bonusFromChildrenLife = it.bonusFromChildrenLife,
+                    bonusFromChildrenDeath = it.bonusFromChildrenDeath,
+                )
+            },
+        )
     }
 
 

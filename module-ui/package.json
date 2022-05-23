@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "serve:local": "ng serve --proxy-config proxy-conf.local.json",
-    "build": "ng build --prod",
+    "build": "ng build",
     "lint": "ng lint",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"

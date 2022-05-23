@@ -2,8 +2,11 @@ plugins {
     id("org.springframework.boot") version "2.6.3"
 }
 
+val uiProject = project(":module-ui")
+
 dependencies {
     implementation(project(":module-api"))
+    implementation(uiProject) /* because of putting static sources into jar, can be removed */
 
     implementation("org.springframework.boot:spring-boot-starter-jdbc")
     implementation("org.springframework.boot:spring-boot-starter-web")
@@ -16,4 +19,21 @@ dependencies {
     implementation("org.springdoc:springdoc-openapi-ui:1.6.8")
 
     testImplementation("org.springframework.boot:spring-boot-starter-test")
+}
+
+val frontendDestination = "src/main/resources/static"
+// extend cleanup also to angular build directory
+tasks.clean {
+    doFirst { delete(frontendDestination) }
+}
+
+val copyFrontend = tasks.create("copyFrontend", Copy::class) {
+    from("${uiProject.buildDir}/generated-resources/static")
+    into(frontendDestination)
+}
+
+copyFrontend.dependsOn += tasks.getByPath(":module-ui:npmBuild")
+
+tasks.processResources {
+    dependsOn(copyFrontend)
 }

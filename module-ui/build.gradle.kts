@@ -6,11 +6,15 @@ plugins {
   id("org.hidetake.swagger.generator") version "2.19.2"
 }
 
+val buildFrontendBundle = configurations.create("build-frontend-bundle")
+
 val apiProject = project(":module-api")
 
 dependencies {
   compileOnly(apiProject)
   swaggerCodegen("io.swagger.codegen.v3:swagger-codegen-cli:3.0.34")
+
+  buildFrontendBundle(files(npmBuild))
 }
 
 swaggerSources {
@@ -22,11 +26,6 @@ swaggerSources {
       templateDir = file("customSwaggerTemplate")
     })
   }
-}
-
-// extend cleanup also to angular build directory
-tasks.clean {
-    doFirst { delete("dist") }
 }
 
 val generationTask = tasks.findByPath("generateSwaggerCodeFrontendFromApi")!!

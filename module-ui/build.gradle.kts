@@ -6,6 +6,11 @@ plugins {
   id("org.hidetake.swagger.generator") version "2.19.2"
 }
 
+// to make build on non-dev machines easier, use bundled Node
+node {
+    download.set(true)
+}
+
 val buildFrontendBundle = configurations.create("build-frontend-bundle")
 
 val apiProject = project(":module-api")

@@ -5,15 +5,11 @@ import org.springframework.web.bind.annotation.RestController
 import sk.momosilabs.accessdb.helper.api.RankingApi
 import sk.momosilabs.accessdb.helper.api.dto.RankingInputDTO
 import sk.momosilabs.accessdb.helper.api.dto.RankingOutputDTO
-import sk.momosilabs.accessdb.helper.api.dto.UserWithRankingDTO
 import sk.momosilabs.accessdb.helper.server.entity.*
 import sk.momosilabs.accessdb.helper.server.model.UserNode
 import sk.momosilabs.accessdb.helper.server.persistence.GetAgreements
 import sk.momosilabs.accessdb.helper.server.persistence.GetUserDividers
 import sk.momosilabs.accessdb.helper.server.persistence.GetUserRelations
-import java.time.LocalDate
-import java.time.temporal.TemporalAdjusters.firstDayOfMonth
-import java.time.temporal.TemporalAdjusters.lastDayOfMonth
 
 @RestController
 class RankingController(
@@ -24,32 +20,18 @@ class RankingController(
 
     companion object {
         private val logger = LoggerFactory.getLogger(RankingController::class.java)
-
-        private const val ROOT_ID = 31L
-        private const val YEAR = 2022
-        private const val MONTH_START = 3
-        private const val MONTH_END = 3
-
-        private fun atStartOf(year: Int, month: Int): LocalDate {
-            return LocalDate.of(year, month, 1).with(firstDayOfMonth())
-        }
-        private fun atEndOf(year: Int, month: Int): LocalDate {
-            return LocalDate.of(year, month, 1).with(lastDayOfMonth())
-        }
     }
 
     override fun calculateRanking(input: RankingInputDTO): RankingOutputDTO {
         logger.info("calculateRanking triggered")
-        val start = atStartOf(YEAR, MONTH_START)
-        val end = atEndOf(YEAR, MONTH_END)
 
         val relationsByUserId = getUserRelations.retrieveAll().groupBy { it.adopter.id }
-        val rootUser = buildTree(relationsByUserId, rootId = ROOT_ID)
+        val rootUser = buildTree(relationsByUserId, rootId = input.userId)
 
-        val agreements = getAgreements.getBetween(start = start, end = end)
+        val agreements = getAgreements.getBetween(start = input.startDate, end = input.endDate)
         fillDividersIntoAgreements(
                 agreements = agreements,
-                dividers = getUserDividers.retrieveAll(start, end),
+                dividers = getUserDividers.retrieveAll(input.startDate, input.endDate),
         )
         val agreementsByUserId = agreements.groupBy { it.userId }
 
@@ -75,20 +57,7 @@ class RankingController(
         }
 
         logger.info("calculateRanking finished")
-        allUsersCollection.printTopN(25)
-
-        return RankingOutputDTO(
-            rankingList = allUsersCollection.sortedBy { it.personalRanking }.asReversed().map {
-                UserWithRankingDTO(
-                    userId = it.id,
-                    userFirstName = it.firstName,
-                    userLastName = it.lastName,
-                    personalRanking = it.personalRanking,
-                    bonusFromChildrenLife = it.bonusFromChildrenLife,
-                    bonusFromChildrenDeath = it.bonusFromChildrenDeath,
-                )
-            },
-        )
+        return allUsersCollection.sortedBy { it.personalRanking }.asReversed().toDto()
     }
 
 
@@ -172,16 +141,5 @@ class RankingController(
 
     private fun UserNode.isEmpty() =
             children.isEmpty() && agreementsLife.isEmpty() && agreementsDeath.isEmpty() && parent != null
-
-    private fun List<UserNode>.printTopN(topN: Int) = sortedBy { it.personalRanking }.asReversed()
-        .take(topN)
-        .forEachIndexed { index, it -> System.out.println(
-            "${index + 1} ${it.lastName} ${it.firstName} (ID ${it.id}),\n" +
-                    "    OV=${it.personalRanking}, " +
-                    "life=${it.getScoreSumLife()} (${it.agreementsLife.size}), " +
-                    "death=${it.getScoreSumDeath()} (${it.agreementsDeath.size}),\n" +
-                    "      GroupLife=${it.bonusFromChildrenLife} (${it.bonusFromChildrenLifeAgreementIds.size}), " +
-                    "GroupDeath=${it.bonusFromChildrenDeath} (${it.bonusFromChildrenDeathAgreementIds.size}),"
-        ) }
 
 }

@@ -12,6 +12,7 @@ import { MatDatepickerModule } from "@angular/material/datepicker";
 import { MatIconModule } from "@angular/material/icon";
 import { MatSelectModule } from "@angular/material/select";
 import { MatTableModule } from "@angular/material/table";
+import { MatAutocompleteModule } from "@angular/material/autocomplete";
 import { MomentDateAdapter, MAT_MOMENT_DATE_ADAPTER_OPTIONS } from "@angular/material-moment-adapter";
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from "@angular/material/core";
 
@@ -52,6 +53,7 @@ export const MY_FORMATS = {
     MatIconModule,
     MatSelectModule,
     MatTableModule,
+    MatAutocompleteModule,
   ],
   providers: [
     {

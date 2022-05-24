@@ -10,14 +10,23 @@
                 <ng-template matStepLabel>Please, select user</ng-template>
                 <mat-form-field appearance="fill">
                     <mat-label>User Identifier</mat-label>
-                    <mat-select formControlName="userId" required>
-                        <mat-option *ngFor="let user of users" [value]="user.id">
+
+                    <input type="text"
+                           placeholder="Pick one"
+                           aria-label="Number"
+                           matInput
+                           [formControl]="userFilter"
+                           [matAutocomplete]="auto">
+                    <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayUserFn">
+                        <mat-option *ngFor="let user of filteredUsers | async" [value]="user">
                             {{ user.firstName }} {{ user.lastName }}
                         </mat-option>
-                    </mat-select>
+                    </mat-autocomplete>
+                    <mat-hint *ngIf="userId.valid">User ID: [{{ userId.value }}]</mat-hint>
                 </mat-form-field>
+
                 <div>
-                    <button mat-mini-fab color="primary" matStepperNext>
+                    <button mat-mini-fab color="primary" matStepperNext [disabled]="!userSelectGroup.valid">
                         <mat-icon>chevron_right</mat-icon>
                     </button>
                 </div>
@@ -30,7 +39,6 @@
                 <mat-form-field appearance="fill" class="mr-5">
                     <mat-label>Month From</mat-label>
                     <input matInput [matDatepicker]="dpFrom" formControlName="dateFrom">
-                    <mat-hint>MM.YYYY</mat-hint>
                     <mat-datepicker-toggle matSuffix [for]="dpFrom"></mat-datepicker-toggle>
                     <mat-datepicker #dpFrom
                                     startView="year"
@@ -42,7 +50,6 @@
                 <mat-form-field appearance="fill">
                     <mat-label>Month Until</mat-label>
                     <input matInput [matDatepicker]="dpTo" formControlName="dateTo">
-                    <mat-hint>MM.YYYY</mat-hint>
                     <mat-datepicker-toggle matSuffix [for]="dpTo"></mat-datepicker-toggle>
                     <mat-datepicker #dpTo
                                     startView="year"
@@ -55,7 +62,7 @@
                     <button mat-mini-fab matStepperPrevious class="mr-5">
                         <mat-icon>chevron_left</mat-icon>
                     </button>
-                    <button mat-mini-fab color="primary" matStepperNext [disabled]="loadingResults || !dateFrom().valid || !dateTo().valid" (click)="performCalculation()">
+                    <button mat-mini-fab color="primary" matStepperNext [disabled]="loadingResults || !dateFrom.valid || !dateTo.valid" (click)="performCalculation()">
                         <mat-icon>{{ loadingResults ? 'timelapse' : 'chevron_right' }}</mat-icon>
                     </button>
                 </div>

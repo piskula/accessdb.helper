@@ -2,11 +2,11 @@ import { Component, ViewChild} from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from "@angular/forms";
 import { MatDatepicker } from "@angular/material/datepicker";
 import { MatStepper } from "@angular/material/stepper";
+import { finalize, map, Observable, startWith, take, tap } from "rxjs";
 import { RankingOutputDTO, UserManagementService, UserRankingCalculatorService, UserSimpleDTO } from '@cpm/api'
 
 import * as _moment from 'moment';
 import { Moment } from 'moment';
-import { finalize, take } from "rxjs";
 const moment = _moment;
 
 @Component({
@@ -19,6 +19,8 @@ export class RankingPageComponent {
 
   loadingUsers = false;
   users: UserSimpleDTO[] = [];
+  userFilter = new FormControl();
+  filteredUsers: Observable<UserSimpleDTO[]>;
 
   loadingResults = false;
   result: RankingOutputDTO | null = null;
@@ -35,16 +37,39 @@ export class RankingPageComponent {
 
   ngOnInit() {
     this.resetForms();
+    this.loadUsers();
+    this.registerUserSearchPipe();
+  }
+
+  private loadUsers() {
     this.loadingUsers = true;
     this.userManagementService.listAllSimple()
       .pipe(
         take(1),
         finalize(() => this.loadingUsers = false),
       )
-      .subscribe(res => this.users = res);
+      .subscribe(res => {
+        this.users = res;
+      });
+  }
+
+  private registerUserSearchPipe() {
+    this.filteredUsers = this.userFilter.valueChanges.pipe(
+      // TODO until destroyed
+      startWith(''),
+      tap(value => {
+        if (typeof value !== 'string') {
+          this.userId.setValue(value?.id);
+        } else {
+          this.userId.setValue(null);
+        }
+      }),
+      map(value => (typeof value === 'string') ? this._userSearch(value) : []),
+    );
   }
 
   private resetForms() {
+    this.userFilter.setValue('');
     this.userSelectGroup = this.formBuilder.group({
       userId: ['', Validators.required],
     });
@@ -55,8 +80,24 @@ export class RankingPageComponent {
     });
   }
 
+  get userId(): FormControl {
+    return this.userSelectGroup.get('userId') as FormControl;
+  }
+
+  private _userSearch(key: string): UserSimpleDTO[] {
+    const filterValue = key.toLowerCase();
+    return this.users.filter(user =>
+      `${user.firstName} ${user.lastName}`!.toLowerCase().startsWith(filterValue) ||
+      `${user.lastName} ${user.firstName}`!.toLowerCase().startsWith(filterValue)
+    );
+  }
+
+  displayUserFn(user: UserSimpleDTO): string {
+    return user ? (user?.firstName + ' ' + user?.lastName) : '';
+  }
+
   setMonthAndYear(normalizedMonthAndYear: Moment, datepicker: MatDatepicker<Moment>, isFrom: boolean) {
-    const ctrl =  isFrom ? this.dateFrom() : this.dateTo()
+    const ctrl =  isFrom ? this.dateFrom : this.dateTo
     const ctrlValue = ctrl.value;
     ctrlValue.month(normalizedMonthAndYear.month());
     ctrlValue.year(normalizedMonthAndYear.year());
@@ -64,12 +105,12 @@ export class RankingPageComponent {
     datepicker.close();
   }
 
-  dateFrom(): FormControl {
+  get dateFrom(): FormControl {
     // @ts-ignore
     return this.dateRangeGroup.get('dateFrom');
   }
 
-  dateTo(): FormControl {
+  get dateTo(): FormControl {
     // @ts-ignore
     return this.dateRangeGroup.get('dateTo');
   }
@@ -80,12 +121,12 @@ export class RankingPageComponent {
     // @ts-ignore
     this.dateRangeGroup.get('hasSuccessfulResult').setValue(false);
 
-    if (this.dateFrom().valid && this.dateTo().valid && this.userSelectGroup.valid) {
+    if (this.dateFrom.valid && this.dateTo.valid && this.userSelectGroup.valid) {
       this.userRankingCalculatorService.calculateRanking({
         // @ts-ignore
         userId: this.userSelectGroup.get('userId').value,
-        startDate: this.dateFrom().value.format('YYYY-MM-DD'),
-        endDate: this.dateTo().value.format('YYYY-MM-DD'),
+        startDate: this.dateFrom.value.format('YYYY-MM-DD'),
+        endDate: this.dateTo.value.format('YYYY-MM-DD'),
       }).pipe(
         take(1),
         finalize(() => this.loadingResults = false),

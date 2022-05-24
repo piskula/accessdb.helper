@@ -5,8 +5,8 @@ import io.swagger.annotations.ApiOperation
 import org.springframework.http.MediaType
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestBody
-import sk.momosilabs.accessdb.helper.api.dto.RankingInputDTO
-import sk.momosilabs.accessdb.helper.api.dto.RankingOutputDTO
+import sk.momosilabs.accessdb.helper.api.dto.ranking.RankingInputDTO
+import sk.momosilabs.accessdb.helper.api.dto.ranking.RankingOutputDTO
 
 @Api("User Ranking Calculator")
 interface RankingApi {

@@ -1,4 +1,4 @@
-package sk.momosilabs.accessdb.helper.server.controller
+package sk.momosilabs.accessdb.helper.server.controller.ranking
 
 import sk.momosilabs.accessdb.helper.server.entity.Agreement
 import sk.momosilabs.accessdb.helper.server.model.UserNode

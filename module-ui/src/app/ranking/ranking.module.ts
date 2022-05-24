@@ -10,10 +10,13 @@ import { MatInputModule } from "@angular/material/input";
 import { MatCardModule } from "@angular/material/card";
 import { MatDatepickerModule } from "@angular/material/datepicker";
 import { MatIconModule } from "@angular/material/icon";
+import { MatSelectModule } from "@angular/material/select";
+import { MatTableModule } from "@angular/material/table";
 import { MomentDateAdapter, MAT_MOMENT_DATE_ADAPTER_OPTIONS } from "@angular/material-moment-adapter";
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from "@angular/material/core";
 
 import { RankingPageComponent } from "./ranking-page/ranking-page.component";
+import { RankingListComponent } from "./ranking-page/ranking-list/ranking-list.component";
 import { routes } from './ranking-routing.module';
 
 export const MY_FORMATS = {
@@ -31,6 +34,7 @@ export const MY_FORMATS = {
 @NgModule({
   declarations: [
     RankingPageComponent,
+    RankingListComponent,
   ],
   imports: [
     FormsModule,
@@ -46,6 +50,8 @@ export const MY_FORMATS = {
     MatCardModule,
     MatDatepickerModule,
     MatIconModule,
+    MatSelectModule,
+    MatTableModule,
   ],
   providers: [
     {

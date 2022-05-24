@@ -1,4 +1,4 @@
-package sk.momosilabs.accessdb.helper.api.dto
+package sk.momosilabs.accessdb.helper.api.dto.ranking
 
 import java.math.BigDecimal
 

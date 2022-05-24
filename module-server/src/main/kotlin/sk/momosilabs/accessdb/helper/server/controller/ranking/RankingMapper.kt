@@ -1,7 +1,7 @@
-package sk.momosilabs.accessdb.helper.server.controller
+package sk.momosilabs.accessdb.helper.server.controller.ranking
 
-import sk.momosilabs.accessdb.helper.api.dto.RankingOutputDTO
-import sk.momosilabs.accessdb.helper.api.dto.UserWithRankingDTO
+import sk.momosilabs.accessdb.helper.api.dto.ranking.RankingOutputDTO
+import sk.momosilabs.accessdb.helper.api.dto.ranking.UserWithRankingDTO
 import sk.momosilabs.accessdb.helper.server.model.UserNode
 
 fun List<UserNode>.toDto() = RankingOutputDTO(

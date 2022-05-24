@@ -1,10 +1,10 @@
-package sk.momosilabs.accessdb.helper.server.controller
+package sk.momosilabs.accessdb.helper.server.controller.ranking
 
 import org.slf4j.LoggerFactory
 import org.springframework.web.bind.annotation.RestController
 import sk.momosilabs.accessdb.helper.api.RankingApi
-import sk.momosilabs.accessdb.helper.api.dto.RankingInputDTO
-import sk.momosilabs.accessdb.helper.api.dto.RankingOutputDTO
+import sk.momosilabs.accessdb.helper.api.dto.ranking.RankingInputDTO
+import sk.momosilabs.accessdb.helper.api.dto.ranking.RankingOutputDTO
 import sk.momosilabs.accessdb.helper.server.entity.*
 import sk.momosilabs.accessdb.helper.server.model.UserNode
 import sk.momosilabs.accessdb.helper.server.persistence.GetAgreements

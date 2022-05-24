@@ -7,6 +7,7 @@ plugins {
 }
 
 swagger {
+    // TODO solve missing required in swagger.yml causing all fields being optional in *.ts
     apiSource(closureOf<ApiSourceExtension> {
         val infoExtension = InfoExtension(project)
         infoExtension.title = project.name

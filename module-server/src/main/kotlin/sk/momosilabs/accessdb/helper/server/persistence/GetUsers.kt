@@ -17,12 +17,15 @@ class GetUsers(
               Doklady.${FIRST_NAME.f()} AS firstName,
               Doklady.${LAST_NAME.f()} AS lastName
             FROM Doklady
-            ORDER BY Doklady.${LAST_NAME.f()};
+            WHERE Doklady.[id_ziskatel] IS NOT NULL
+            ORDER BY Doklady.${USER_ID.f()}!=31, Doklady.${LAST_NAME.f()}, Doklady.${FIRST_NAME.f()};
                     """.trimMargin(), RowMapper { rs, _ ->
+            val firstName = rs.getString("firstName")
             return@RowMapper UserSimple(
                     id = rs.getLong("id"),
-                    firstName = rs.getString("firstName"),
+                    firstName = firstName,
                     lastName = rs.getString("lastName"),
+                    isCompany = firstName in setOf("s.r.o.", "spol. s r.o.", "a.s.", "Inc."),
             )
         })
     }

@@ -8,5 +8,6 @@ fun Collection<UserSimple>.toDto() = map {
         id = it.id,
         firstName = it.firstName,
         lastName = it.lastName,
+        company = it.isCompany,
     )
 }

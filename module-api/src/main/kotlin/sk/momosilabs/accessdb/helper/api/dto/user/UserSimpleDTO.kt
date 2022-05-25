@@ -4,4 +4,5 @@ data class UserSimpleDTO(
     val id: Long,
     val firstName: String,
     val lastName: String,
+    val company: Boolean,
 )

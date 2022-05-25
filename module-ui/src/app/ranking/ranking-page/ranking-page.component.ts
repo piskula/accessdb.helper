@@ -89,7 +89,7 @@ export class RankingPageComponent {
     return this.users.filter(user =>
       `${user.firstName} ${user.lastName}`!.toLowerCase().startsWith(filterValue) ||
       `${user.lastName} ${user.firstName}`!.toLowerCase().startsWith(filterValue)
-    );
+    ).slice(0, 20);
   }
 
   displayUserFn(user: UserSimpleDTO): string {

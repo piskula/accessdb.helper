@@ -48,7 +48,7 @@ export class RankingPageComponent {
         take(1),
         finalize(() => this.loadingUsers = false),
       )
-      .subscribe(res => {
+      .subscribe((res: UserSimpleDTO[]) => {
         this.users = res;
       });
   }
@@ -106,34 +106,29 @@ export class RankingPageComponent {
   }
 
   get dateFrom(): FormControl {
-    // @ts-ignore
-    return this.dateRangeGroup.get('dateFrom');
+    return (this.dateRangeGroup.get('dateFrom')) as FormControl;
   }
 
   get dateTo(): FormControl {
-    // @ts-ignore
-    return this.dateRangeGroup.get('dateTo');
+    return (this.dateRangeGroup.get('dateTo')) as FormControl;
   }
 
   performCalculation() {
     this.result = null;
     this.loadingResults = true;
-    // @ts-ignore
-    this.dateRangeGroup.get('hasSuccessfulResult').setValue(false);
+    this.dateRangeGroup.get('hasSuccessfulResult')!.setValue(false);
 
     if (this.dateFrom.valid && this.dateTo.valid && this.userSelectGroup.valid) {
       this.userRankingCalculatorService.calculateRanking({
-        // @ts-ignore
-        userId: this.userSelectGroup.get('userId').value,
+        userId: this.userSelectGroup.get('userId')!.value,
         startDate: this.dateFrom.value.format('YYYY-MM-DD'),
         endDate: this.dateTo.value.format('YYYY-MM-DD'),
       }).pipe(
         take(1),
         finalize(() => this.loadingResults = false),
-      ).subscribe(res => {
+      ).subscribe((res: RankingOutputDTO) => {
         this.result = res;
-        // @ts-ignore
-        this.dateRangeGroup.get('hasSuccessfulResult').setValue(true);
+        this.dateRangeGroup.get('hasSuccessfulResult')!.setValue(true);
         this.stepper.next();
       });
     }

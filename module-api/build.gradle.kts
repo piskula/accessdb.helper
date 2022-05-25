@@ -3,11 +3,12 @@ import com.benjaminsproule.swagger.gradleplugin.model.InfoExtension
 
 plugins {
     id("org.springframework.boot") version "2.6.3" apply false
+    // TODO from 1.0.8 required flags are broken https://github.com/gigaSproule/swagger-gradle-plugin/issues/186 but if
+    // lowered to 1.0.8 fasterxml lib is failing build
     id("com.benjaminsproule.swagger") version "1.0.14"
 }
 
 swagger {
-    // TODO solve missing required in swagger.yml causing all fields being optional in *.ts
     apiSource(closureOf<ApiSourceExtension> {
         val infoExtension = InfoExtension(project)
         infoExtension.title = project.name

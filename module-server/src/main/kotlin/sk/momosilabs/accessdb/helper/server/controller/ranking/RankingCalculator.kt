@@ -28,10 +28,10 @@ private fun List<Agreement>.propagateTo(parentsById: Map<Long, UserNode>, propFu
 
 private fun UserNode.propagateLifeBonus(agreement: Agreement) {
     bonusFromChildrenLife += agreement.score
-    bonusFromChildrenLifeAgreementIds.add(agreement.id)
+    bonusFromChildrenLifeAgreements.add(agreement)
 }
 
 private fun UserNode.propagateDeathBonus(agreement: Agreement) {
     bonusFromChildrenDeath += agreement.score
-    bonusFromChildrenDeathAgreementIds.add(agreement.id)
+    bonusFromChildrenDeathAgreements.add(agreement)
 }

@@ -13,6 +13,10 @@ fun List<UserNode>.toDto() = RankingOutputDTO(
             personalRanking = it.personalRanking,
             bonusFromChildrenLife = it.bonusFromChildrenLife,
             bonusFromChildrenDeath = it.bonusFromChildrenDeath,
+            agreementsLifeAmount = it.agreementsLife.size,
+            agreementsDeathAmount = it.agreementsDeath.size,
+            bonusAgreementsLifeAmount = it.bonusFromChildrenLifeAgreements.size,
+            bonusAgreementsDeathAmount = it.bonusFromChildrenDeathAgreements.size,
         )
     }
 )

@@ -1,6 +1,7 @@
 package sk.momosilabs.accessdb.helper.server.entity
 
 import java.math.BigDecimal
+import java.time.LocalDate
 
 const val SCORE = "Pocet jednotiek"
 const val REGISTRATION_DATE = "Dátum zapísania do DB"
@@ -13,6 +14,7 @@ data class Agreement(
     val isLife: Boolean,
     val userId: Long,
     val dividerId: Long,
+    val dateOfAgreement: LocalDate,
     var shareTo: Collection<AgreementShare>,
 ) {
     fun isDeath() = !isLife

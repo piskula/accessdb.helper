@@ -22,6 +22,7 @@ class GetAgreements(
               Zmluvy.${SCORE.f()} AS score,
               Zmluvy.${REGISTRATION_DATE.f()} AS timestamp,
               Zmluvy.id_rozdelovac AS dividerId,
+              Zmluvy.${REGISTRATION_DATE.f()} AS dateOfAgreement,
               Produkty.${IS_DEATH.f()} AS isDeath
             FROM Produkty
               INNER JOIN Zmluvy ON Produkty.id_produkt = Zmluvy.id_produkt
@@ -33,6 +34,7 @@ class GetAgreements(
                     isLife = !rs.getBoolean("isDeath"),
                     userId = rs.getLong("userId"),
                     dividerId = rs.getLong("dividerId"),
+                    dateOfAgreement = rs.getTimestamp("dateOfAgreement").toLocalDateTime().toLocalDate(),
                     shareTo = emptyList(),
             )
         })

@@ -21,9 +21,9 @@ data class UserNode(
         // ranking fields
     var personalRanking: BigDecimal = BigDecimal.ZERO,
     var bonusFromChildrenLife: BigDecimal = BigDecimal.ZERO,
-    val bonusFromChildrenLifeAgreementIds: MutableList<Long> = mutableListOf(),
+    val bonusFromChildrenLifeAgreements: MutableList<Agreement> = mutableListOf(),
     var bonusFromChildrenDeath: BigDecimal = BigDecimal.ZERO,
-    val bonusFromChildrenDeathAgreementIds: MutableList<Long> = mutableListOf(),
+    val bonusFromChildrenDeathAgreements: MutableList<Agreement> = mutableListOf(),
 ) {
     override fun equals(other: Any?) = other is UserNode && id == other.id
 

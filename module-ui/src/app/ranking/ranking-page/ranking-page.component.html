@@ -22,13 +22,13 @@
                             <ng-container *ngIf="user.id === 31">
                                 <mat-optgroup label="Favorites">
                                     <mat-option [value]="user">
-                                        <mat-icon>{{ user.company ? 'factory' : 'person' }}</mat-icon>{{ user.lastName }} {{ user.firstName }}
+                                        <app-user-display [user]="user"></app-user-display>
                                     </mat-option>
                                 </mat-optgroup>
                             </ng-container>
 
                             <mat-option *ngIf="user.id !== 31" [value]="user">
-                                <mat-icon>{{ user.company ? 'factory' : 'person' }}</mat-icon>{{ user.lastName }} {{ user.firstName }}
+                                <app-user-display [user]="user"></app-user-display>
                             </mat-option>
                         </ng-container>
                     </mat-autocomplete>

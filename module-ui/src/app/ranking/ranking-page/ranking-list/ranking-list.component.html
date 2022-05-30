@@ -2,22 +2,39 @@
 
     <ng-container matColumnDef="name">
         <mat-header-cell *matHeaderCellDef>Name</mat-header-cell>
-        <mat-cell *matCellDef="let element">{{ element.userLastName }} {{ element.userFirstName }}</mat-cell>
+        <mat-cell *matCellDef="let element">
+            <app-user-display [user]="toUserSimple(element)"></app-user-display>
+        </mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="personalRanking">
         <mat-header-cell *matHeaderCellDef class="justify-end">Personal ranking</mat-header-cell>
-        <mat-cell *matCellDef="let element" class="justify-end">{{ element.personalRanking | number: '1.1-1' }}</mat-cell>
+        <mat-cell *matCellDef="let element" class="justify-end">
+            <span matTooltipClass="ranking-tooltip" matTooltipPosition="left"
+                  [matTooltip]="'Agreements: ' + (element.agreementsLifeAmount + element.agreementsDeathAmount) + '\nLife: ' + element.agreementsLifeAmount + '\nDeath: ' + element.agreementsDeathAmount">
+                {{ element.personalRanking | number: '1.1-1' }}
+            </span>
+        </mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="bonusFromChildrenLife">
         <mat-header-cell *matHeaderCellDef class="justify-end">Bonus Life</mat-header-cell>
-        <mat-cell *matCellDef="let element" class="justify-end">{{ element.bonusFromChildrenLife | number: '1.1-1' }}</mat-cell>
+        <mat-cell *matCellDef="let element" class="justify-end">
+            <span matTooltipClass="ranking-tooltip" matTooltipPosition="left"
+                  [matTooltip]="element.bonusFromChildrenLife ? ('From ' + element.bonusAgreementsLifeAmount + ' agreements') : ''">
+                {{ element.bonusFromChildrenLife | number: '1.1-1' }}
+            </span>
+        </mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="bonusFromChildrenDeath">
         <mat-header-cell *matHeaderCellDef class="justify-end">Bonus Death</mat-header-cell>
-        <mat-cell *matCellDef="let element" class="justify-end">{{ element.bonusFromChildrenDeath | number: '1.1-1' }}</mat-cell>
+        <mat-cell *matCellDef="let element" class="justify-end">
+            <span matTooltipClass="ranking-tooltip" matTooltipPosition="left"
+                  [matTooltip]="element.bonusFromChildrenDeath ? ('From ' + element.bonusAgreementsDeathAmount + ' agreements') : ''">
+                {{ element.bonusFromChildrenDeath | number: '1.1-1' }}
+            </span>
+        </mat-cell>
     </ng-container>
 
     <mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></mat-header-row>

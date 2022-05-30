@@ -10,3 +10,5 @@ fun String.a(prefix: String? = null) =
             "$prefix${this.replace("\\s".toRegex(), "_")}"
 
 val msAccessDateFormatter: DateTimeFormatter = DateTimeFormatter.ofPattern("'#'MM/dd/yyyy'#'")
+
+fun String.isFirstNameCompany() = this in setOf("s.r.o.", "spol. s r.o.", "a.s.", "Inc.")

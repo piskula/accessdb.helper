@@ -18,29 +18,4 @@ class UserController(
     override fun listAllSimple(): List<UserSimpleDTO> =
         getUsers.retrieveAll().toDto()
 
-//    override fun listAllSimple(): List<UserSimpleDTO> {
-//        return listOf(
-//            UserSimpleDTO(
-//                id = 789L,
-//                firstName = "Michael",
-//                lastName = "Jackson",
-//            ),
-//            UserSimpleDTO(
-//                id = 31L,
-//                firstName = "CPM Associates",
-//                lastName = "s.r.o.",
-//            ),
-//            UserSimpleDTO(
-//                id = 45L,
-//                firstName = "Michael",
-//                lastName = "Schumacher",
-//            ),
-//            UserSimpleDTO(
-//                id = 8645L,
-//                firstName = "Luke",
-//                lastName = "Skywalker",
-//            ),
-//        )
-//    }
-
 }

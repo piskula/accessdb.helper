@@ -7,6 +7,7 @@ data class UserNode(
     val id: Long,
     val firstName: String,
     val lastName: String,
+    val isCompany: Boolean,
     val level: Double,
 
         // structure

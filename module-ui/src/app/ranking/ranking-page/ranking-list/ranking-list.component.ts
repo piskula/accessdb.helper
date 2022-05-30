@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { UserWithRankingDTO } from '@cpm/api'
+import { UserSimpleDTO, UserWithRankingDTO } from '@cpm/api'
 
 @Component({
   selector: 'app-ranking-list',
@@ -12,5 +12,14 @@ export class RankingListComponent {
 
   @Input()
   result: UserWithRankingDTO[] = [];
+
+  toUserSimple(ranking: UserWithRankingDTO): UserSimpleDTO {
+    return {
+      id: ranking.user!.id,
+      firstName: ranking.user!.firstName,
+      lastName: ranking.user!.lastName,
+      company: ranking.user!.company,
+    }
+  }
 
 }

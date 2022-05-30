@@ -2,14 +2,18 @@ package sk.momosilabs.accessdb.helper.server.controller.ranking
 
 import sk.momosilabs.accessdb.helper.api.dto.ranking.RankingOutputDTO
 import sk.momosilabs.accessdb.helper.api.dto.ranking.UserWithRankingDTO
+import sk.momosilabs.accessdb.helper.api.dto.user.UserSimpleDTO
 import sk.momosilabs.accessdb.helper.server.model.UserNode
 
 fun List<UserNode>.toDto() = RankingOutputDTO(
     rankingList = map {
         UserWithRankingDTO(
-            userId = it.id,
-            userFirstName = it.firstName,
-            userLastName = it.lastName,
+            user = UserSimpleDTO(
+                id = it.id,
+                firstName = it.firstName,
+                lastName = it.lastName,
+                company = it.isCompany,
+            ),
             personalRanking = it.personalRanking,
             bonusFromChildrenLife = it.bonusFromChildrenLife,
             bonusFromChildrenDeath = it.bonusFromChildrenDeath,

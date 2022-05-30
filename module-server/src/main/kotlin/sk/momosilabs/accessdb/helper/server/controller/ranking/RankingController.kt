@@ -110,6 +110,7 @@ class RankingController(
             level = level,
             treeDepth = parent?.treeDepth?.plus(1) ?: 0,
             parent = parent,
+            isCompany = isCompany,
     )
 
     private fun fillDividersIntoAgreements(

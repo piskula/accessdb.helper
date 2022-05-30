@@ -25,7 +25,7 @@ class GetUsers(
                     id = rs.getLong("id"),
                     firstName = firstName,
                     lastName = rs.getString("lastName"),
-                    isCompany = firstName in setOf("s.r.o.", "spol. s r.o.", "a.s.", "Inc."),
+                    isCompany = firstName.isFirstNameCompany(),
             )
         })
     }

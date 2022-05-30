@@ -27,20 +27,24 @@ class GetUserRelations(
                        LEFT JOIN Pozicie AS DokladPozicia ON DokladyDoklady.id_pozicia=DokladPozicia.id_pozicia
                      WHERE Ziskatelia.Koniec IS NULL;
                     """.trimMargin(), RowMapper { rs, _ ->
+            val firstNameAdopter = rs.getString(FIRST_NAME.a("rua")) ?: ""
+            val firstNameAdopted = rs.getString(FIRST_NAME.a("ra")) ?: ""
             return@RowMapper UserRelation(
                     adopter = User(
                             id = rs.getLong(ADOPTER.a("rua")),
-                            firstName = rs.getString(FIRST_NAME.a("rua")) ?: "",
+                            firstName = firstNameAdopter,
                             lastName = rs.getString(LAST_NAME.a("rua")) ?: "",
                             level = rs.getDouble("adopterLevel"),
                             levelName = rs.getString("adopterLevelName") ?: "",
+                            isCompany = firstNameAdopter.isFirstNameCompany(),
                     ),
                     userAdopted = User(
                             id = rs.getLong(USER_ADOPTED.a("ra")),
-                            firstName = rs.getString(FIRST_NAME.a("ra")) ?: "",
+                            firstName = firstNameAdopted,
                             lastName = rs.getString(LAST_NAME.a("ra")) ?: "",
                             level = rs.getDouble("userAdoptedLevel"),
                             levelName = rs.getString("userAdoptedLevelName") ?: "",
+                            isCompany = firstNameAdopted.isFirstNameCompany(),
                     ),
             )
         })

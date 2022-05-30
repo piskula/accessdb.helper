@@ -9,4 +9,5 @@ data class User(
     val lastName: String,
     val level: Double,
     val levelName: String,
+    val isCompany: Boolean,
 )

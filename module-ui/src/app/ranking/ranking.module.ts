@@ -13,11 +13,13 @@ import { MatIconModule } from "@angular/material/icon";
 import { MatSelectModule } from "@angular/material/select";
 import { MatTableModule } from "@angular/material/table";
 import { MatAutocompleteModule } from "@angular/material/autocomplete";
+import { MatTooltipModule } from "@angular/material/tooltip";
 import { MomentDateAdapter, MAT_MOMENT_DATE_ADAPTER_OPTIONS } from "@angular/material-moment-adapter";
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from "@angular/material/core";
 
 import { RankingPageComponent } from "./ranking-page/ranking-page.component";
 import { RankingListComponent } from "./ranking-page/ranking-list/ranking-list.component";
+import { UserDisplayComponent } from "./ranking-page/user-display.component.ts/user-display.component";
 import { routes } from './ranking-routing.module';
 
 export const MY_FORMATS = {
@@ -36,6 +38,7 @@ export const MY_FORMATS = {
   declarations: [
     RankingPageComponent,
     RankingListComponent,
+    UserDisplayComponent,
   ],
   imports: [
     FormsModule,
@@ -54,6 +57,7 @@ export const MY_FORMATS = {
     MatSelectModule,
     MatTableModule,
     MatAutocompleteModule,
+    MatTooltipModule,
   ],
   providers: [
     {

@@ -9,6 +9,7 @@ data class UserNode(
     val lastName: String,
     val isCompany: Boolean,
     val level: Double,
+    val levelName: String,
 
         // structure
     val treeDepth: Int,
@@ -43,13 +44,6 @@ data class UserNode(
 
     fun isLeaf() = children.isEmpty()
 
-//    fun getHierarchy(showAgreementsCount: Boolean = true): String = if (parent == null)
-//        "ID=$id ($firstName $lastName)"
-//    else
-//        "${parent.getHierarchy(false)} -> ID=$id ($firstName $lastName, lvl=$level)".let {
-//            if (showAgreementsCount) "$it, agreementsLife=${agreementsLife.size}, agreementsDeath=${agreementsDeath.size}, pointsLife=${getScoreSumLife()}, pointsDeath=${getScoreSumDeath()}" else it
-//        }
-
     fun getSortedListOfParents() = getSortedListOfParentsWithMyself().drop(1 /* drop first = ignore myself */)
 
     private fun getSortedListOfParentsWithMyself(): List<UserNode> =
@@ -57,5 +51,8 @@ data class UserNode(
             listOf(this)
         else
             listOf(this).plus(parent.getSortedListOfParentsWithMyself())
+
+    fun isEmpty() = agreementsLife.isEmpty() && agreementsDeath.isEmpty()
+        && bonusFromChildrenLifeAgreements.isEmpty() && bonusFromChildrenDeathAgreements.isEmpty()
 
 }

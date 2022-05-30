@@ -36,7 +36,7 @@
                 </mat-form-field>
 
                 <div>
-                    <button mat-mini-fab color="primary" matStepperNext [disabled]="!userSelectGroup.valid">
+                    <button class="mt-5" mat-mini-fab color="primary" matStepperNext [disabled]="!userSelectGroup.valid">
                         <mat-icon>chevron_right</mat-icon>
                     </button>
                 </div>
@@ -72,7 +72,8 @@
                     <button mat-mini-fab matStepperPrevious class="mr-5">
                         <mat-icon>chevron_left</mat-icon>
                     </button>
-                    <button mat-mini-fab color="primary" matStepperNext [disabled]="loadingResults || !dateFrom.valid || !dateTo.valid" (click)="performCalculation()">
+                    <button mat-mini-fab color="primary" matStepperNext (click)="performCalculation()"
+                            [disabled]="loadingResults || !dateFrom.valid || !dateTo.valid || dateTo.value < dateFrom.value">
                         <mat-icon>{{ loadingResults ? 'timelapse' : 'chevron_right' }}</mat-icon>
                     </button>
                 </div>

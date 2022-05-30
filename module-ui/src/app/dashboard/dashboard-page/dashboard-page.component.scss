@@ -2,3 +2,14 @@
   width: 100%;
   margin: 0 2rem 2rem 2rem;
 }
+
+mat-card {
+  width: calc(100% - 50px);
+  height: calc(100% - 50px);
+
+  mat-icon {
+    text-align: center;
+    width: 100%;
+    font-size: 7rem;
+  }
+}

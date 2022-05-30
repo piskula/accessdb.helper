@@ -1,4 +1,10 @@
-import {ChangeDetectionStrategy, Component} from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+
+export interface Tile {
+  cols: number;
+  rows: number;
+  text: string;
+}
 
 @Component({
   selector: 'app-dashboard-page',
@@ -7,5 +13,12 @@ import {ChangeDetectionStrategy, Component} from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class DashboardPageComponent {
+
+  tiles: Tile[] = [
+    {text: 'Welcome back, Awesome User!', cols: 3, rows: 2},
+    {text: 'Interesting chart', cols: 1, rows: 4},
+    {text: 'Overview', cols: 1, rows: 2},
+    {text: 'Whatever', cols: 2, rows: 2},
+  ];
 
 }

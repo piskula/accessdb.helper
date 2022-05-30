@@ -3,7 +3,12 @@
     <ng-container matColumnDef="name">
         <mat-header-cell *matHeaderCellDef>Name</mat-header-cell>
         <mat-cell *matCellDef="let element">
-            <app-user-display [user]="toUserSimple(element)"></app-user-display>
+            <app-user-display
+                    [user]="toUserSimple(element)"
+                    [matTooltip]="element.level + ' - ' + element.levelName"
+                    matTooltipClass="ranking-tooltip"
+                    matTooltipPosition="right">
+            </app-user-display>
         </mat-cell>
     </ng-container>
 

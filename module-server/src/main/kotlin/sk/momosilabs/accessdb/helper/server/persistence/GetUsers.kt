@@ -3,6 +3,7 @@ package sk.momosilabs.accessdb.helper.server.persistence
 import org.springframework.data.domain.Page
 import org.springframework.data.domain.PageImpl
 import org.springframework.data.domain.Pageable
+import org.springframework.data.domain.Sort
 import org.springframework.data.domain.Sort.Direction
 import org.springframework.jdbc.core.JdbcTemplate
 import org.springframework.jdbc.core.RowMapper
@@ -36,7 +37,10 @@ class GetUsers(
     }
 
     fun retrievePage(pageable: Pageable): Page<UserDetail> {
-        val whereClause = "Doklady.[id_ziskatel] IS NOT NULL"
+        var whereClause = "Doklady.[id_ziskatel] IS NOT NULL"
+        for (prop in pageable.sort.get()) {
+            whereClause += " AND ${prop.extractAttribute()} IS NOT NULL"
+        }
 
         val count = jdbcTemplate.query("""
             SELECT COUNT(*) AS count
@@ -45,14 +49,14 @@ class GetUsers(
         """.trimMargin(), { rs, _ -> rs.getLong("count")}).first()
 
         val result: List<UserDetail> = jdbcTemplate.query("""
-            SELECT ${USER_ID.f()} AS id,
-                ${FIRST_NAME.f()} AS firstName,
-                ${LAST_NAME.f()} AS lastName,
-                [Rodená] AS birthLastName,
-                [Dátum narodenia] AS birthday,
-                id_pohlavia AS sex,
-                [Pozicia] AS levelName,
-                [Units] AS level
+            SELECT ${UserField.Id.formatSelect()},
+                ${UserField.FirstName.formatSelect()},
+                ${UserField.LastName.formatSelect()},
+                ${UserField.BirthLastName.formatSelect()},
+                ${UserField.Birthday.formatSelect()},
+                ${UserField.Sex.formatSelect()},
+                ${UserField.Level.formatSelect()},
+                ${UserField.LevelName.formatSelect()}
             FROM (
                 SELECT TOP ${pageable.pageSize} * FROM (
                     SELECT TOP ${pageable.offset + pageable.pageSize} * FROM Doklady
@@ -63,33 +67,35 @@ class GetUsers(
             )
             ORDER BY ${pageable.sortString()};
                     """.trimMargin(), RowMapper { rs, _ ->
-            val firstName = rs.getString("firstName")
+            val firstName = rs.getString(UserField.FirstName.fieldName)
             return@RowMapper UserDetail(
-                id = rs.getLong("id"),
+                id = rs.getLong(UserField.Id.fieldName),
                 firstName = firstName,
-                lastName = rs.getString("lastName"),
-                birthLastName = rs.getString("birthLastName"),
-                birthday = rs.getTimestamp("birthday")?.toLocalDateTime()?.toLocalDate(),
-                sex = when (rs.getInt("sex")) {
+                lastName = rs.getString(UserField.LastName.fieldName),
+                birthLastName = rs.getString(UserField.BirthLastName.fieldName),
+                birthday = rs.getTimestamp(UserField.Birthday.fieldName)?.toLocalDateTime()?.toLocalDate(),
+                sex = when (rs.getInt(UserField.Sex.fieldName)) {
                     1 -> UserSex.Male
                     2 -> UserSex.Female
                     else -> null
                 },
                 isCompany = firstName.isFirstNameCompany(),
-                level = rs.getDouble("level"),
-                levelName = rs.getString("levelName"),
+                level = rs.getDouble(UserField.Level.fieldName),
+                levelName = rs.getString(UserField.LevelName.fieldName),
             )
         })
 
         return PageImpl(result, pageable, count)
     }
 
-    private fun Pageable.sortString() = sort.get().map { "${it.property} ${it.direction}" }
+    private fun Pageable.sortString() = sort.get().map { "${it.extractAttribute()} ${it.direction}" }
         .collect(Collectors.joining(", "))
 
-    private fun Pageable.sortStringInverted() = sort.get().map { "${it.property} ${it.direction.invert()}" }
+    private fun Pageable.sortStringInverted() = sort.get().map { "${it.extractAttribute()} ${it.direction.invert()}" }
         .collect(Collectors.joining(", "))
 
     private fun Direction.invert() = if (isAscending) Direction.DESC else Direction.ASC
+
+    private fun Sort.Order.extractAttribute() = UserField.valueOf(property).original
 
 }

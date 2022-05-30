@@ -7,6 +7,10 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
   margin-right: 1rem !important;
 }
 
+.mr-3 {
+  margin-right: .5rem !important;
+}
+
 .mt-5 {
   margin-top: 1rem !important;
 }
@@ -15,7 +19,11 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
   margin-bottom: 1rem !important;
 }
 
+.ml-3 {
+  margin-left: .5rem !important;
+}
+
 .mat-tooltip.ranking-tooltip {
-  font-size: .75rem !important;
+  font-size: .875rem !important;
   white-space: pre-line;
 }

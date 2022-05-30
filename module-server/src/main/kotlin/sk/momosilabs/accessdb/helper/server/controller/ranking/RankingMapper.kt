@@ -14,6 +14,8 @@ fun List<UserNode>.toDto() = RankingOutputDTO(
                 lastName = it.lastName,
                 company = it.isCompany,
             ),
+            level = it.level,
+            levelName = it.levelName,
             personalRanking = it.personalRanking,
             bonusFromChildrenLife = it.bonusFromChildrenLife,
             bonusFromChildrenDeath = it.bonusFromChildrenDeath,

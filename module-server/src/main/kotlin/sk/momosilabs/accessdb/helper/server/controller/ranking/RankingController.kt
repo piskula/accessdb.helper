@@ -40,7 +40,7 @@ class RankingController(
             it.setAgreements(agreements = agreementsByUserId[it.id] ?: emptyList())
         }
 
-        // remove empty leaves (empty s.r.o. companies)
+        // remove empty leaves (empty s.r.o. companies, at least 1 iteration over leaves)
         allUsersCollection.filter { it.isLeaf() }.forEach { node ->
             if (node.isEmpty()) {
                 node.deleteFromParent()
@@ -57,7 +57,7 @@ class RankingController(
         }
 
         logger.info("calculateRanking finished")
-        return allUsersCollection.sortedBy { it.personalRanking }.asReversed().toDto()
+        return allUsersCollection.filter { !it.isEmpty() }.sortedByDescending { it.personalRanking }.toDto()
     }
 
 
@@ -108,6 +108,7 @@ class RankingController(
             firstName = firstName,
             lastName = lastName,
             level = level,
+            levelName = levelName,
             treeDepth = parent?.treeDepth?.plus(1) ?: 0,
             parent = parent,
             isCompany = isCompany,
@@ -126,12 +127,12 @@ class RankingController(
 
         // fill dividers info into every agreement
         agreements.forEach { agr ->
-            agr.shareTo = dividersById[agr.dividerId]!!.map {
+            agr.shareTo = dividersById[agr.dividerId]?.map {
                 AgreementShare(
                         percentageToShare = if (agr.isLife) it.sharePercentageLife else it.sharePercentageDeath,
                         shareToUserId = it.shareToId,
                 )
-            }
+            } ?: throw Exception("There is no valid divider [divider id = ${agr.dividerId}] in time for agreement [agreement id = ${agr.id} from ${agr.dateOfAgreement}]")
         }
 
     }

@@ -1,9 +1,14 @@
 package sk.momosilabs.accessdb.helper.server.persistence
 
+import org.springframework.data.domain.Page
+import org.springframework.data.domain.PageImpl
+import org.springframework.data.domain.Pageable
+import org.springframework.data.domain.Sort.Direction
 import org.springframework.jdbc.core.JdbcTemplate
 import org.springframework.jdbc.core.RowMapper
 import org.springframework.stereotype.Service
 import sk.momosilabs.accessdb.helper.server.entity.*
+import java.util.stream.Collectors
 
 @Service
 class GetUsers(
@@ -29,5 +34,62 @@ class GetUsers(
             )
         })
     }
+
+    fun retrievePage(pageable: Pageable): Page<UserDetail> {
+        val whereClause = "Doklady.[id_ziskatel] IS NOT NULL"
+
+        val count = jdbcTemplate.query("""
+            SELECT COUNT(*) AS count
+            FROM Doklady
+            WHERE $whereClause;
+        """.trimMargin(), { rs, _ -> rs.getLong("count")}).first()
+
+        val result: List<UserDetail> = jdbcTemplate.query("""
+            SELECT ${USER_ID.f()} AS id,
+                ${FIRST_NAME.f()} AS firstName,
+                ${LAST_NAME.f()} AS lastName,
+                [Rodená] AS birthLastName,
+                [Dátum narodenia] AS birthday,
+                id_pohlavia AS sex,
+                [Pozicia] AS levelName,
+                [Units] AS level
+            FROM (
+                SELECT TOP ${pageable.pageSize} * FROM (
+                    SELECT TOP ${pageable.offset + pageable.pageSize} * FROM Doklady
+                        LEFT JOIN Pozicie ON Doklady.id_pozicia = Pozicie.id_pozicia
+                    WHERE $whereClause
+                    ORDER BY ${pageable.sortString()}
+                ) ORDER BY ${pageable.sortStringInverted()}
+            )
+            ORDER BY ${pageable.sortString()};
+                    """.trimMargin(), RowMapper { rs, _ ->
+            val firstName = rs.getString("firstName")
+            return@RowMapper UserDetail(
+                id = rs.getLong("id"),
+                firstName = firstName,
+                lastName = rs.getString("lastName"),
+                birthLastName = rs.getString("birthLastName"),
+                birthday = rs.getTimestamp("birthday")?.toLocalDateTime()?.toLocalDate(),
+                sex = when (rs.getInt("sex")) {
+                    1 -> UserSex.Male
+                    2 -> UserSex.Female
+                    else -> null
+                },
+                isCompany = firstName.isFirstNameCompany(),
+                level = rs.getDouble("level"),
+                levelName = rs.getString("levelName"),
+            )
+        })
+
+        return PageImpl(result, pageable, count)
+    }
+
+    private fun Pageable.sortString() = sort.get().map { "${it.property} ${it.direction}" }
+        .collect(Collectors.joining(", "))
+
+    private fun Pageable.sortStringInverted() = sort.get().map { "${it.property} ${it.direction.invert()}" }
+        .collect(Collectors.joining(", "))
+
+    private fun Direction.invert() = if (isAscending) Direction.DESC else Direction.ASC
 
 }

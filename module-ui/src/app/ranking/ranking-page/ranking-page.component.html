@@ -88,6 +88,9 @@
                     <mat-icon>chevron_left</mat-icon>
                 </button>
                 <button mat-raised-button color="primary" (click)="reset()">Reset</button>
+
+                <button class="float-right ml-3" mat-stroked-button><mat-icon>file_download</mat-icon>Excel</button>
+                <button class="float-right ml-3" mat-stroked-button><mat-icon>file_download</mat-icon>PDF</button>
             </div>
 
             <ng-container *ngIf="result">

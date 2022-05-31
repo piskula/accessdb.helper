@@ -1,5 +1,8 @@
 spring:
   datasource:
-    url: 'specify/accessdb/location'
-    password: 'pwd'
+    url: "jdbc:ucanaccess://${ACCESS_DB_PATH};openExclusive=false;ignoreCase=true"
+    password: "${ACCESS_DB_PASS}"
     driver-class-name: net.ucanaccess.jdbc.UcanaccessDriver
+
+access-db:
+  enabled: true

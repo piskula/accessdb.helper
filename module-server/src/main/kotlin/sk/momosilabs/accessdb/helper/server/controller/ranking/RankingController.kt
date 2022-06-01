@@ -57,7 +57,7 @@ class RankingController(
         }
 
         logger.info("calculateRanking finished")
-        return allUsersCollection.filter { !it.isEmpty() }.sortedByDescending { it.personalRanking }.toDto()
+        return allUsersCollection.filter { !it.isResultWiseEmpty() }.sortedByDescending { it.personalRanking }.toDto()
     }
 
 

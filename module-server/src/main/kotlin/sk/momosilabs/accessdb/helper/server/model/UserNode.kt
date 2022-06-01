@@ -52,7 +52,7 @@ data class UserNode(
         else
             listOf(this).plus(parent.getSortedListOfParentsWithMyself())
 
-    fun isEmpty() = agreementsLife.isEmpty() && agreementsDeath.isEmpty()
+    fun isResultWiseEmpty() = agreementsLife.isEmpty() && agreementsDeath.isEmpty()
         && bonusFromChildrenLifeAgreements.isEmpty() && bonusFromChildrenDeathAgreements.isEmpty()
 
 }

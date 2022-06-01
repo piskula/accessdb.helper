@@ -1,14 +1,14 @@
 package sk.momosilabs.accessdb.helper.server.entity
 
-enum class UserField(val fieldName: String, val original: String) {
+enum class UserField(val fieldName: String, val original: String, val filterEmptyOnOrder: Boolean = false) {
     Id("id", "id_doklad"),
     FirstName("firstName", "Meno"),
     LastName("lastName", "Priezvisko"),
     BirthLastName("birthLastName", "[Rodená]"),
-    Birthday("birthday", "[Dátum narodenia]"),
+    Birthday("birthday", "[Dátum narodenia]", filterEmptyOnOrder = true),
     Sex("sex", "id_pohlavia"),
-    Level("level", "Units"),
-    LevelName("levelName", "Pozicia");
+    Level("lvl", "Units"),
+    LevelName("lvlName", "Pozicia");
 
     fun formatSelect(tableAlias: String? = null) =
         if (tableAlias == null)

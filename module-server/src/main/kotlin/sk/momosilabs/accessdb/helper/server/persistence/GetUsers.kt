@@ -38,8 +38,9 @@ class GetUsers(
 
     fun retrievePage(pageable: Pageable): Page<UserDetail> {
         var whereClause = "Doklady.[id_ziskatel] IS NOT NULL"
-        for (prop in pageable.sort.get()) {
-            whereClause += " AND ${prop.extractAttribute()} IS NOT NULL"
+        // MS Access sorting is broken when empty fields are considered
+        for (field in pageable.sort.get().map { UserField.valueOf(it.property) }.filter { it.filterEmptyOnOrder }) {
+            whereClause += " AND ${field.original} IS NOT NULL"
         }
 
         val count = jdbcTemplate.query("""
@@ -47,6 +48,12 @@ class GetUsers(
             FROM Doklady
             WHERE $whereClause;
         """.trimMargin(), { rs, _ -> rs.getLong("count")}).first()
+
+        // calculate size of page differently if last page is smaller
+        val pageSize = if (pageable.offset + pageable.pageSize > count)
+            count.rem(pageable.pageSize).toInt()
+        else
+            pageable.pageSize
 
         val result: List<UserDetail> = jdbcTemplate.query("""
             SELECT ${UserField.Id.formatSelect()},
@@ -58,8 +65,8 @@ class GetUsers(
                 ${UserField.Level.formatSelect()},
                 ${UserField.LevelName.formatSelect()}
             FROM (
-                SELECT TOP ${pageable.pageSize} * FROM (
-                    SELECT TOP ${pageable.offset + pageable.pageSize} * FROM Doklady
+                SELECT TOP $pageSize * FROM (
+                    SELECT TOP ${pageable.offset + pageSize} * FROM Doklady
                         LEFT JOIN Pozicie ON Doklady.id_pozicia = Pozicie.id_pozicia
                     WHERE $whereClause
                     ORDER BY ${pageable.sortString()}
@@ -88,11 +95,12 @@ class GetUsers(
         return PageImpl(result, pageable, count)
     }
 
-    private fun Pageable.sortString() = sort.get().map { "${it.extractAttribute()} ${it.direction}" }
-        .collect(Collectors.joining(", "))
+    private fun Pageable.getSortOrders() = sort.get().toList().plus(object : Sort.Order(Direction.ASC, UserField.Id.name) { })
+    private fun Pageable.sortString() =
+        getSortOrders().joinToString(", ") { "${it.extractAttribute()} ${it.direction}" }
 
-    private fun Pageable.sortStringInverted() = sort.get().map { "${it.extractAttribute()} ${it.direction.invert()}" }
-        .collect(Collectors.joining(", "))
+    private fun Pageable.sortStringInverted() =
+        getSortOrders().joinToString(", ") { "${it.extractAttribute()} ${it.direction.invert()}" }
 
     private fun Direction.invert() = if (isAscending) Direction.DESC else Direction.ASC
 

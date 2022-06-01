@@ -32,10 +32,7 @@
             </ng-container>
 
             <ng-container matColumnDef="Level">
-                <mat-header-cell *matHeaderCellDef>Level</mat-header-cell>
-<!--                <mat-cell *matCellDef="let row">{{ row.levelName }}-->
-<!--                    <mat-chip-list class="ml-3" *ngIf="row.level"><mat-chip [class]="'level-' + (row.level * 10)">{{ row.level }}</mat-chip></mat-chip-list>-->
-<!--                </mat-cell>-->
+                <mat-header-cell *matHeaderCellDef mat-sort-header="Level">Level</mat-header-cell>
                 <mat-cell *matCellDef="let row">{{ row.levelName }}
                     <mat-chip-list class="ml-3" *ngIf="row.level"><mat-chip [class]="'level-' + (row.level * 10)">{{ row.level }}</mat-chip></mat-chip-list>
                 </mat-cell>

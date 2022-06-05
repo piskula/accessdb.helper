@@ -8,6 +8,7 @@ import { ApiModule, BASE_PATH } from '@cpm/api';
 import { MatSidenavModule } from "@angular/material/sidenav";
 import { MatButtonModule } from "@angular/material/button";
 import { MatListModule } from "@angular/material/list";
+import { MatIconModule } from "@angular/material/icon";
 
 import { AppComponent } from './app.component';
 import { AppMainNavigationWrapperComponent } from "./app-main-navigation-wrapper/app-main-navigation-wrapper.component";
@@ -28,6 +29,7 @@ import { routes } from "./app.routing.module";
     MatSidenavModule,
     MatButtonModule,
     MatListModule,
+    MatIconModule,
   ],
   providers: [
     {

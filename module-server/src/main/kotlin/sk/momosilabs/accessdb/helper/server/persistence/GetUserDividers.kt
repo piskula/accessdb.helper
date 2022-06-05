@@ -40,4 +40,33 @@ class GetUserDividers(
         })
     }
 
+    fun getForUser(userId: Long): Collection<UserShareToDetail> {
+
+        return jdbcTemplate.query("""
+            SELECT Rozdelovace.id_rozdelovac AS id,
+              Rozdelovace.${USER_ID.f()} AS userId,
+              Rozdelovace.${VALIDITY_START.f()} AS validityStart,
+              Rozdelovace.${VALIDITY_END.f()} AS validityEnd,
+              [Rozdelovace Doklady].${USER_SHARE_TO_ID.f()} AS shareToId,
+              [Rozdelovace Doklady].${PERCENTAGE_LIFE.f()} AS percentageLife,
+              [Rozdelovace Doklady].${PERCENTAGE_DEATH.f()} AS percentageDeath
+            FROM Rozdelovace
+              INNER JOIN [Rozdelovace Doklady] ON Rozdelovace.id_rozdelovac = [Rozdelovace Doklady].id_rozdelovac
+            WHERE Rozdelovace.${USER_ID.f()} = $userId;
+                    """.trimMargin(), RowMapper { rs, _ ->
+            return@RowMapper UserShareToDetail(
+                id = rs.getLong("id"),
+                userId = rs.getLong("userId"),
+                validityStart = rs.getTimestamp("validityStart").toLocalDateTime().toLocalDate(),
+                validityEnd = rs.getTimestamp("validityEnd")?.toLocalDateTime()?.toLocalDate(),
+                shareToId = rs.getLong("shareToId"),
+                sharePercentageLife = rs.getBigDecimal("percentageLife")
+                    .divide(BigDecimal.TEN, 2, RoundingMode.HALF_UP),
+                sharePercentageDeath = rs.getBigDecimal("percentageDeath")
+                    .divide(BigDecimal.TEN, 2, RoundingMode.HALF_UP),
+            )
+        })
+
+    }
+
 }

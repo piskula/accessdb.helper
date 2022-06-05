@@ -1,8 +1,10 @@
 import { AfterViewInit, Component, ViewChild } from '@angular/core';
 import { MatSort } from "@angular/material/sort";
 import { MatPaginator } from "@angular/material/paginator";
+import { MatDialog } from "@angular/material/dialog";
 import { UserDTO, UserManagementService } from '@cpm/api'
 import { catchError, map, merge, of, startWith, switchMap, tap } from "rxjs";
+import { UserDividersDialogComponent } from "../user-dividers-dialog/user-dividers-dialog.component";
 
 @Component({
   selector: 'app-user-list',
@@ -10,7 +12,7 @@ import { catchError, map, merge, of, startWith, switchMap, tap } from "rxjs";
   styleUrls: ['./user-list.component.scss'],
 })
 export class UserListComponent implements AfterViewInit {
-  displayedColumns: string[] = ['Id', 'FirstName', 'LastName', 'Level', 'Sex', 'Birthday'];
+  displayedColumns: string[] = ['Id', 'FirstName', 'LastName', 'Level', 'Sex', 'Birthday', 'Action'];
   data: UserDTO[] = [];
 
   resultsLength = 0;
@@ -23,6 +25,7 @@ export class UserListComponent implements AfterViewInit {
 
   constructor(
     private userService: UserManagementService,
+    private dialog: MatDialog,
   ) {
   }
 
@@ -60,6 +63,16 @@ export class UserListComponent implements AfterViewInit {
         }),
       )
       .subscribe(data => (this.data = data));
+  }
+
+  openDividersDialog(user: UserDTO) {
+    const dialogRef = this.dialog.open(UserDividersDialogComponent, {
+      data: { user: user },
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      console.log(`Dialog result: ${result}`);
+    });
   }
 
 }

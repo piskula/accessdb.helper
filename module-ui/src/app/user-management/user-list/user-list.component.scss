@@ -37,14 +37,13 @@ table {
   text-align: center;
 }
 
-/* Column Widths */
-.mat-column-number,
-.mat-column-state {
-  max-width: 64px;
+.mat-column-Id {
+  max-width: 7rem;
 }
 
-.mat-column-created {
-  max-width: 124px;
+.mat-column-Action {
+  max-width: 3rem;
+  justify-content: center;
 }
 
 .color-male {

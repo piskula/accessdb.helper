@@ -7,7 +7,9 @@ import io.swagger.annotations.ApiOperation
 import org.springframework.data.domain.Page
 import org.springframework.data.domain.Pageable
 import org.springframework.web.bind.annotation.GetMapping
+import org.springframework.web.bind.annotation.PathVariable
 import sk.momosilabs.accessdb.helper.api.dto.user.UserDTO
+import sk.momosilabs.accessdb.helper.api.dto.user.UserShareDTO
 import sk.momosilabs.accessdb.helper.api.dto.user.UserSimpleDTO
 
 @Api("User Management")
@@ -29,5 +31,9 @@ interface UserApi {
     )
     @GetMapping(ENDPOINT)
     fun retrievePage(pageable: Pageable): Page<UserDTO>
+
+    @ApiOperation("Retrieve dividers for user")
+    @GetMapping("$ENDPOINT/dividers/forUser/{userId}")
+    fun retrieveSharesForUser(@PathVariable userId: Long): List<UserShareDTO>
 
 }

@@ -48,6 +48,15 @@
                 </mat-cell>
             </ng-container>
 
+            <ng-container matColumnDef="Action">
+                <mat-header-cell *matHeaderCellDef>Action</mat-header-cell>
+                <mat-cell *matCellDef="let row">
+                    <button color="accent" mat-icon-button (click)="openDividersDialog(row)">
+                        <mat-icon matTooltip="See bonus dividers" matTooltipPosition="left">device_hub</mat-icon>
+                    </button>
+                </mat-cell>
+            </ng-container>
+
             <ng-container matColumnDef="Birthday">
                 <mat-header-cell *matHeaderCellDef [mat-sort-header]="'Birthday'" disableClear>Birthday</mat-header-cell>
                 <mat-cell *matCellDef="let row">{{ row.birthday | date }}</mat-cell>

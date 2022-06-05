@@ -7,14 +7,14 @@ import sk.momosilabs.accessdb.helper.api.dto.user.UserSimpleDTO
 import sk.momosilabs.accessdb.helper.server.entity.UserDetail
 import sk.momosilabs.accessdb.helper.server.entity.UserSimple
 
-fun Collection<UserSimple>.toDto() = map {
-    UserSimpleDTO(
-        id = it.id,
-        firstName = it.firstName,
-        lastName = it.lastName,
-        company = it.isCompany,
-    )
-}
+fun Collection<UserSimple>.toDto() = map { it.toDto() }
+
+fun UserSimple.toDto() = UserSimpleDTO(
+    id = id,
+    firstName = firstName,
+    lastName = lastName,
+    company = isCompany,
+)
 
 fun Page<UserDetail>.toDto() = map {
     UserDTO(

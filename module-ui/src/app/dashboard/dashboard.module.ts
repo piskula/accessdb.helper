@@ -1,11 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { CommonModule } from "@angular/common";
 
-import { MatGridListModule } from "@angular/material/grid-list";
-import { MatCardModule } from "@angular/material/card";
-import { MatIconModule } from "@angular/material/icon";
-
+import { SharedModule } from "@common/shared-module";
 import { routes } from './dashboard-routing.module';
 import { DashboardPageComponent } from "./dashboard-page/dashboard-page.component";
 
@@ -16,11 +12,7 @@ import { DashboardPageComponent } from "./dashboard-page/dashboard-page.componen
   imports: [
     RouterModule.forChild(routes),
 
-    CommonModule,
-
-    MatGridListModule,
-    MatCardModule,
-    MatIconModule,
+    SharedModule,
   ],
 })
 export class DashboardModule {

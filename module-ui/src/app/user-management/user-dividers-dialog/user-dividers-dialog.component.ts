@@ -1,7 +1,8 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
-import { take, finalize} from "rxjs";
+import {take, finalize, tap} from "rxjs";
 import { UserManagementService, UserDTO, UserShareDTO } from '@cpm/api';
+import {FormBuilder} from "@angular/forms";
 
 export interface UserDividersDialogData {
   user: UserDTO;
@@ -14,13 +15,18 @@ export interface UserDividersDialogData {
 })
 export class UserDividersDialogComponent implements OnInit {
 
-  isLoadingResults = false;
+  displayedColumns: string[] = ['user', 'lifeBonus', 'deathBonus'];
+
+  isLoadingResults = true;
+  selectedShareForm = this.formBuilder.control(0);
   shares: UserShareDTO[] = [];
+  selectedShare: UserShareDTO;
 
   constructor(
     public dialogRef: MatDialogRef<UserDividersDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: UserDividersDialogData,
     private userService: UserManagementService,
+    private formBuilder: FormBuilder,
   ) {}
 
   ngOnInit(): void {
@@ -28,7 +34,18 @@ export class UserDividersDialogComponent implements OnInit {
     this.userService.retrieveSharesForUser(this.data.user.id!).pipe(
       take(1),
       finalize(() => this.isLoadingResults = false),
-    ).subscribe(shares => this.shares = shares);
+    ).subscribe(shares => {
+      this.shares = shares;
+      if (this.shares.length) {
+        this.selectedShareForm.setValue(this.shares[0].id!);
+      }
+      // this.selectedDividerId = shares.length ? shares[0].id! : 0;
+    });
+
+    this.selectedShareForm.valueChanges.pipe(
+      // TOOD unsubscribe
+      tap(shareId => this.selectedShare = this.shares.find(share => share.id === shareId)!),
+    ).subscribe();
   }
 
 }

@@ -67,6 +67,7 @@ export class UserListComponent implements AfterViewInit {
 
   openDividersDialog(user: UserDTO) {
     const dialogRef = this.dialog.open(UserDividersDialogComponent, {
+      width: '45rem',
       data: { user: user },
     });
 

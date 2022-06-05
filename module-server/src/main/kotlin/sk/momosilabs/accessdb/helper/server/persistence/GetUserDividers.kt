@@ -48,18 +48,27 @@ class GetUserDividers(
               Rozdelovace.${VALIDITY_START.f()} AS validityStart,
               Rozdelovace.${VALIDITY_END.f()} AS validityEnd,
               [Rozdelovace Doklady].${USER_SHARE_TO_ID.f()} AS shareToId,
+              Doklady.${FIRST_NAME.f()} AS firstName,
+              Doklady.${LAST_NAME.f()} AS lastName,
               [Rozdelovace Doklady].${PERCENTAGE_LIFE.f()} AS percentageLife,
               [Rozdelovace Doklady].${PERCENTAGE_DEATH.f()} AS percentageDeath
             FROM Rozdelovace
               INNER JOIN [Rozdelovace Doklady] ON Rozdelovace.id_rozdelovac = [Rozdelovace Doklady].id_rozdelovac
+              LEFT JOIN Doklady ON Doklady.id_doklad = [Rozdelovace Doklady].${USER_SHARE_TO_ID.f()}
             WHERE Rozdelovace.${USER_ID.f()} = $userId;
                     """.trimMargin(), RowMapper { rs, _ ->
+            val firstName = rs.getString("firstName")
             return@RowMapper UserShareToDetail(
                 id = rs.getLong("id"),
                 userId = rs.getLong("userId"),
                 validityStart = rs.getTimestamp("validityStart").toLocalDateTime().toLocalDate(),
                 validityEnd = rs.getTimestamp("validityEnd")?.toLocalDateTime()?.toLocalDate(),
-                shareToId = rs.getLong("shareToId"),
+                shareTo = UserSimple(
+                    id = rs.getLong("shareToId"),
+                    firstName = firstName,
+                    lastName = rs.getString("lastName"),
+                    isCompany = firstName.isFirstNameCompany(),
+                ),
                 sharePercentageLife = rs.getBigDecimal("percentageLife")
                     .divide(BigDecimal.TEN, 2, RoundingMode.HALF_UP),
                 sharePercentageDeath = rs.getBigDecimal("percentageDeath")

@@ -1,0 +1,34 @@
+h2 {
+  mat-icon {
+    vertical-align: middle;
+    font-size: 2rem;
+    margin-top: -0.75rem;
+  }
+}
+
+mat-footer-row {
+  font-weight: bold;
+}
+
+.justify-end {
+  justify-content: flex-end !important;
+  text-align: right !important;
+}
+
+.mat-column-lifeBonus,
+.mat-column-deathBonus {
+  max-width: 7rem;
+}
+
+.width-25 {
+  width: 25rem;
+}
+
+mat-option.bold {
+  font-weight: 600;
+}
+
+.loader {
+  justify-content: center;
+  display: flex;
+}

@@ -1,10 +1,59 @@
 <h2 mat-dialog-title>
-    <mat-icon class="mr-5">{{ data.user.company ? 'factory' : 'person' }}</mat-icon>{{ data.user.lastName }} {{ data.user.firstName }}
+    <mat-icon class="mr-5" style="vertical-align: middle">{{ data.user.company ? 'factory' : 'person' }}</mat-icon>{{ data.user.lastName }} {{ data.user.firstName }}
 </h2>
-<mat-dialog-content class="mat-typography">
-    <pre>{{ shares | json }}</pre>
+<mat-dialog-content>
+    <div *ngIf="isLoadingResults" class="loader">
+        <mat-spinner diameter="36" matTooltip="Please, wait"></mat-spinner>
+    </div>
+
+    <ng-container *ngIf="!isLoadingResults">
+        <div *ngIf="!shares.length">There are no data for this user.</div>
+
+        <ng-container *ngIf="shares.length">
+            <mat-form-field appearance="fill" class="width-25">
+                <mat-label>Choose validity</mat-label>
+                <mat-select [formControl]="selectedShareForm" required>
+                    <mat-option *ngFor="let timespan of shares; let i = index" [value]="timespan.id" [class.bold]="i === 0 && !timespan.validityEnd">
+                        {{ timespan.validityStart | date }} - {{ timespan.validityEnd ? (timespan.validityEnd | date) : 'now' }}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-table [dataSource]="selectedShare.shares!">
+
+                <ng-container matColumnDef="user">
+                    <mat-header-cell *matHeaderCellDef>User</mat-header-cell>
+                    <mat-cell *matCellDef="let share">
+                        <app-user-display [user]="share.user"></app-user-display>
+                    </mat-cell>
+                    <mat-footer-cell *matFooterCellDef></mat-footer-cell>
+                </ng-container>
+
+                <ng-container matColumnDef="lifeBonus">
+                    <mat-header-cell *matHeaderCellDef class="justify-end">Life bonus</mat-header-cell>
+                    <mat-cell *matCellDef="let share" class="justify-end">
+                        {{ share.shareLife }}%
+                    </mat-cell>
+                    <mat-footer-cell *matFooterCellDef class="justify-end">{{ 100 }}%</mat-footer-cell>
+                </ng-container>
+
+                <ng-container matColumnDef="deathBonus">
+                    <mat-header-cell *matHeaderCellDef class="justify-end">Death bonus</mat-header-cell>
+                    <mat-cell *matCellDef="let share" class="justify-end">
+                        {{ share.shareDeath }}%
+                    </mat-cell>
+                    <mat-footer-cell *matFooterCellDef class="justify-end">{{ 100 }}%</mat-footer-cell>
+                </ng-container>
+
+                <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                <mat-row *matRowDef="let share; columns: displayedColumns;"></mat-row>
+                <mat-footer-row *matFooterRowDef="displayedColumns"></mat-footer-row>
+            </mat-table>
+        </ng-container>
+
+    </ng-container>
 </mat-dialog-content>
 <mat-dialog-actions align="end">
-    <button mat-button mat-dialog-close>Cancel</button>
-    <button mat-button [mat-dialog-close]="true" cdkFocusInitial>Install</button>
+    <button mat-stroked-button mat-dialog-close="true" color="primary"><mat-icon class="mr-3">group_add</mat-icon>Actualize</button>
+    <button mat-flat-button mat-dialog-close="true" cdkFocusInitial><mat-icon class="mr-3">close</mat-icon>Close</button>
 </mat-dialog-actions>

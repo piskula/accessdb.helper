@@ -1,18 +1,8 @@
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { CommonModule } from "@angular/common";
+import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 
-import { MatCardModule } from "@angular/material/card";
-import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
-import { MatTableModule } from "@angular/material/table";
-import { MatPaginatorModule } from "@angular/material/paginator";
-import { MatSortModule } from "@angular/material/sort";
-import { MatChipsModule } from "@angular/material/chips";
-import { MatIconModule } from "@angular/material/icon";
-import { MatDialogModule } from "@angular/material/dialog";
-import { MatButtonModule } from "@angular/material/button";
-import { MatTooltipModule } from "@angular/material/tooltip";
-
+import { SharedModule } from "@common/shared-module";
 import { UserListComponent } from "./user-list/user-list.component";
 import { UserDividersDialogComponent } from "./user-dividers-dialog/user-dividers-dialog.component";
 import { routes } from './user-management-routing.module';
@@ -23,20 +13,11 @@ import { routes } from './user-management-routing.module';
     UserDividersDialogComponent,
   ],
   imports: [
+    FormsModule,
+    ReactiveFormsModule,
     RouterModule.forChild(routes),
 
-    CommonModule,
-
-    MatCardModule,
-    MatProgressSpinnerModule,
-    MatTableModule,
-    MatPaginatorModule,
-    MatSortModule,
-    MatChipsModule,
-    MatIconModule,
-    MatDialogModule,
-    MatButtonModule,
-    MatTooltipModule,
+    SharedModule,
   ],
 })
 export class UserManagementModule {

@@ -32,7 +32,7 @@ class UserController(
                 validityStart = it.value.first().validityStart,
                 validityEnd = it.value.first().validityEnd,
                 shares = it.value.map { UserShareRelationDTO(
-                    userToId = it.shareToId,
+                    user = it.shareTo.toDto(),
                     shareLife = it.sharePercentageLife.multiply(BigDecimal.valueOf(100)).toInt(),
                     shareDeath = it.sharePercentageDeath.multiply(BigDecimal.valueOf(100)).toInt(),
                 ) }

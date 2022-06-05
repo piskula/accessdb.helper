@@ -25,6 +25,9 @@
     "paths": {
       "@cpm/api": [
         "build/generated-sources/project-name/index.ts"
+      ],
+      "@common/*": [
+        "src/app/common-components/*"
       ]
     },
     "strictPropertyInitialization": false,

@@ -1,4 +1,23 @@
+<div class="example-table-container">
 <mat-table [dataSource]="result">
+
+    <ng-container matColumnDef="nr">
+        <mat-header-cell *matHeaderCellDef>Nr.</mat-header-cell>
+        <mat-cell *matCellDef="let element; let i = index">{{ i + 1 }}.</mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="nr-desc">
+        <mat-header-cell *matHeaderCellDef></mat-header-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="id">
+        <mat-header-cell *matHeaderCellDef>ID</mat-header-cell>
+        <mat-cell *matCellDef="let element">{{ element.user.id }}</mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="id-desc">
+        <mat-header-cell *matHeaderCellDef></mat-header-cell>
+    </ng-container>
 
     <ng-container matColumnDef="name">
         <mat-header-cell *matHeaderCellDef>Name</mat-header-cell>
@@ -12,36 +31,103 @@
         </mat-cell>
     </ng-container>
 
+    <ng-container matColumnDef="name-desc">
+        <mat-header-cell *matHeaderCellDef></mat-header-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="overall">
+        <mat-header-cell *matHeaderCellDef class="justify-end">Overall</mat-header-cell>
+        <mat-cell *matCellDef="let element" class="justify-end">
+            <div>
+            <span class="first-row">
+                {{ (element.personalRanking + element.bonusFromChildrenLife + element.bonusFromChildrenDeath) | number: '1.1-1' }}
+            </span>
+                <div class="second-row">
+                    {{ element.personalRanking | number: '1.1-1' }} + {{ element.bonusFromChildrenLife | number: '1.1-1' }} + {{ element.bonusFromChildrenDeath | number: '1.1-1' }}
+                </div>
+            </div>
+        </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="overall-desc">
+        <mat-header-cell *matHeaderCellDef class="justify-end">Personal + Bonuses</mat-header-cell>
+    </ng-container>
+
     <ng-container matColumnDef="personalRanking">
         <mat-header-cell *matHeaderCellDef class="justify-end">Personal ranking</mat-header-cell>
         <mat-cell *matCellDef="let element" class="justify-end">
-            <span matTooltipClass="ranking-tooltip" matTooltipPosition="left"
-                  [matTooltip]="'Agreements: ' + (element.agreementsLifeAmount + element.agreementsDeathAmount) + '\nLife: ' + element.agreementsLifeAmount + '\nDeath: ' + element.agreementsDeathAmount">
-                {{ element.personalRanking | number: '1.1-1' }}
-            </span>
+            <div>
+                <span class="first-row" matTooltipClass="ranking-tooltip" matTooltipPosition="left"
+                      [matTooltip]="'Agreements: ' + (element.agreementsLifeAmount + element.agreementsDeathAmount) + '\nLife: ' + element.agreementsLifeAmount + '\nDeath: ' + element.agreementsDeathAmount">
+                    {{ element.personalRanking | number: '1.1-1' }}
+                </span>
+                <div class="second-row">{{ element.personalLife | number: '1.1-1' }} + {{ element.personalDeath | number: '1.1-1' }}</div>
+            </div>
         </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="personalRanking-desc">
+        <mat-header-cell *matHeaderCellDef class="justify-end">Life + Death</mat-header-cell>
     </ng-container>
 
     <ng-container matColumnDef="bonusFromChildrenLife">
         <mat-header-cell *matHeaderCellDef class="justify-end">Bonus Life</mat-header-cell>
         <mat-cell *matCellDef="let element" class="justify-end">
             <span matTooltipClass="ranking-tooltip" matTooltipPosition="left"
-                  [matTooltip]="element.bonusFromChildrenLife ? ('From ' + element.bonusAgreementsLifeAmount + ' agreements') : ''">
+                  [matTooltip]="element.bonusAgreementsLifeAmount ? ('From ' + element.bonusAgreementsLifeAmount + ' agreements') : ''">
                 {{ element.bonusFromChildrenLife | number: '1.1-1' }}
             </span>
         </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="bonusFromChildrenLife-desc">
+        <mat-header-cell *matHeaderCellDef></mat-header-cell>
     </ng-container>
 
     <ng-container matColumnDef="bonusFromChildrenDeath">
         <mat-header-cell *matHeaderCellDef class="justify-end">Bonus Death</mat-header-cell>
         <mat-cell *matCellDef="let element" class="justify-end">
             <span matTooltipClass="ranking-tooltip" matTooltipPosition="left"
-                  [matTooltip]="element.bonusFromChildrenDeath ? ('From ' + element.bonusAgreementsDeathAmount + ' agreements') : ''">
+                  [matTooltip]="element.bonusAgreementsDeathAmount ? ('From ' + element.bonusAgreementsDeathAmount + ' agreements') : ''">
                 {{ element.bonusFromChildrenDeath | number: '1.1-1' }}
             </span>
         </mat-cell>
     </ng-container>
 
-    <mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></mat-header-row>
+    <ng-container matColumnDef="bonusFromChildrenDeath-desc">
+        <mat-header-cell *matHeaderCellDef></mat-header-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="overallLife">
+        <mat-header-cell *matHeaderCellDef class="justify-end">Overall Life</mat-header-cell>
+        <mat-cell *matCellDef="let element" class="justify-end">
+            <div>
+                <span class="first-row">{{ (element.personalLife + element.bonusFromChildrenLife) | number: '1.1-1' }}</span>
+                <div class="second-row">{{ element.personalLife | number: '1.1-1' }} + {{ element.bonusFromChildrenLife | number: '1.1-1' }}</div>
+            </div>
+        </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="overallLife-desc">
+        <mat-header-cell *matHeaderCellDef class="justify-end">Life + Bonus life</mat-header-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="overallDeath">
+        <mat-header-cell *matHeaderCellDef class="justify-end">Overall Death</mat-header-cell>
+        <mat-cell *matCellDef="let element" class="justify-end">
+            <div>
+                <span class="first-row">{{ (element.personalDeath + element.bonusFromChildrenDeath) | number: '1.1-1' }}</span>
+                <div class="second-row">{{ element.personalDeath | number: '1.1-1' }} + {{ element.bonusFromChildrenDeath | number: '1.1-1' }}</div>
+            </div>
+        </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="overallDeath-desc">
+        <mat-header-cell *matHeaderCellDef class="justify-end">Death + Bonus death</mat-header-cell>
+    </ng-container>
+
+    <mat-header-row *matHeaderRowDef="displayedColumns; sticky: true" class="first-header-row"></mat-header-row>
+    <mat-header-row *matHeaderRowDef="displayedDescColumns; sticky: true" class="second-header-row"></mat-header-row>
     <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
 </mat-table>
+</div>

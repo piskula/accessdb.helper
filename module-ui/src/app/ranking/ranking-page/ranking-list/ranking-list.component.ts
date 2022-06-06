@@ -8,7 +8,8 @@ import { UserSimpleDTO, UserWithRankingDTO } from '@cpm/api'
 })
 export class RankingListComponent {
 
-  displayedColumns: string[] = ['name', 'personalRanking', 'bonusFromChildrenLife', 'bonusFromChildrenDeath'];
+  displayedColumns: string[] = ['nr', 'id', 'name', 'overall', 'personalRanking', 'overallLife', 'bonusFromChildrenLife', 'overallDeath', 'bonusFromChildrenDeath'];
+  displayedDescColumns: string[] = this.displayedColumns.map(col => `${col}-desc`);
 
   @Input()
   result: UserWithRankingDTO[] = [];

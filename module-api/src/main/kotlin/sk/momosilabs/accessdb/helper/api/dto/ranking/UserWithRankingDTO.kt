@@ -8,6 +8,8 @@ data class UserWithRankingDTO(
     val level: Double,
     val levelName: String,
     val personalRanking: BigDecimal,
+    val personalLife: BigDecimal,
+    val personalDeath: BigDecimal,
     val bonusFromChildrenLife: BigDecimal,
     val bonusFromChildrenDeath: BigDecimal,
     val agreementsLifeAmount: Int,

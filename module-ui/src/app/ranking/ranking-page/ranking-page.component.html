@@ -82,7 +82,11 @@
         <mat-step>
             <ng-template matStepLabel>Ranking for selected user</ng-template>
 
-            <div class="mb-5">
+            <ng-container *ngIf="result">
+                <app-ranking-list class="mt-5" [result]="result!.rankingList || []"></app-ranking-list>
+            </ng-container>
+
+            <div class="mt-5">
                 <button mat-mini-fab matStepperPrevious class="mr-5">
                     <mat-icon>chevron_left</mat-icon>
                 </button>
@@ -91,10 +95,6 @@
                 <button class="float-right ml-3" mat-stroked-button><mat-icon>file_download</mat-icon>Excel</button>
                 <button class="float-right ml-3" mat-stroked-button><mat-icon>file_download</mat-icon>PDF</button>
             </div>
-
-            <ng-container *ngIf="result">
-                <app-ranking-list [result]="result!.rankingList || []"></app-ranking-list>
-            </ng-container>
 
         </mat-step>
     </mat-stepper>

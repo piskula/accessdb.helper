@@ -1,8 +1,67 @@
+:host {
+  display: inline-block;
+  width: 100%;
+}
+
+.example-table-container {
+  position: relative;
+  min-height: 200px;
+  max-height: 550px;
+  overflow: auto;
+}
+
 .justify-end {
   justify-content: flex-end !important;
   text-align: right !important;
 }
 
+.mat-column-nr,
+.mat-column-nr-desc {
+  max-width: 3rem;
+}
+
+.mat-column-id,
+.mat-column-id-desc {
+  max-width: 5rem;
+}
+
+.mat-column-bonusFromChildrenLife,
+.mat-column-bonusFromChildrenLife-desc,
+.mat-column-bonusFromChildrenDeath,
+.mat-column-bonusFromChildrenDeath-desc {
+  max-width: 7rem;
+}
+
 .mat-column-personalRanking {
   font-weight: bold;
+}
+
+.first-row {
+  font-size: 1rem;
+}
+
+.second-row {
+  font-style: italic;
+  font-weight: 400;
+  margin-right: 0.125rem;
+  color: #888888;
+  font-size: .8125rem;
+}
+
+.first-header-row {
+  min-height: 2rem;
+  border-bottom: none;
+
+  mat-header-cell {
+    align-items: flex-end;
+  }
+}
+
+.second-header-row {
+  min-height: 1.75rem;
+  font-style: italic;
+
+  mat-header-cell {
+    align-items: flex-start;
+  }
 }

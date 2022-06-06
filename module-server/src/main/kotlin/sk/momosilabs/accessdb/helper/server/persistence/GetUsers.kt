@@ -9,7 +9,6 @@ import org.springframework.jdbc.core.JdbcTemplate
 import org.springframework.jdbc.core.RowMapper
 import org.springframework.stereotype.Service
 import sk.momosilabs.accessdb.helper.server.entity.*
-import java.util.stream.Collectors
 
 @Service
 class GetUsers(
@@ -23,7 +22,7 @@ class GetUsers(
               Doklady.${FIRST_NAME.f()} AS firstName,
               Doklady.${LAST_NAME.f()} AS lastName
             FROM Doklady
-            WHERE Doklady.[id_ziskatel] IS NOT NULL
+            WHERE Doklady.[id_pozicia] != 11
             ORDER BY Doklady.${USER_ID.f()}!=31, Doklady.${LAST_NAME.f()}, Doklady.${FIRST_NAME.f()};
                     """.trimMargin(), RowMapper { rs, _ ->
             val firstName = rs.getString("firstName")

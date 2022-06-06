@@ -37,7 +37,7 @@ class GetUsers(
     }
 
     fun retrievePage(pageable: Pageable): Page<UserDetail> {
-        var whereClause = "Doklady.[id_ziskatel] IS NOT NULL"
+        var whereClause = "Doklady.[id_pozicia] != 11"
         // MS Access sorting is broken when empty fields are considered
         for (field in pageable.sort.get().map { UserField.valueOf(it.property) }.filter { it.filterEmptyOnOrder }) {
             whereClause += " AND ${field.original} IS NOT NULL"

@@ -88,7 +88,8 @@ export class RankingPageComponent {
     const filterValue = key.toLowerCase();
     return this.users.filter(user =>
       `${user.firstName} ${user.lastName}`!.toLowerCase().startsWith(filterValue) ||
-      `${user.lastName} ${user.firstName}`!.toLowerCase().startsWith(filterValue)
+      `${user.lastName} ${user.firstName}`!.toLowerCase().startsWith(filterValue) ||
+      user.id!.toString() === filterValue
     ).slice(0, 20);
   }
 

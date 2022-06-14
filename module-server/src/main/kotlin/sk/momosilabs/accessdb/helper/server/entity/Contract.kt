@@ -10,5 +10,7 @@ data class Contract(
     val userId: Long,
     val dividerId: Long,
     val dateOfAgreement: LocalDate,
+    val clientId: Long,
+    val contractsCountBeforeThisPeriod: Int,
     var shareTo: Collection<AgreementShare>,
 )

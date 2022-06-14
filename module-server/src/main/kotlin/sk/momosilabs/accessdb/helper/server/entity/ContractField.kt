@@ -3,6 +3,7 @@ package sk.momosilabs.accessdb.helper.server.entity
 enum class ContractField(val fieldName: String, val original: String) {
     Id("id", "id_zmluva"),
     UserId("userId", "id_advisor"),
+    ClientId("clientId", "id_client"),
     Score("score", "[Pocet jednotiek]"),
     RegistrationDate("registrationDate", "[Dátum zapísania do DB]"),
     DividerId("dividerId", "id_rozdelovac"),

@@ -64,6 +64,7 @@ class RankingController(
     private fun buildTree(relationsByUserId: Map<Long, List<UserRelation>>, rootId: Long) =
         buildTreeRecursively(
                 allRelations = relationsByUserId,
+            // TODO exception handling
                 currentNode = relationsByUserId[rootId]!!.first().adopter.generateNode(null),
                 processedIds = mutableSetOf(),
         )

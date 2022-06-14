@@ -12,29 +12,28 @@ class GetAgreements(
         private val jdbcTemplate: JdbcTemplate,
 ) {
 
-    fun getBetween(start: LocalDate, end: LocalDate): Collection<Agreement> {
+    fun getBetween(start: LocalDate, end: LocalDate): Collection<Contract> {
         val startValue = start.format(msAccessDateFormatter)
         val endValue = end.plusDays(1).format(msAccessDateFormatter)
 
         return jdbcTemplate.query("""
-            SELECT Zmluvy.id_zmluva AS id,
-              Zmluvy.${PARTNER_ID.f()} AS userId,
-              Zmluvy.${SCORE.f()} AS score,
-              Zmluvy.${REGISTRATION_DATE.f()} AS timestamp,
-              Zmluvy.id_rozdelovac AS dividerId,
-              Zmluvy.${REGISTRATION_DATE.f()} AS dateOfAgreement,
-              Produkty.${IS_DEATH.f()} AS isDeath
+            SELECT ${ContractField.Id.formatSelect()},
+                ${ContractField.UserId.formatSelect()},
+                ${ContractField.Score.formatSelect()},
+                ${ContractField.RegistrationDate.formatSelect()},
+                ${ContractField.DividerId.formatSelect()},
+                ${ContractField.IsNonLifeFlag.formatSelect()}
             FROM Produkty
               INNER JOIN Zmluvy ON Produkty.id_produkt = Zmluvy.id_produkt
-            WHERE (((Zmluvy.${REGISTRATION_DATE.f()})>=$startValue And (Zmluvy.${REGISTRATION_DATE.f()})<$endValue));
+            WHERE (((Zmluvy.${ContractField.RegistrationDate.original})>=$startValue And (Zmluvy.${ContractField.RegistrationDate.original})<$endValue));
         """.trimMargin(), RowMapper { rs, _ ->
-            return@RowMapper Agreement(
-                    id = rs.getLong("id"),
-                    score = rs.getBigDecimal("score")?.setScale(6) ?: BigDecimal.ZERO,
-                    isLife = !rs.getBoolean("isDeath"),
-                    userId = rs.getLong("userId"),
-                    dividerId = rs.getLong("dividerId"),
-                    dateOfAgreement = rs.getTimestamp("dateOfAgreement").toLocalDateTime().toLocalDate(),
+            return@RowMapper Contract(
+                    id = rs.getLong(ContractField.Id.fieldName),
+                    score = rs.getBigDecimal(ContractField.Score.fieldName)?.setScale(6) ?: BigDecimal.ZERO,
+                    isLife = !rs.getBoolean(ContractField.IsNonLifeFlag.fieldName),
+                    userId = rs.getLong(ContractField.UserId.fieldName),
+                    dividerId = rs.getLong(ContractField.DividerId.fieldName),
+                    dateOfAgreement = rs.getTimestamp(ContractField.RegistrationDate.fieldName).toLocalDateTime().toLocalDate(),
                     shareTo = emptyList(),
             )
         })

@@ -13,5 +13,5 @@ enum class UserField(val fieldName: String, val original: String, val filterEmpt
     fun formatSelect(tableAlias: String? = null) =
         if (tableAlias == null)
             "$original AS $fieldName"
-        else "$original AS $tableAlias.$fieldName"
+        else "$original AS $tableAlias$fieldName"
 }

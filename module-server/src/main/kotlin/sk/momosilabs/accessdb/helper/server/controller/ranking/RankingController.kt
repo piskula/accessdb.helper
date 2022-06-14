@@ -15,7 +15,7 @@ import sk.momosilabs.accessdb.helper.server.persistence.GetUserRelations
 class RankingController(
         private val getUserRelations: GetUserRelations,
         private val getUserDividers: GetUserDividers,
-        private val getAgreements: GetAgreements,
+        private val getContracts: GetAgreements,
 ) : RankingApi {
 
     companion object {
@@ -28,16 +28,16 @@ class RankingController(
         val relationsByUserId = getUserRelations.retrieveAll().groupBy { it.adopter.id }
         val rootUser = buildTree(relationsByUserId, rootId = input.userId)
 
-        val agreements = getAgreements.getBetween(start = input.startDate, end = input.endDate)
-        fillDividersIntoAgreements(
-                agreements = agreements,
+        val contracts = getContracts.getBetween(start = input.startDate, end = input.endDate)
+        fillDividersIntoContracts(
+                contracts = contracts,
                 dividers = getUserDividers.retrieveAll(input.startDate, input.endDate),
         )
-        val agreementsByUserId = agreements.groupBy { it.userId }
+        val contractsByUserId = contracts.groupBy { it.userId }
 
         val allUsersCollection = getAllUserNodesRecursively(rootUser).toMutableList()
         allUsersCollection.forEach {
-            it.setAgreements(agreements = agreementsByUserId[it.id] ?: emptyList())
+            it.setContracts(contracts = contractsByUserId[it.id] ?: emptyList())
         }
 
         // remove empty leaves (empty s.r.o. companies, at least 1 iteration over leaves)
@@ -114,25 +114,25 @@ class RankingController(
             isCompany = isCompany,
     )
 
-    private fun fillDividersIntoAgreements(
-            agreements: Collection<Agreement>,
-            dividers: Collection<UserShareTo>,
+    private fun fillDividersIntoContracts(
+        contracts: Collection<Contract>,
+        dividers: Collection<UserShareTo>,
     ) {
         val dividersById = dividers.groupBy { it.id }
 
-        val missingDividersIds = agreements.mapTo(HashSet()) { it.dividerId }
+        val missingDividersIds = contracts.mapTo(HashSet()) { it.dividerId }
                 .minus(dividers.mapTo(HashSet()) { it.id })
         if (missingDividersIds.isNotEmpty())
             logger.error("There are dividers, that were not found within this time scope: $missingDividersIds")
 
-        // fill dividers info into every agreement
-        agreements.forEach { agr ->
-            agr.shareTo = dividersById[agr.dividerId]?.map {
+        // fill dividers info into every contract
+        contracts.forEach { ctr ->
+            ctr.shareTo = dividersById[ctr.dividerId]?.map {
                 AgreementShare(
-                        percentageToShare = if (agr.isLife) it.sharePercentageLife else it.sharePercentageDeath,
+                        percentageToShare = if (ctr.isLife) it.sharePercentageLife else it.sharePercentageNonLife,
                         shareToUserId = it.shareToId,
                 )
-            } ?: throw Exception("There is no valid divider [divider id = ${agr.dividerId}] in time for agreement [agreement id = ${agr.id} from ${agr.dateOfAgreement}]")
+            } ?: throw Exception("There is no valid divider [divider id = ${ctr.dividerId}] in time for contract [contract id = ${ctr.id} from ${ctr.dateOfAgreement}]")
         }
 
     }
@@ -142,6 +142,6 @@ class RankingController(
     }
 
     private fun UserNode.isEmpty() =
-            children.isEmpty() && agreementsLife.isEmpty() && agreementsDeath.isEmpty() && parent != null
+            children.isEmpty() && contractsLife.isEmpty() && contractsNonLife.isEmpty() && parent != null
 
 }

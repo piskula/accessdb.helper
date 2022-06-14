@@ -15,7 +15,7 @@ data class UserShareTo(
     val userId: Long,
     val shareToId: Long,
     val sharePercentageLife: BigDecimal,
-    val sharePercentageDeath: BigDecimal,
+    val sharePercentageNonLife: BigDecimal,
 )
 
 data class UserShareToDetail(
@@ -25,5 +25,5 @@ data class UserShareToDetail(
     val validityEnd: LocalDate?,
     val shareTo: UserSimple,
     val sharePercentageLife: BigDecimal,
-    val sharePercentageDeath: BigDecimal,
+    val sharePercentageNonLife: BigDecimal,
 )

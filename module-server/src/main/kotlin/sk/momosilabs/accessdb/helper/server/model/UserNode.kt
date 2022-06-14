@@ -1,6 +1,6 @@
 package sk.momosilabs.accessdb.helper.server.model
 
-import sk.momosilabs.accessdb.helper.server.entity.Agreement
+import sk.momosilabs.accessdb.helper.server.entity.Contract
 import java.math.BigDecimal
 
 data class UserNode(
@@ -17,15 +17,15 @@ data class UserNode(
     val children: MutableSet<UserNode> = mutableSetOf(),
 
         // data for calculation
-    var agreementsLife: List<Agreement> = emptyList(),
-    var agreementsDeath: List<Agreement> = emptyList(),
+    var contractsLife: List<Contract> = emptyList(),
+    var contractsNonLife: List<Contract> = emptyList(),
 
         // ranking fields
     var personalRanking: BigDecimal = BigDecimal.ZERO,
     var bonusFromChildrenLife: BigDecimal = BigDecimal.ZERO,
-    val bonusFromChildrenLifeAgreements: MutableList<Agreement> = mutableListOf(),
-    var bonusFromChildrenDeath: BigDecimal = BigDecimal.ZERO,
-    val bonusFromChildrenDeathAgreements: MutableList<Agreement> = mutableListOf(),
+    val bonusFromChildrenLifeContracts: MutableList<Contract> = mutableListOf(),
+    var bonusFromChildrenNonLife: BigDecimal = BigDecimal.ZERO,
+    val bonusFromChildrenNonLifeContracts: MutableList<Contract> = mutableListOf(),
 ) {
     override fun equals(other: Any?) = other is UserNode && id == other.id
 
@@ -33,14 +33,14 @@ data class UserNode(
 
     override fun toString() = "ID=$id ($firstName $lastName) lvl=$level"
 
-    fun setAgreements(agreements: Collection<Agreement>) {
-        val byIsLife = agreements.groupBy { it.isLife }
-        this.agreementsLife = byIsLife.getOrDefault(true, emptyList())
-        this.agreementsDeath = byIsLife.getOrDefault(false, emptyList())
+    fun setContracts(contracts: Collection<Contract>) {
+        val byIsLife = contracts.groupBy { it.isLife }
+        this.contractsLife = byIsLife.getOrDefault(true, emptyList())
+        this.contractsNonLife = byIsLife.getOrDefault(false, emptyList())
     }
 
-    fun getScoreSumLife() = agreementsLife.sumOf { it.score }
-    fun getScoreSumDeath() = agreementsDeath.sumOf { it.score }
+    fun getScoreSumLife() = contractsLife.sumOf { it.score }
+    fun getScoreSumNonLife() = contractsNonLife.sumOf { it.score }
 
     fun isLeaf() = children.isEmpty()
 
@@ -52,7 +52,7 @@ data class UserNode(
         else
             listOf(this).plus(parent.getSortedListOfParentsWithMyself())
 
-    fun isResultWiseEmpty() = agreementsLife.isEmpty() && agreementsDeath.isEmpty()
-        && bonusFromChildrenLifeAgreements.isEmpty() && bonusFromChildrenDeathAgreements.isEmpty()
+    fun isResultWiseEmpty() = contractsLife.isEmpty() && contractsNonLife.isEmpty()
+        && bonusFromChildrenLifeContracts.isEmpty() && bonusFromChildrenNonLifeContracts.isEmpty()
 
 }

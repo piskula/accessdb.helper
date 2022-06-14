@@ -2,9 +2,6 @@ package sk.momosilabs.accessdb.helper.server.entity
 
 import java.time.LocalDate
 
-const val FIRST_NAME = "Meno"
-const val LAST_NAME = "Priezvisko"
-
 data class UserDetail(
     val id: Long,
     val firstName: String,

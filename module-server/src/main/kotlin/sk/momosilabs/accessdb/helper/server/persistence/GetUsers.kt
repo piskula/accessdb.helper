@@ -15,16 +15,15 @@ class GetUsers(
         private val jdbcTemplate: JdbcTemplate,
 ) {
 
-    fun retrieveAll(): Collection<UserSimple> {
-
-        return jdbcTemplate.query("""
-            SELECT Doklady.${USER_ID.f()} AS id,
-              Doklady.${FIRST_NAME.f()} AS firstName,
-              Doklady.${LAST_NAME.f()} AS lastName
+    fun retrieveAll(): Collection<UserSimple> =
+        jdbcTemplate.query("""
+            SELECT ${UserField.Id.formatSelect()},
+                ${UserField.FirstName.formatSelect()},
+                ${UserField.LastName.formatSelect()}
             FROM Doklady
-            WHERE Doklady.[id_pozicia] != 11
-            ORDER BY Doklady.${USER_ID.f()}!=31, Doklady.${LAST_NAME.f()}, Doklady.${FIRST_NAME.f()};
-                    """.trimMargin(), RowMapper { rs, _ ->
+            WHERE [id_pozicia] != 11
+            ORDER BY ${UserField.Id.original} != 31, ${UserField.LastName.original}, ${UserField.FirstName.original};
+        """.trimMargin(), RowMapper { rs, _ ->
             val firstName = rs.getString("firstName")
             return@RowMapper UserSimple(
                     id = rs.getLong("id"),
@@ -33,10 +32,9 @@ class GetUsers(
                     isCompany = firstName.isFirstNameCompany(),
             )
         })
-    }
 
     fun retrievePage(pageable: Pageable): Page<UserDetail> {
-        var whereClause = "Doklady.[id_pozicia] != 11"
+        var whereClause = "[id_pozicia] != 11"
         // MS Access sorting is broken when empty fields are considered
         for (field in pageable.sort.get().map { UserField.valueOf(it.property) }.filter { it.filterEmptyOnOrder }) {
             whereClause += " AND ${field.original} IS NOT NULL"

@@ -22,7 +22,7 @@ class GetUserDividers(
               Rozdelovace.${USER_ID.f()} AS userId,
               [Rozdelovace Doklady].${USER_SHARE_TO_ID.f()} AS shareToId,
               [Rozdelovace Doklady].${PERCENTAGE_LIFE.f()} AS percentageLife,
-              [Rozdelovace Doklady].${PERCENTAGE_DEATH.f()} AS percentageDeath
+              [Rozdelovace Doklady].${PERCENTAGE_DEATH.f()} AS percentageNonLife
             FROM Rozdelovace
               INNER JOIN [Rozdelovace Doklady] ON Rozdelovace.id_rozdelovac = [Rozdelovace Doklady].id_rozdelovac
             WHERE (Rozdelovace.${VALIDITY_END.f()} IS NULL OR Rozdelovace.${VALIDITY_END.f()} >= $validityStart)
@@ -34,7 +34,7 @@ class GetUserDividers(
                     shareToId = rs.getLong("shareToId"),
                     sharePercentageLife = rs.getBigDecimal("percentageLife")
                             .divide(BigDecimal.TEN, 2, RoundingMode.HALF_UP),
-                    sharePercentageDeath = rs.getBigDecimal("percentageDeath")
+                    sharePercentageNonLife = rs.getBigDecimal("percentageNonLife")
                             .divide(BigDecimal.TEN, 2, RoundingMode.HALF_UP),
             )
         })
@@ -48,10 +48,10 @@ class GetUserDividers(
               Rozdelovace.${VALIDITY_START.f()} AS validityStart,
               Rozdelovace.${VALIDITY_END.f()} AS validityEnd,
               [Rozdelovace Doklady].${USER_SHARE_TO_ID.f()} AS shareToId,
-              Doklady.${FIRST_NAME.f()} AS firstName,
-              Doklady.${LAST_NAME.f()} AS lastName,
+              Doklady.${UserField.FirstName.original} AS firstName,
+              Doklady.${UserField.LastName.original} AS lastName,
               [Rozdelovace Doklady].${PERCENTAGE_LIFE.f()} AS percentageLife,
-              [Rozdelovace Doklady].${PERCENTAGE_DEATH.f()} AS percentageDeath
+              [Rozdelovace Doklady].${PERCENTAGE_DEATH.f()} AS percentageNonLife
             FROM Rozdelovace
               INNER JOIN [Rozdelovace Doklady] ON Rozdelovace.id_rozdelovac = [Rozdelovace Doklady].id_rozdelovac
               LEFT JOIN Doklady ON Doklady.id_doklad = [Rozdelovace Doklady].${USER_SHARE_TO_ID.f()}
@@ -71,7 +71,7 @@ class GetUserDividers(
                 ),
                 sharePercentageLife = rs.getBigDecimal("percentageLife")
                     .divide(BigDecimal.TEN, 2, RoundingMode.HALF_UP),
-                sharePercentageDeath = rs.getBigDecimal("percentageDeath")
+                sharePercentageNonLife = rs.getBigDecimal("percentageNonLife")
                     .divide(BigDecimal.TEN, 2, RoundingMode.HALF_UP),
             )
         })

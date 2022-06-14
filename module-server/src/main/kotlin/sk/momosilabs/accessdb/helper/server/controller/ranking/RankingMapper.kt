@@ -18,13 +18,13 @@ fun List<UserNode>.toDto() = RankingOutputDTO(
             levelName = it.levelName,
             personalRanking = it.personalRanking,
             personalLife = it.getScoreSumLife(),
-            personalDeath = it.getScoreSumDeath(),
+            personalDeath = it.getScoreSumNonLife(),
             bonusFromChildrenLife = it.bonusFromChildrenLife,
-            bonusFromChildrenDeath = it.bonusFromChildrenDeath,
-            agreementsLifeAmount = it.agreementsLife.size,
-            agreementsDeathAmount = it.agreementsDeath.size,
-            bonusAgreementsLifeAmount = it.bonusFromChildrenLifeAgreements.size,
-            bonusAgreementsDeathAmount = it.bonusFromChildrenDeathAgreements.size,
+            bonusFromChildrenDeath = it.bonusFromChildrenNonLife,
+            agreementsLifeAmount = it.contractsLife.size,
+            agreementsDeathAmount = it.contractsNonLife.size,
+            bonusAgreementsLifeAmount = it.bonusFromChildrenLifeContracts.size,
+            bonusAgreementsDeathAmount = it.bonusFromChildrenNonLifeContracts.size,
         )
     }
 )

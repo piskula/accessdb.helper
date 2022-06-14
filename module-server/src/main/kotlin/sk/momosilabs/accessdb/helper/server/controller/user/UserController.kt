@@ -34,7 +34,7 @@ class UserController(
                 shares = it.value.map { UserShareRelationDTO(
                     user = it.shareTo.toDto(),
                     shareLife = it.sharePercentageLife.multiply(BigDecimal.valueOf(100)).toInt(),
-                    shareDeath = it.sharePercentageDeath.multiply(BigDecimal.valueOf(100)).toInt(),
+                    shareDeath = it.sharePercentageNonLife.multiply(BigDecimal.valueOf(100)).toInt(),
                 ) }
             ) }
             .sortedByDescending { it.validityStart }

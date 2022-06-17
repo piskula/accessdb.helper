@@ -1,8 +1,9 @@
 import { Component, ViewChild} from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from "@angular/forms";
+import { HttpClient, HttpErrorResponse, HttpResponse } from "@angular/common/http";
 import { MatDatepicker } from "@angular/material/datepicker";
 import { MatStepper } from "@angular/material/stepper";
-import { finalize, map, Observable, startWith, take, tap } from "rxjs";
+import { catchError, finalize, map, Observable, of, share, startWith, take, tap } from "rxjs";
 import { RankingOutputDTO, UserManagementService, UserRankingCalculatorService, UserSimpleDTO } from '@cpm/api'
 
 import * as _moment from 'moment';
@@ -23,6 +24,7 @@ export class RankingPageComponent {
   filteredUsers: Observable<UserSimpleDTO[]>;
 
   loadingResults = false;
+  loadingExcel = false;
   result: RankingOutputDTO | null = null;
 
   userSelectGroup: FormGroup;
@@ -33,6 +35,7 @@ export class RankingPageComponent {
     private formBuilder: FormBuilder,
     private userRankingCalculatorService: UserRankingCalculatorService,
     private userManagementService: UserManagementService,
+    private httpClient: HttpClient,
   ) {}
 
   ngOnInit() {
@@ -133,6 +136,52 @@ export class RankingPageComponent {
         this.stepper.next();
       });
     }
+  }
+
+  performCalculationAndSaveToExcel() {
+    this.loadingExcel = true;
+
+    if (this.dateFrom.valid && this.dateTo.valid && this.userSelectGroup.valid) {
+      this.download('/api/ranking/excel', 'default.xlsx')
+        .pipe(
+          take(1),
+          finalize(() => this.loadingExcel = false),
+        ).subscribe();
+    }
+  }
+
+  // TODO refactor, make more generic
+  private download(url: string, defaultFilename: string): Observable<HttpResponse<Blob> | null> {
+    const result = this.httpClient.get<Blob>(url, {
+      observe: 'response',
+      responseType: 'blob' as 'json'
+    }).pipe(
+      take(1),
+      tap(response => {
+        const binaryData = [response?.body as Blob];
+        const objectUrl = window.URL.createObjectURL(new Blob(binaryData));
+        const link = document.createElement('a');
+        const contentDispositionHeader = response?.headers.get('content-disposition');
+        const indexOfFilenameLabel = contentDispositionHeader?.indexOf('filename=') || -1;
+        const filename = indexOfFilenameLabel ? contentDispositionHeader?.substr(indexOfFilenameLabel + 10, contentDispositionHeader?.length - indexOfFilenameLabel - 11) || defaultFilename : defaultFilename;
+        document.body.appendChild(link);
+        link.setAttribute('style', 'display: none');
+        link.setAttribute('target', 'blank');
+        link.href = objectUrl;
+        link.download = filename;
+        link.click();
+        window.URL.revokeObjectURL(objectUrl);
+        link.remove();
+      }),
+      catchError((error: HttpErrorResponse) => {
+          console.error('Failed to download the file', error);
+          return of(null);
+        }
+      ),
+      share()
+    );
+    result.subscribe();
+    return result;
   }
 
   reset() {

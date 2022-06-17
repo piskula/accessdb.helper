@@ -20,6 +20,9 @@ dependencies {
     // make swagger documentation available
     implementation("org.springdoc:springdoc-openapi-ui:1.6.8")
 
+    // excel export
+    implementation("org.apache.poi:poi-ooxml:5.2.2")
+
     testImplementation("org.springframework.boot:spring-boot-starter-test")
 }
 

@@ -20,7 +20,6 @@ fun UserNode.performCalculation() {
 
 private fun List<Contract>.propagateTo(parentsById: Map<Long, UserNode>, propFunc: (UserNode, Contract) -> Unit) {
     forEach { contract ->
-        // TODO discuss this filter if correct
         // propagate to parent only if share is a non-zero value
         contract.shareTo.filter { it.percentageToShare.compareTo(BigDecimal.ZERO) != 0 }.forEach { shareTo ->
             // if user to share is located in parents, then perform propagation function

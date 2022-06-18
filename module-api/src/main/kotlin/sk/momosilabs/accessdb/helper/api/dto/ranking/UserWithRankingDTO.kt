@@ -16,4 +16,5 @@ data class UserWithRankingDTO(
     val agreementsDeathAmount: Int,
     val bonusAgreementsLifeAmount: Int,
     val bonusAgreementsDeathAmount: Int,
+    val newClientsAmount: Int,
 )

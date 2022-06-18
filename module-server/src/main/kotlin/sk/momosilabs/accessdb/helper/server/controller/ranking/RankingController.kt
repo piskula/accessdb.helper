@@ -19,14 +19,18 @@ class RankingController(
     }
 
     override fun calculateRanking(input: RankingInputDTO) =
-        rankingCalculatorService.calculateRanking(input)
+        rankingCalculatorService.calculateRanking(input).toDto()
 
-    override fun calculateRankingToExcel(): ResponseEntity<ByteArrayResource> =
+    override fun calculateRankingToExcel(
+        userId: Long,
+        startDate: LocalDate,
+        endDate: LocalDate
+    ): ResponseEntity<ByteArrayResource> =
         rankingExcelExportService.createExcelFrom(
             rankingResult = rankingCalculatorService.calculateRanking(
-                // TODO send as request params
-                RankingInputDTO(userId = 31, startDate = LocalDate.of(2022, 2, 1), LocalDate.of(2022, 2, 28))
-            )
+                RankingInputDTO(userId = userId, startDate = startDate, endDate = endDate)
+            ),
+            userName = "CPM Associates s.r.o.",
         )
 
 }

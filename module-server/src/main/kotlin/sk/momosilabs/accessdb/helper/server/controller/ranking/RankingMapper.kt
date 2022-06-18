@@ -25,6 +25,7 @@ fun List<UserNode>.toDto() = RankingOutputDTO(
             agreementsDeathAmount = it.contractsNonLife.size,
             bonusAgreementsLifeAmount = it.bonusFromChildrenLifeContracts.size,
             bonusAgreementsDeathAmount = it.bonusFromChildrenNonLifeContracts.size,
+            newClientsAmount = it.clientIdsWithZeroPreviousContracts.size,
         )
     }
 )

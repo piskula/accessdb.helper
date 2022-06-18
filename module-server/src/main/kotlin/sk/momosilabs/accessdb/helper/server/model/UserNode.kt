@@ -19,6 +19,7 @@ data class UserNode(
         // data for calculation
     var contractsLife: List<Contract> = emptyList(),
     var contractsNonLife: List<Contract> = emptyList(),
+    var clientIdsWithZeroPreviousContracts: MutableSet<Long> = mutableSetOf(),
 
         // ranking fields
     var personalRanking: BigDecimal = BigDecimal.ZERO,
@@ -37,6 +38,9 @@ data class UserNode(
         val byIsLife = contracts.groupBy { it.isLife }
         this.contractsLife = byIsLife.getOrDefault(true, emptyList())
         this.contractsNonLife = byIsLife.getOrDefault(false, emptyList())
+        this.clientIdsWithZeroPreviousContracts.addAll(
+            contracts.filter { it.contractsCountBeforeThisPeriod == 0 }.mapTo(HashSet()) { it.clientId }
+        )
     }
 
     fun getScoreSumLife() = contractsLife.sumOf { it.score }

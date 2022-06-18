@@ -142,7 +142,10 @@ export class RankingPageComponent {
     this.loadingExcel = true;
 
     if (this.dateFrom.valid && this.dateTo.valid && this.userSelectGroup.valid) {
-      this.download('/api/ranking/excel', 'default.xlsx')
+      const userId = this.userSelectGroup.get('userId')!.value
+      const startDate = this.dateFrom.value.format('YYYY-MM-DD');
+      const endDate = this.dateTo.value.format('YYYY-MM-DD');
+      this.download(`/api/ranking/excel?userId=${userId}&startDate=${startDate}&endDate=${endDate}`, 'default.xlsx')
         .pipe(
           take(1),
           finalize(() => this.loadingExcel = false),

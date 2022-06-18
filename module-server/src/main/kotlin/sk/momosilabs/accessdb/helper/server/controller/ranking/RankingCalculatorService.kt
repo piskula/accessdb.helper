@@ -3,7 +3,6 @@ package sk.momosilabs.accessdb.helper.server.controller.ranking
 import org.slf4j.LoggerFactory
 import org.springframework.stereotype.Service
 import sk.momosilabs.accessdb.helper.api.dto.ranking.RankingInputDTO
-import sk.momosilabs.accessdb.helper.api.dto.ranking.RankingOutputDTO
 import sk.momosilabs.accessdb.helper.server.entity.*
 import sk.momosilabs.accessdb.helper.server.model.UserNode
 import sk.momosilabs.accessdb.helper.server.persistence.GetAgreements
@@ -21,7 +20,7 @@ class RankingCalculatorService(
         private val logger = LoggerFactory.getLogger(RankingCalculatorService::class.java)
     }
 
-    fun calculateRanking(input: RankingInputDTO): RankingOutputDTO {
+    fun calculateRanking(input: RankingInputDTO): List<UserNode> {
         logger.info("calculateRanking triggered")
 
         val relationsByUserId = getUserRelations.retrieveAll().groupBy { it.adopter.id }
@@ -56,7 +55,7 @@ class RankingCalculatorService(
         }
 
         logger.info("calculateRanking finished")
-        return allUsersCollection.filter { !it.isResultWiseEmpty() }.sortedByDescending { it.personalRanking }.toDto()
+        return allUsersCollection.filter { !it.isResultWiseEmpty() }.sortedByDescending { it.personalRanking }
     }
 
 

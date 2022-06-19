@@ -8,6 +8,9 @@ import sk.momosilabs.accessdb.helper.server.model.UserNode
 import sk.momosilabs.accessdb.helper.server.persistence.GetAgreements
 import sk.momosilabs.accessdb.helper.server.persistence.GetUserDividers
 import sk.momosilabs.accessdb.helper.server.persistence.GetUserRelations
+import sk.momosilabs.accessdb.helper.server.utils.exception.ApplicationExceptionEnum.CircularDependencyWithinStructure
+import sk.momosilabs.accessdb.helper.server.utils.exception.ApplicationExceptionEnum.DividerNotFound
+import sk.momosilabs.accessdb.helper.server.utils.exception.ApplicationExceptionEnum.NoRootRelations
 
 @Service
 class RankingCalculatorService(
@@ -59,13 +62,16 @@ class RankingCalculatorService(
     }
 
 
-    private fun buildTree(relationsByUserId: Map<Long, List<UserRelation>>, rootId: Long) =
-        buildTreeRecursively(
-                allRelations = relationsByUserId,
-            // TODO exception handling
-                currentNode = relationsByUserId[rootId]!!.first().adopter.generateNode(null),
-                processedIds = mutableSetOf(),
+    private fun buildTree(relationsByUserId: Map<Long, List<UserRelation>>, rootId: Long): UserNode {
+        val rootRelations = relationsByUserId[rootId] ?: throw NoRootRelations.build(
+            detailMessage = "For selected root User ID $rootId there are no relations about him adopting someone. Does he have a structure really? \uD83E\uDD14"
         )
+        return buildTreeRecursively(
+            allRelations = relationsByUserId,
+            currentNode = rootRelations.first().adopter.generateNode(null),
+            processedIds = mutableSetOf(),
+        )
+    }
 
     private fun buildTreeRecursively(
             allRelations: Map<Long, List<UserRelation>>,
@@ -74,8 +80,7 @@ class RankingCalculatorService(
     ): UserNode {
         // detect circular dependency, so that will cause infinite loop
         if (processedIds.contains(currentNode.id)) {
-            logger.error("duplication for ${currentNode.id}")
-            throw Exception("There is an infinite loop within the structure.")
+            throw CircularDependencyWithinStructure.build()
         } else {
             processedIds.add(currentNode.id)
         }
@@ -131,7 +136,12 @@ class RankingCalculatorService(
                         percentageToShare = if (ctr.isLife) it.sharePercentageLife else it.sharePercentageNonLife,
                         shareToUserId = it.shareToId,
                 )
-            } ?: throw Exception("There is no valid divider [divider id = ${ctr.dividerId}] in time for contract [contract id = ${ctr.id} from ${ctr.dateOfAgreement}]")
+            } ?: throw DividerNotFound.build(
+                detailMessages = listOf(
+                    "Divider ID ${ctr.dividerId} has not been found in specified timespan for Contract ID ${ctr.id}.",
+                    "Maybe data are inconsistent and bonus dividers for user changed? \uD83E\uDD14",
+                )
+            )
         }
 
     }

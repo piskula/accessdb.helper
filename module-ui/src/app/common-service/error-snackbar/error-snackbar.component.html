@@ -1,0 +1,6 @@
+<!--TODO improve styling-->
+<span>{{ data.message }}</span>
+<ul *ngIf="data.detailMessages.length">
+    <li *ngFor="let line of data.detailMessages">{{ line }}</li>
+</ul>
+<mat-icon (click)="snackRef.dismiss()">close</mat-icon>

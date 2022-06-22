@@ -9,6 +9,7 @@ import { RankingOutputDTO, UserManagementService, UserRankingCalculatorService, 
 import * as _moment from 'moment';
 import { Moment } from 'moment';
 const moment = _moment;
+import { SnackbarPopupService } from "../../common-service/snackbar-popup.service";
 
 @Component({
   selector: 'app-ranking-page',
@@ -25,6 +26,7 @@ export class RankingPageComponent {
 
   loadingResults = false;
   loadingExcel = false;
+  loadingAccessSave = false;
   result: RankingOutputDTO | null = null;
 
   userSelectGroup: FormGroup;
@@ -36,6 +38,7 @@ export class RankingPageComponent {
     private userRankingCalculatorService: UserRankingCalculatorService,
     private userManagementService: UserManagementService,
     private httpClient: HttpClient,
+    private snackBarPopupService: SnackbarPopupService,
   ) {}
 
   ngOnInit() {
@@ -123,11 +126,11 @@ export class RankingPageComponent {
     this.dateRangeGroup.get('hasSuccessfulResult')!.setValue(false);
 
     if (this.dateFrom.valid && this.dateTo.valid && this.userSelectGroup.valid) {
-      this.userRankingCalculatorService.calculateRanking({
-        userId: this.userSelectGroup.get('userId')!.value,
-        startDate: this.dateFrom.value.format('YYYY-MM-DD'),
-        endDate: this.dateTo.value.format('YYYY-MM-DD'),
-      }).pipe(
+      const userId: number = this.userSelectGroup.get('userId')!.value;
+      const startDate: string = this.dateFrom.value.format('YYYY-MM-DD');
+      const endDate: string = this.dateTo.value.format('YYYY-MM-DD');
+
+      this.userRankingCalculatorService.calculateRanking(endDate, startDate, userId).pipe(
         take(1),
         finalize(() => this.loadingResults = false),
       ).subscribe((res: RankingOutputDTO) => {
@@ -142,7 +145,7 @@ export class RankingPageComponent {
     this.loadingExcel = true;
 
     if (this.dateFrom.valid && this.dateTo.valid && this.userSelectGroup.valid) {
-      const userId = this.userSelectGroup.get('userId')!.value
+      const userId = this.userSelectGroup.get('userId')!.value;
       const startDate = this.dateFrom.value.format('YYYY-MM-DD');
       const endDate = this.dateTo.value.format('YYYY-MM-DD');
       this.download(`/api/ranking/excel?userId=${userId}&startDate=${startDate}&endDate=${endDate}`, 'default.xlsx')
@@ -150,6 +153,23 @@ export class RankingPageComponent {
           take(1),
           finalize(() => this.loadingExcel = false),
         ).subscribe();
+    }
+  }
+
+  performCalculationAndStoreToAccess() {
+    this.loadingAccessSave = true;
+
+    if (this.dateFrom.valid && this.dateTo.valid && this.userSelectGroup.valid) {
+      const userId = this.userSelectGroup.get('userId')!.value;
+      const startDate = this.dateFrom.value.format('YYYY-MM-DD');
+      const endDate = this.dateTo.value.format('YYYY-MM-DD');
+
+      this.userRankingCalculatorService.calculateRankingAndSaveToAccess(endDate, startDate, userId).pipe(
+        take(1),
+        finalize(() => this.loadingAccessSave = false),
+      ).subscribe(() => {
+        this.snackBarPopupService.createSuccessPopup('Results successfully stored in Access');
+      });
     }
   }
 

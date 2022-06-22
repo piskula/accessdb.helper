@@ -40,7 +40,7 @@
                 <ng-container matColumnDef="deathBonus">
                     <mat-header-cell *matHeaderCellDef class="justify-end">Death bonus</mat-header-cell>
                     <mat-cell *matCellDef="let share" class="justify-end">
-                        {{ share.shareDeath }}%
+                        <ng-container *ngIf="share.shareDeath">{{ share.shareDeath }}%</ng-container>
                     </mat-cell>
                     <mat-footer-cell *matFooterCellDef class="justify-end">{{ 100 }}%</mat-footer-cell>
                 </ng-container>

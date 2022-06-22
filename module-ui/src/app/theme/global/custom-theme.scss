@@ -1,0 +1,50 @@
+@use '@angular/material' as mat;
+
+// source: https://stackoverflow.com/a/57288409
+@mixin generate-css-vars-and-custom-styles($theme) {
+  $foreground-palette: map-get($theme, foreground);
+  $background-palette: map-get($theme, background);
+  $is-dark-theme: map-get($theme, is-dark);
+
+  $primary-theme: map-get($theme, primary);
+  $primary: mat.get-color-from-palette(map-get($theme, primary));
+  $primary-halftone: mat.get-color-from-palette(map-get($theme, primary), if($is-dark-theme, darker, lighter));
+  $accent: mat.get-color-from-palette(map-get($theme, accent));
+  $warn: mat.get-color-from-palette(map-get($theme, warn));
+  //$error: mat.get-color-from-palette(map-get($theme, error));
+
+  $text: mat.get-color-from-palette($foreground-palette, text);
+  $text-secondary: mat.get-color-from-palette($foreground-palette, secondary-text);
+  $text-contrast: mat.get-color-from-palette($primary-theme, default-contrast);
+  $text-contrast-lighter: mat.get-color-from-palette($primary-theme, lighter-contrast);
+  $text-contrast-darker: mat.get-color-from-palette($primary-theme, darker-contrast);
+  $text-link: if($is-dark-theme, $text, $primary);
+  $underline-color: mat.get-color-from-palette($foreground-palette, text, if($is-dark-theme, .7, .42));
+
+  $background: mat.get-color-from-palette($background-palette, background);
+  $background-card: mat.get-color-from-palette($background-palette, card);
+  $background-lighter: mat.get-color-from-palette($primary-theme, if($is-dark-theme, darker, lighter));
+  $app-bar: mat.get-color-from-palette($background-palette, app-bar);
+  $hover: mat.get-color-from-palette($background-palette, hover);
+  $outline: mat.get-color-from-palette($foreground-palette, divider, if($is-dark-theme, 0.3, 0.12));
+
+  --primary-color: #{$primary};
+  --primary-halftone-color: #{$primary-halftone};
+  --accent-color: #{$accent};
+  --warn-color: #{$warn};
+  --error-color: #{#B71C1C};
+  --success-color: #{#2E7D32};
+  //--info-color: #{#155724};
+
+  --font-color-primary: #{$text};
+  --font-color-secondary: #{$text-secondary};
+  --font-color-contrast: #{$text-contrast};
+  --font-color-contrast-lighter: #{$text-contrast-lighter};
+  --font-color-contrast-darker: #{$text-contrast-darker};
+  --font-text-link: #{$text-link};
+
+  --hover-color: #{$hover};
+  --background: #{$background};
+  --background-card: #{$background-card};
+  --background-lighter: #{$background-lighter};
+}

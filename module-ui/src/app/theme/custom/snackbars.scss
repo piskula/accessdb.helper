@@ -1,0 +1,16 @@
+snack-bar-container.mat-snack-bar-container {
+
+  &.error-snackbar,
+  &.success-snackbar {
+    color: var(--font-color-contrast);
+    font-size: .875rem;
+  }
+
+  &.error-snackbar {
+    background-color: var(--error-color) !important;
+  }
+  &.success-snackbar {
+    background-color: var(--success-color) !important;
+  }
+
+}

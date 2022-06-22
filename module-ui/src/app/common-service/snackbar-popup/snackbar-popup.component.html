@@ -1,0 +1,7 @@
+<span class="header">
+    <mat-icon class="mr-3">{{ data.type === 'success' ? 'check' : 'warning' }}</mat-icon>{{ data.title }}
+</span>
+<ul *ngIf="data.detailMessages?.length">
+    <li *ngFor="let line of data.detailMessages">{{ line }}</li>
+</ul>
+<button class="dismiss" mat-icon-button (click)="snackRef.dismiss()"><mat-icon>close</mat-icon></button>

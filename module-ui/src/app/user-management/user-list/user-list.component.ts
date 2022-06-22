@@ -70,10 +70,6 @@ export class UserListComponent implements AfterViewInit {
       width: '45rem',
       data: { user: user },
     });
-
-    dialogRef.afterClosed().subscribe(result => {
-      console.log(`Dialog result: ${result}`);
-    });
   }
 
 }

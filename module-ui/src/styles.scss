@@ -1,27 +1,25 @@
-/* You can add global styles to this file, and also import other style files */
+@import "src/app/theme/theme";
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+@import "src/app/theme/custom/snackbars";
+@import "src/app/theme/custom/common-margins";
 
-.mr-5 {
-  margin-right: 1rem !important;
+html {
+  scroll-behavior: smooth;
 }
 
-.mr-3 {
-  margin-right: .5rem !important;
+html, body {
+  height: 100%;
+  font-size: 16px;
 }
 
-.mt-5 {
-  margin-top: 1rem !important;
+body {
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  image-rendering: auto;
 }
 
-.mb-5 {
-  margin-bottom: 1rem !important;
-}
-
-.ml-3 {
-  margin-left: .5rem !important;
-}
 
 .mat-tooltip.ranking-tooltip {
   font-size: .875rem !important;

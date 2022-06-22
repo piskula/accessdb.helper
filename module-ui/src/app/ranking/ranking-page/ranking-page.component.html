@@ -92,12 +92,17 @@
                 </button>
                 <button mat-flat-button color="primary" (click)="reset()"><mat-icon class="mr-3">delete</mat-icon>Reset</button>
 
-                <button class="float-right ml-3" mat-stroked-button color="warn"><mat-icon class="mr-3">system_update_alt</mat-icon>Store to MS Access</button>
-                <button class="float-right ml-3" mat-stroked-button (click)="performCalculationAndSaveToExcel()" [disabled]="loadingExcel">
-                    <mat-icon *ngIf="!loadingExcel">file_download</mat-icon>
+                <button class="float-right ml-3" mat-stroked-button color="warn"
+                        (click)="performCalculationAndStoreToAccess()" [disabled]="loadingAccessSave">
+                    <mat-icon *ngIf="!loadingAccessSave" class="mr-3">system_update_alt</mat-icon>
+                    <mat-spinner diameter="20" class="mr-3" *ngIf="loadingAccessSave"></mat-spinner>Store to MS Access
+                </button>
+                <button class="float-right ml-3" mat-stroked-button color="primary"
+                        (click)="performCalculationAndSaveToExcel()" [disabled]="loadingExcel">
+                    <mat-icon *ngIf="!loadingExcel" class="mr-3">file_download</mat-icon>
                     <mat-spinner diameter="20" class="mr-3" *ngIf="loadingExcel"></mat-spinner>Excel
                 </button>
-                <button class="float-right ml-3" mat-stroked-button><mat-icon class="mr-3">file_download</mat-icon>PDF</button>
+                <button class="float-right ml-3" mat-stroked-button color="accent"><mat-icon class="mr-3">file_download</mat-icon>PDF</button>
             </div>
 
         </mat-step>

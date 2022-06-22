@@ -8,9 +8,7 @@ import org.springframework.http.MediaType
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PostMapping
-import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestParam
-import sk.momosilabs.accessdb.helper.api.dto.ranking.RankingInputDTO
 import sk.momosilabs.accessdb.helper.api.dto.ranking.RankingOutputDTO
 import java.time.LocalDate
 
@@ -22,8 +20,12 @@ interface RankingApi {
     }
 
     @ApiOperation("Perform calculation for given time period and returns result")
-    @PostMapping(ENDPOINT, consumes = [MediaType.APPLICATION_JSON_VALUE])
-    fun calculateRanking(@RequestBody input: RankingInputDTO): RankingOutputDTO
+    @GetMapping(ENDPOINT)
+    fun calculateRanking(
+        @RequestParam userId: Long,
+        @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) startDate: LocalDate,
+        @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) endDate: LocalDate,
+    ): RankingOutputDTO
 
     @ApiOperation("Perform calculation for given time period and store results in Excel sheet")
     @GetMapping("$ENDPOINT/excel", produces = [MediaType.APPLICATION_OCTET_STREAM_VALUE])
@@ -32,5 +34,13 @@ interface RankingApi {
         @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) startDate: LocalDate,
         @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) endDate: LocalDate,
     ): ResponseEntity<ByteArrayResource>
+
+    @ApiOperation("Perform calculation for given time period and store results in Access temporary table")
+    @PostMapping("$ENDPOINT/access")
+    fun calculateRankingAndSaveToAccess(
+        @RequestParam userId: Long,
+        @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) startDate: LocalDate,
+        @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) endDate: LocalDate,
+    )
 
 }

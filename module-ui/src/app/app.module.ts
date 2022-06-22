@@ -3,20 +3,22 @@ import { BrowserModule } from '@angular/platform-browser';
 import { HTTP_INTERCEPTORS, HttpClientModule } from "@angular/common/http";
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { RouterModule } from "@angular/router";
+import { OverlayContainer } from "@angular/cdk/overlay";
 import { ApiModule, BASE_PATH } from '@cpm/api';
 
 import { SharedModule } from "@common/shared-module";
 import { AppComponent } from './app.component';
 import { AppMainNavigationWrapperComponent } from "./app-main-navigation-wrapper/app-main-navigation-wrapper.component";
-import { ErrorSnackbarComponent } from "./common-service/error-snackbar/error-snackbar.component";
+import { SnackbarPopupComponent } from "./common-service/snackbar-popup/snackbar-popup.component";
 import { GlobalErrorInterceptor } from "./common-service/global-error.interceptor";
+import { ThemeService } from "./theme/theme.service";
 import { routes } from "./app.routing.module";
 
 @NgModule({
   declarations: [
     AppComponent,
     AppMainNavigationWrapperComponent,
-    ErrorSnackbarComponent,
+    SnackbarPopupComponent,
   ],
   imports: [
     ApiModule,
@@ -28,6 +30,7 @@ import { routes } from "./app.routing.module";
     SharedModule,
   ],
   providers: [
+    ThemeService,
     {
       provide: BASE_PATH,
       useValue: '.',
@@ -40,4 +43,10 @@ import { routes } from "./app.routing.module";
   ],
   bootstrap: [AppComponent],
 })
-export class AppModule { }
+export class AppModule {
+  constructor(overlayContainer: OverlayContainer, themeService: ThemeService) {
+    themeService.$currentTheme.subscribe(theme =>
+      overlayContainer.getContainerElement().classList.value = `cdk-overlay-container ${theme}`
+    );
+  }
+}

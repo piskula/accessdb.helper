@@ -1,16 +1,13 @@
 import { HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from "@angular/common/http";
 import { Injectable } from "@angular/core";
-import { MatSnackBar } from "@angular/material/snack-bar";
 import { catchError, EMPTY, Observable, throwError } from "rxjs";
-import { ErrorSnackbarComponent } from "./error-snackbar/error-snackbar.component";
+import { SnackbarPopupService } from "./snackbar-popup.service";
 
 @Injectable()
 export class GlobalErrorInterceptor implements HttpInterceptor {
 
-  private MAX_ERROR_SNACK_DURATION_SECONDS = 15;
-
   constructor(
-    private snackBar: MatSnackBar,
+    private snackBarPopusService: SnackbarPopupService,
   ) {
   }
 
@@ -19,12 +16,12 @@ export class GlobalErrorInterceptor implements HttpInterceptor {
       catchError(err => {
         if (err.status === 422 && err.error?.type) {
           const error = err.error as ErrorDTO;
-          this.snackBar.openFromComponent(ErrorSnackbarComponent, {
-            duration: this.MAX_ERROR_SNACK_DURATION_SECONDS * 1000,
-            data: error,
-          });
+          this.snackBarPopusService.createErrorPopup(error.message, error.detailMessages);
           return EMPTY;
         } else {
+          this.snackBarPopusService.createErrorPopup(
+            `HTTP ${err.status} Internal Server Error`,
+            ['We are unable to provide more details right now 😔', 'Please, check the server log.']);
           return throwError(err);
         }
       })
@@ -34,7 +31,7 @@ export class GlobalErrorInterceptor implements HttpInterceptor {
 }
 
 export interface ErrorDTO {
-  type: String,
-  message: String,
-  detailMessages: Array<String>;
+  type: string,
+  message: string,
+  detailMessages: Array<string>;
 }

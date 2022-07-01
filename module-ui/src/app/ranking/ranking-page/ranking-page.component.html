@@ -14,6 +14,7 @@
                            placeholder="Pick one"
                            aria-label="Number"
                            matInput
+                           autofocus
                            [formControl]="userFilter"
                            [matAutocomplete]="auto">
                     <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayUserFn">

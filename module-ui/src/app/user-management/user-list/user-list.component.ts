@@ -3,8 +3,20 @@ import { MatSort } from "@angular/material/sort";
 import { MatPaginator } from "@angular/material/paginator";
 import { MatDialog } from "@angular/material/dialog";
 import { UserDTO, UserManagementService } from '@cpm/api'
-import { catchError, map, merge, of, startWith, switchMap, tap } from "rxjs";
+import {
+  catchError,
+  combineLatest,
+  debounceTime,
+  distinctUntilChanged,
+  map,
+  merge,
+  of,
+  startWith,
+  switchMap,
+  tap
+} from "rxjs";
 import { UserDividersDialogComponent } from "../user-dividers-dialog/user-dividers-dialog.component";
+import {FormBuilder} from "@angular/forms";
 
 @Component({
   selector: 'app-user-list',
@@ -21,27 +33,37 @@ export class UserListComponent implements AfterViewInit {
   isRateLimitReached = false;
 
   @ViewChild(MatPaginator) paginator: MatPaginator;
-  @ViewChild(MatSort) sort: MatSort;
+  @ViewChild(MatSort) sort: MatSort
+
+  searchInput = this.formBuilder.control('');
 
   constructor(
     private userService: UserManagementService,
     private dialog: MatDialog,
+    private formBuilder: FormBuilder,
   ) {
   }
 
   ngAfterViewInit() {
-    // this.exampleDatabase = new ExampleHttpDatabase(this._httpClient);
-
     // If the user changes the sort order, reset back to the first page.
     this.sort.sortChange.subscribe(() => (this.paginator.pageIndex = 0));
 
-    merge(this.sort.sortChange, this.paginator.page.pipe(tap(event => this.pageSize = event.pageSize)))
-      .pipe(
-        startWith({}),
-        switchMap(() => {
+    combineLatest([
+      this.searchInput.valueChanges.pipe(
+        debounceTime(400),
+        distinctUntilChanged(),
+        startWith(''),
+      ),
+      merge(
+        this.sort.sortChange,
+        this.paginator.page.pipe(tap(event => this.pageSize = event.pageSize)),
+      ).pipe(startWith({})),
+    ]).pipe(
+        switchMap(([searchKey, _]) => {
           this.isLoadingResults = true;
           return this.userService.retrievePage(
             this.paginator.pageIndex,
+            searchKey,
             this.pageSize,
             this.sort.active ? [`${this.sort.active},${this.sort.direction}`] : [],
           ).pipe(catchError(() => of(null)));

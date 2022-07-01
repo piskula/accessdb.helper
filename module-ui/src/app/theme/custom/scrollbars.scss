@@ -1,0 +1,23 @@
+/* Works on Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: blue orange;
+}
+
+$sizeOfScroller: .1875rem;
+/* Works on Chrome, Edge, and Safari */
+*::-webkit-scrollbar {
+  width: .75rem;
+  cursor: grab;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--background);
+  border-radius: .75rem;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--font-color-secondary);
+  border-radius: calc(2 * $sizeOfScroller);
+  border: $sizeOfScroller solid var(--background);
+}

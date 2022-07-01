@@ -33,11 +33,17 @@ class GetUsers(
             )
         })
 
-    fun retrievePage(pageable: Pageable): Page<UserDetail> {
+    fun retrievePage(pageable: Pageable, searchKey: String?): Page<UserDetail> {
         var whereClause = "[id_pozicia] != 11"
         // MS Access sorting is broken when empty fields are considered
         for (field in pageable.sort.get().map { UserField.valueOf(it.property) }.filter { it.filterEmptyOnOrder }) {
             whereClause += " AND ${field.original} IS NOT NULL"
+        }
+        if (!searchKey.isNullOrBlank()) {
+            whereClause += " AND (" +
+                "${UserField.LastName.original} LIKE \"$searchKey%\" OR " +
+                "${UserField.FirstName.original} LIKE \"$searchKey%\"" +
+                ")"
         }
 
         val count = jdbcTemplate.query("""

@@ -21,9 +21,9 @@ table {
 
 .example-loading-shade {
   position: absolute;
-  top: 0;
+  top: calc(81px + 16px);
   left: 0;
-  bottom: 56px;
+  bottom: calc(56px + 16px);
   right: 0;
   background: rgba(0, 0, 0, 0.15);
   z-index: 1;
@@ -93,4 +93,9 @@ table {
 
 .fix-position {
   margin-top: -.125rem;
+}
+
+.search-input {
+  margin-bottom: 1rem;
+  min-width: 20rem;
 }

@@ -1,6 +1,15 @@
 <h2>User List</h2>
 <mat-card>
 
+    <mat-form-field appearance="fill" class="search-input">
+        <mat-label>Search names</mat-label>
+        <mat-icon matPrefix>search</mat-icon>
+        <input matInput type="text" [formControl]="searchInput" autofocus>
+        <button *ngIf="searchInput.value" matSuffix mat-icon-button aria-label="Clear" (click)="searchInput.setValue('')">
+            <mat-icon>close</mat-icon>
+        </button>
+    </mat-form-field>
+
     <div class="example-loading-shade"
          *ngIf="isLoadingResults || isRateLimitReached">
         <mat-spinner *ngIf="isLoadingResults"></mat-spinner>

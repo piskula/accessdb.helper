@@ -21,8 +21,8 @@ class UserController(
     override fun listAllSimple(): List<UserSimpleDTO> =
         getUsers.retrieveAll().toDto()
 
-    override fun retrievePage(pageable: Pageable): Page<UserDTO> =
-        getUsers.retrievePage(pageable).toDto()
+    override fun retrievePage(pageable: Pageable, searchKey: String?): Page<UserDTO> =
+        getUsers.retrievePage(pageable, searchKey).toDto()
 
     override fun retrieveSharesForUser(userId: Long): List<UserShareDTO> =
         getUserDividers.getForUser(userId)

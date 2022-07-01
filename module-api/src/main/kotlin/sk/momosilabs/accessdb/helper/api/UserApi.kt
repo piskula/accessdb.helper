@@ -8,6 +8,7 @@ import org.springframework.data.domain.Page
 import org.springframework.data.domain.Pageable
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
+import org.springframework.web.bind.annotation.RequestParam
 import sk.momosilabs.accessdb.helper.api.dto.user.UserDTO
 import sk.momosilabs.accessdb.helper.api.dto.user.UserShareDTO
 import sk.momosilabs.accessdb.helper.api.dto.user.UserSimpleDTO
@@ -30,7 +31,7 @@ interface UserApi {
         ApiImplicitParam(paramType = "query", name = "sort", dataType = "string", allowMultiple = true),
     )
     @GetMapping(ENDPOINT)
-    fun retrievePage(pageable: Pageable): Page<UserDTO>
+    fun retrievePage(pageable: Pageable, @RequestParam(required = false) searchKey: String? = null): Page<UserDTO>
 
     @ApiOperation("Retrieve dividers for user")
     @GetMapping("$ENDPOINT/dividers/forUser/{userId}")

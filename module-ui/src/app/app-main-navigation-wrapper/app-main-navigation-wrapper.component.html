@@ -1,25 +1,29 @@
-<mat-drawer-container class="example-container" autosize>
+<mat-sidenav-container class="docs-component-viewer-sidenav-container">
 
-    <mat-drawer #drawer class="example-sidenav" mode="side" opened>
-        <a routerLink="dashboard">
-            <img src="assets/logo.svg" alt="logo">
-        </a>
+    <!-- If on small screen, menu resides in drawer -->
+    <!-- use fixedToGap values when more important header is present -->
+    <mat-sidenav #sidenav class="docs-component-viewer-sidenav"
+                 *ngIf="(isScreenSmall$ | async)"
+                 [opened]="(isScreenSmall$ | async) === false"
+                 [mode]="(isScreenSmall$ | async) ? 'over' : 'side'"
+                 [fixedInViewport]="(isScreenSmall$ | async)"
+                 [fixedTopGap]="(isExtraScreenSmall$ | async) ? 0 : 0">
+        <main-navigation [params$]="params$"></main-navigation>
+    </mat-sidenav>
 
-        <mat-divider></mat-divider>
-
-        <mat-nav-list>
-            <a mat-list-item routerLink="dashboard"><mat-icon class="mr-3">dashboard</mat-icon>Dashboard</a>
-            <mat-divider></mat-divider>
-            <a mat-list-item routerLink="user-management"><mat-icon class="mr-3">person_search</mat-icon>User management</a>
-            <a mat-list-item><mat-icon class="mr-3">article</mat-icon>Agreement management</a>
-            <mat-divider></mat-divider>
-            <a mat-list-item routerLink="ranking"><mat-icon class="mr-3">insights</mat-icon>Ranking</a>
-        </mat-nav-list>
-    </mat-drawer>
-
-    <div class="example-sidenav-content">
-<!--        <button type="button" mat-button (click)="drawer.toggle()">Toggle sidenav</button>-->
-        <router-outlet></router-outlet>
+    <div class="docs-component-sidenav-content">
+        <main-header (toggleSidenav)="toggleSidenav(sidenav)"></main-header>
+        <div class="docs-component-sidenav-inner-content">
+            <main class="docs-component-sidenav-body-content">
+                <!-- If on large screen, menu resides to left of content -->
+                <main-navigation
+                        *ngIf="(isScreenSmall$ | async) === false"
+                        [params$]="params$">
+                </main-navigation>
+                <router-outlet></router-outlet>
+            </main>
+            <main-footer></main-footer>
+        </div>
     </div>
 
-</mat-drawer-container>
+</mat-sidenav-container>

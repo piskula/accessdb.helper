@@ -1,6 +1,6 @@
 @import "src/app/theme/theme";
 
-@import "src/app/theme/custom/scrollbars";
+//@import "src/app/theme/custom/scrollbars";
 @import "src/app/theme/custom/snackbars";
 @import "src/app/theme/custom/common-margins";
 
@@ -21,6 +21,9 @@ body {
   image-rendering: auto;
 }
 
+h1, h2 {
+  font-weight: 400;
+}
 
 .mat-tooltip.ranking-tooltip {
   font-size: .875rem !important;

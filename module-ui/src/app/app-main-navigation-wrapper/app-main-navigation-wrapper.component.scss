@@ -1,20 +1,107 @@
-$sideNavWidth: 15rem;
+@use '../theme/custom/constants';
 
-.example-container {
-  width: 100%;
-  height: 100%;
-}
-
-.example-sidenav-content {
+app-component-sidenav {
   display: flex;
-  //height: 100%;
-  width: 100%;
+  flex-direction: column;
+  overflow: auto;
+  flex: 1;
 }
 
-.example-sidenav {
-  min-width: $sideNavWidth;
+.docs-component-viewer-sidenav-container {
+  flex: 1;
+  box-sizing: border-box;
 }
 
-img {
-  max-width: $sideNavWidth;
+.docs-component-viewer-sidenav {
+  overflow: auto;
+}
+
+.docs-component-sidenav-inner-content {
+  display: flex;
+  flex-direction: row;
+}
+
+.mat-drawer {
+  &::-webkit-scrollbar {
+    height: .25rem;
+    width: .25rem;
+  }
+}
+
+.docs-component-viewer-nav {
+  position: sticky;
+  top: 0;
+
+  .docs-component-viewer-nav-content {
+    width: constants.$sidenav-width;
+    height: calc(100vh - 56px);
+    overflow: auto;
+
+    &::-webkit-scrollbar {
+      height: .25rem;
+      width: .25rem;
+    }
+  }
+}
+
+.docs-component-sidenav-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.docs-component-sidenav-inner-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.docs-component-sidenav-body-content {
+  display: flex;
+  flex: 1 1 auto;
+}
+
+div .mat-list-base {
+  padding-top: 0;
+}
+
+div.docs-component-viewer-nav-content .mat-nav-list .mat-list-item .mat-list-item-content {
+  padding-left: 1.5625rem;
+}
+
+@media (max-width: constants.$small-breakpoint-width) {
+  // Add specific rule to prevent default rule conflict
+  .docs-component-viewer-sidenav-container .docs-component-viewer-sidenav {
+    // position right above the content
+    z-index: 4;
+  }
+
+  .docs-component-viewer-nav {
+    position: relative;
+    top: 0;
+
+    .docs-component-viewer-nav-content {
+      box-sizing: border-box;
+      margin: 0;
+      max-height: initial;
+    }
+  }
+}
+
+@media (max-width: 720px) {
+  .docs-component-viewer-sidenav-container {
+    flex: 1 0 auto;
+  }
+
+  .docs-component-sidenav-body-content {
+    flex-direction: column;
+  }
+}
+
+.docs-component-viewer-nav-content {
+  border-right: 1px solid var(--divider);
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, .26);
+  }
 }

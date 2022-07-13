@@ -1,5 +1,12 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
 button {
   position: fixed;
   z-index: 101;
-  bottom: 0;
+  top: 1rem;
+  right: 2rem;
 }

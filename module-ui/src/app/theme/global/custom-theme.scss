@@ -26,6 +26,7 @@
   $background-lighter: mat.get-color-from-palette($primary-theme, if($is-dark-theme, darker, lighter));
   $app-bar: mat.get-color-from-palette($background-palette, app-bar);
   $hover: mat.get-color-from-palette($background-palette, hover);
+  $divider: mat.get-color-from-palette($foreground-palette, divider);
   $outline: mat.get-color-from-palette($foreground-palette, divider, if($is-dark-theme, 0.3, 0.12));
 
   --primary-color: #{$primary};
@@ -47,4 +48,5 @@
   --background: #{$background};
   --background-card: #{$background-card};
   --background-lighter: #{$background-lighter};
+  --divider: #{$divider};
 }

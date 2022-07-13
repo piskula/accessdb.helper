@@ -1,0 +1,53 @@
+@use '../../theme/custom/constants';
+
+.main-header {
+  display: flex;
+  align-items: center;
+
+  @media (max-width: constants.$small-breakpoint-width) {
+    padding-left: 0 !important;
+  }
+}
+
+h1 {
+  outline: none;
+
+  @media (max-width: constants.$small-breakpoint-width) {
+    padding: 1.5rem .5rem;
+    font-size: 1.25rem;
+  }
+}
+
+.sidenav-toggle {
+  padding: 0;
+  margin: .5rem;
+  min-width: 4rem;
+  display: none;
+
+  @media (max-width: constants.$small-breakpoint-width) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  mat-icon {
+    font-size: 30px;
+    height: 4rem;
+    width: 4rem;
+    line-height: 4rem;
+    color: var(--font-color-contrast);
+  }
+}
+
+.docs-primary-header {
+  padding-left: 1.25rem;
+  background: var(--primary-color);
+
+  h1 {
+    color: var(--font-color-contrast);
+    font-weight: 300;
+    margin: 0;
+    padding: 1.75rem .5rem;
+    font-size: 1.25rem;
+  }
+}

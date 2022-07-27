@@ -1,0 +1,4 @@
+// fix checkbox label falling off the screen rather then breaking into lines
+.mat-checkbox-label {
+  white-space: initial;
+}

@@ -1,7 +1,7 @@
 <h2>Ranking</h2>
 <mat-card>
 
-    <mat-stepper [linear]="true" #stepper>
+    <mat-stepper [linear]="true" #stepper orientation="vertical">
         <mat-step [stepControl]="userSelectGroup">
 
             <mat-spinner diameter="36" *ngIf="loadingUsers" matTooltip="Please, wait"></mat-spinner>
@@ -14,7 +14,6 @@
                            placeholder="Pick one"
                            aria-label="Number"
                            matInput
-                           autofocus
                            [formControl]="userFilter"
                            [matAutocomplete]="auto">
                     <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayUserFn">
@@ -67,6 +66,12 @@
                                     panelClass="example-month-picker">
                     </mat-datepicker>
                 </mat-form-field>
+
+                <p>
+                    <mat-checkbox formControlName="allowInconsistentData">
+                        Allow additional fetching of dividers out of current time scope
+                    </mat-checkbox>
+                </p>
 
                 <div>
                     <button mat-mini-fab matStepperPrevious class="mr-5">

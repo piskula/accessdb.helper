@@ -25,6 +25,7 @@ interface RankingApi {
         @RequestParam userId: Long,
         @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) startDate: LocalDate,
         @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) endDate: LocalDate,
+        @RequestParam(defaultValue = "true") onlyConsistentData: Boolean,
     ): RankingOutputDTO
 
     @ApiOperation("Perform calculation for given time period and store results in Excel sheet")
@@ -33,6 +34,7 @@ interface RankingApi {
         @RequestParam userId: Long,
         @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) startDate: LocalDate,
         @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) endDate: LocalDate,
+        @RequestParam(defaultValue = "true") onlyConsistentData: Boolean,
     ): ResponseEntity<ByteArrayResource>
 
     @ApiOperation("Perform calculation for given time period and store results in Access temporary table")
@@ -41,6 +43,7 @@ interface RankingApi {
         @RequestParam userId: Long,
         @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) startDate: LocalDate,
         @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) endDate: LocalDate,
+        @RequestParam(defaultValue = "true") onlyConsistentData: Boolean,
     )
 
 }

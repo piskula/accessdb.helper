@@ -34,7 +34,7 @@ app-component-sidenav {
 
   .docs-component-viewer-nav-content {
     width: constants.$sidenav-width;
-    height: calc(100vh - 56px);
+    height: calc(100vh - 0px);
     overflow: auto;
 
     &::-webkit-scrollbar {

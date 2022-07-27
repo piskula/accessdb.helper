@@ -19,7 +19,7 @@ class GlobalExceptionHandler : ResponseEntityExceptionHandler() {
     }
 
     @ExceptionHandler(ApplicationException::class)
-    fun handleApplicationException(exception: ApplicationException, request: WebRequest): ResponseEntity<ErrorDTO> {
+    fun handleApplicationException(exception: ApplicationException, /* request: WebRequest */): ResponseEntity<ErrorDTO> {
         val error = exception.toDto()
         exceptionLogger.error(error.toString(), exception)
 

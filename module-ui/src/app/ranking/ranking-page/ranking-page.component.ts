@@ -66,6 +66,7 @@ export class RankingPageComponent {
       tap(value => {
         if (typeof value !== 'string') {
           this.userId.setValue(value?.id);
+          this.stepper.next();
         } else {
           this.userId.setValue(null);
         }
@@ -82,6 +83,7 @@ export class RankingPageComponent {
     this.dateRangeGroup = this.formBuilder.group({
       dateFrom: [moment(), Validators.required],
       dateTo: [moment(), Validators.required],
+      allowInconsistentData: [false, Validators.required],
       hasSuccessfulResult: [false, Validators.requiredTrue],
     });
   }
@@ -120,6 +122,10 @@ export class RankingPageComponent {
     return (this.dateRangeGroup.get('dateTo')) as FormControl;
   }
 
+  get allowInconsistentData(): FormControl {
+    return (this.dateRangeGroup.get('allowInconsistentData')) as FormControl;
+  }
+
   performCalculation() {
     this.result = null;
     this.loadingResults = true;
@@ -129,8 +135,9 @@ export class RankingPageComponent {
       const userId: number = this.userSelectGroup.get('userId')!.value;
       const startDate: string = this.dateFrom.value.format('YYYY-MM-DD');
       const endDate: string = this.dateTo.value.format('YYYY-MM-DD');
+      const onlyConsistentData: boolean = !this.allowInconsistentData.value;
 
-      this.userRankingCalculatorService.calculateRanking(endDate, startDate, userId).pipe(
+      this.userRankingCalculatorService.calculateRanking(endDate, onlyConsistentData, startDate, userId).pipe(
         take(1),
         finalize(() => this.loadingResults = false),
       ).subscribe((res: RankingOutputDTO) => {
@@ -148,7 +155,7 @@ export class RankingPageComponent {
       const userId = this.userSelectGroup.get('userId')!.value;
       const startDate = this.dateFrom.value.format('YYYY-MM-DD');
       const endDate = this.dateTo.value.format('YYYY-MM-DD');
-      this.download(`/api/ranking/excel?userId=${userId}&startDate=${startDate}&endDate=${endDate}`, 'default.xlsx')
+      this.download(`/api/ranking/excel?userId=${userId}&startDate=${startDate}&endDate=${endDate}&onlyConsistentData=true`, 'default.xlsx')
         .pipe(
           take(1),
           finalize(() => this.loadingExcel = false),
@@ -164,7 +171,7 @@ export class RankingPageComponent {
       const startDate = this.dateFrom.value.format('YYYY-MM-DD');
       const endDate = this.dateTo.value.format('YYYY-MM-DD');
 
-      this.userRankingCalculatorService.calculateRankingAndSaveToAccess(endDate, startDate, userId).pipe(
+      this.userRankingCalculatorService.calculateRankingAndSaveToAccess(endDate, true, startDate, userId).pipe(
         take(1),
         finalize(() => this.loadingAccessSave = false),
       ).subscribe(() => {

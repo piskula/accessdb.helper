@@ -31,8 +31,9 @@ class RankingCalculatorService(
 
         val contracts = getContracts.getBetween(start = input.startDate, end = input.endDate)
         fillDividersIntoContracts(
-                contracts = contracts,
-                dividers = getUserDividers.retrieveAll(input.startDate, input.endDate),
+            contracts = contracts,
+            dividers = getUserDividers.retrieveAll(input.startDate, input.endDate),
+            onlyConsistentData = input.onlyConsistentData,
         )
         val contractsByUserId = contracts.groupBy { it.userId }
 
@@ -121,13 +122,21 @@ class RankingCalculatorService(
     private fun fillDividersIntoContracts(
         contracts: Collection<Contract>,
         dividers: Collection<UserShareTo>,
+        onlyConsistentData: Boolean,
     ) {
-        val dividersById = dividers.groupBy { it.id }
+        val dividersById = dividers.groupBy { it.id }.toMutableMap()
 
         val missingDividersIds = contracts.mapTo(HashSet()) { it.dividerId }
-                .minus(dividers.mapTo(HashSet()) { it.id })
-        if (missingDividersIds.isNotEmpty())
-            logger.error("There are dividers, that were not found within this time scope: $missingDividersIds")
+                .minus(dividersById.keys)
+
+        if (missingDividersIds.isNotEmpty()) {
+            logger.error("There are dividers, that were not found: $missingDividersIds")
+            if (!onlyConsistentData) {
+                dividersById.putAll(
+                    getUserDividers.retrieveSpecific(missingDividersIds).groupBy { it.id }
+                )
+            }
+        }
 
         // fill dividers info into every contract
         contracts.forEach { ctr ->
@@ -138,7 +147,7 @@ class RankingCalculatorService(
                 )
             } ?: throw DividerNotFound.build(
                 detailMessages = listOf(
-                    "Divider ID ${ctr.dividerId} has not been found in specified timespan for Contract ID ${ctr.id}.",
+                    "Divider ID ${ctr.dividerId} has not been found (in specified timespan) for Contract ID ${ctr.id}.",
                     "Maybe data are inconsistent and bonus dividers for user changed? \uD83E\uDD14",
                 )
             )

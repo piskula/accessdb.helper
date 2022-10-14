@@ -18,10 +18,10 @@ dependencies {
     implementation("net.sf.ucanaccess:ucanaccess:5.0.1")
 
     // make swagger documentation available
-    implementation("org.springdoc:springdoc-openapi-ui:1.6.8")
+    implementation("org.springdoc:springdoc-openapi-ui:1.6.11")
 
     // excel export
-    implementation("org.apache.poi:poi-ooxml:5.2.2")
+    implementation("org.apache.poi:poi-ooxml:5.2.3")
 
     testImplementation("org.springframework.boot:spring-boot-starter-test")
 }

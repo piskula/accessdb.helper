@@ -1,8 +1,8 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
-import {take, finalize, tap} from "rxjs";
+import { take, finalize, tap } from "rxjs";
 import { UserManagementService, UserDTO, UserShareDTO } from '@cpm/api';
-import {FormBuilder} from "@angular/forms";
+import { FormBuilder } from "@angular/forms";
 
 export interface UserDividersDialogData {
   user: UserDTO;
@@ -18,7 +18,7 @@ export class UserDividersDialogComponent implements OnInit {
   displayedColumns: string[] = ['user', 'lifeBonus', 'deathBonus'];
 
   isLoadingResults = true;
-  selectedShareForm = this.formBuilder.control(0);
+  selectedShareForm = this.formBuilder.nonNullable.control(0);
   shares: UserShareDTO[] = [];
   selectedShare: UserShareDTO;
 

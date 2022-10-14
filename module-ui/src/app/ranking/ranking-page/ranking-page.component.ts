@@ -1,5 +1,5 @@
 import { Component, ViewChild} from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from "@angular/forms";
+import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup, Validators } from "@angular/forms";
 import { HttpClient, HttpErrorResponse, HttpResponse } from "@angular/common/http";
 import { MatDatepicker } from "@angular/material/datepicker";
 import { MatStepper } from "@angular/material/stepper";
@@ -21,7 +21,7 @@ export class RankingPageComponent {
 
   loadingUsers = false;
   users: UserSimpleDTO[] = [];
-  userFilter = new FormControl();
+  userFilter = new UntypedFormControl();
   filteredUsers: Observable<UserSimpleDTO[]>;
 
   loadingResults = false;
@@ -29,12 +29,12 @@ export class RankingPageComponent {
   loadingAccessSave = false;
   result: RankingOutputDTO | null = null;
 
-  userSelectGroup: FormGroup;
-  dateRangeGroup: FormGroup;
+  userSelectGroup: UntypedFormGroup;
+  dateRangeGroup: UntypedFormGroup;
 
 
   constructor(
-    private formBuilder: FormBuilder,
+    private formBuilder: UntypedFormBuilder,
     private userRankingCalculatorService: UserRankingCalculatorService,
     private userManagementService: UserManagementService,
     private httpClient: HttpClient,
@@ -88,8 +88,8 @@ export class RankingPageComponent {
     });
   }
 
-  get userId(): FormControl {
-    return this.userSelectGroup.get('userId') as FormControl;
+  get userId(): UntypedFormControl {
+    return this.userSelectGroup.get('userId') as UntypedFormControl;
   }
 
   private _userSearch(key: string): UserSimpleDTO[] {
@@ -114,16 +114,16 @@ export class RankingPageComponent {
     datepicker.close();
   }
 
-  get dateFrom(): FormControl {
-    return (this.dateRangeGroup.get('dateFrom')) as FormControl;
+  get dateFrom(): UntypedFormControl {
+    return (this.dateRangeGroup.get('dateFrom')) as UntypedFormControl;
   }
 
-  get dateTo(): FormControl {
-    return (this.dateRangeGroup.get('dateTo')) as FormControl;
+  get dateTo(): UntypedFormControl {
+    return (this.dateRangeGroup.get('dateTo')) as UntypedFormControl;
   }
 
-  get allowInconsistentData(): FormControl {
-    return (this.dateRangeGroup.get('allowInconsistentData')) as FormControl;
+  get allowInconsistentData(): UntypedFormControl {
+    return (this.dateRangeGroup.get('allowInconsistentData')) as UntypedFormControl;
   }
 
   performCalculation() {

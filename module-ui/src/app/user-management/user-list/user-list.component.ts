@@ -16,7 +16,7 @@ import {
   tap
 } from "rxjs";
 import { UserDividersDialogComponent } from "../user-dividers-dialog/user-dividers-dialog.component";
-import {FormBuilder} from "@angular/forms";
+import { FormBuilder } from "@angular/forms";
 
 @Component({
   selector: 'app-user-list',
@@ -35,7 +35,7 @@ export class UserListComponent implements AfterViewInit {
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort
 
-  searchInput = this.formBuilder.control('');
+  searchInput = this.formBuilder.nonNullable.control('');
 
   constructor(
     private userService: UserManagementService,

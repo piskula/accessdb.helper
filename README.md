@@ -21,5 +21,3 @@ You can either override it directly there, or better set your environment variab
 #### Run
 To start the application you need to run `java -jar [YOUR_FILE]` where `[YOUR_FILE]` is path to the `JAR` file built
 in [section Build](#build).
-
-tmp comment #1

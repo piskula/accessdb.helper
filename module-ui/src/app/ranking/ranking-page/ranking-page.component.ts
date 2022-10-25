@@ -155,7 +155,8 @@ export class RankingPageComponent {
       const userId = this.userSelectGroup.get('userId')!.value;
       const startDate = this.dateFrom.value.format('YYYY-MM-DD');
       const endDate = this.dateTo.value.format('YYYY-MM-DD');
-      this.download(`/api/ranking/excel?userId=${userId}&startDate=${startDate}&endDate=${endDate}&onlyConsistentData=true`, 'default.xlsx')
+      const onlyConsistentData: boolean = !this.allowInconsistentData.value;
+      this.download(`/api/ranking/excel?userId=${userId}&startDate=${startDate}&endDate=${endDate}&onlyConsistentData=${onlyConsistentData}`, 'default.xlsx')
         .pipe(
           take(1),
           finalize(() => this.loadingExcel = false),
@@ -170,8 +171,9 @@ export class RankingPageComponent {
       const userId = this.userSelectGroup.get('userId')!.value;
       const startDate = this.dateFrom.value.format('YYYY-MM-DD');
       const endDate = this.dateTo.value.format('YYYY-MM-DD');
+      const onlyConsistentData: boolean = !this.allowInconsistentData.value;
 
-      this.userRankingCalculatorService.calculateRankingAndSaveToAccess(endDate, true, startDate, userId).pipe(
+      this.userRankingCalculatorService.calculateRankingAndSaveToAccess(endDate, onlyConsistentData, startDate, userId).pipe(
         take(1),
         finalize(() => this.loadingAccessSave = false),
       ).subscribe(() => {

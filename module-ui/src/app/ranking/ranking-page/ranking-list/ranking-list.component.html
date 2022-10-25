@@ -1,5 +1,6 @@
 <div class="example-table-container">
-<mat-table [dataSource]="result">
+<mat-table [dataSource]="dataSource" matSort matSortDisableClear
+           matSortActive="personalRanking" matSortDirection="desc" matSortStart="desc">
 
     <ng-container matColumnDef="nr">
         <mat-header-cell *matHeaderCellDef>Nr.</mat-header-cell>
@@ -23,7 +24,7 @@
         <mat-header-cell *matHeaderCellDef>Name</mat-header-cell>
         <mat-cell *matCellDef="let element">
             <app-user-display
-                    [user]="toUserSimple(element)"
+                    [user]="element.user"
                     [matTooltip]="element.level + ' - ' + element.levelName"
                     matTooltipClass="ranking-tooltip"
                     matTooltipPosition="right">
@@ -36,7 +37,7 @@
     </ng-container>
 
     <ng-container matColumnDef="overall">
-        <mat-header-cell *matHeaderCellDef class="justify-end">Overall</mat-header-cell>
+        <mat-header-cell *matHeaderCellDef class="justify-end" mat-sort-header="overall" arrowPosition="before">Overall</mat-header-cell>
         <mat-cell *matCellDef="let element" class="justify-end">
             <div>
             <span class="first-row">
@@ -54,7 +55,7 @@
     </ng-container>
 
     <ng-container matColumnDef="personalRanking">
-        <mat-header-cell *matHeaderCellDef class="justify-end">Personal ranking</mat-header-cell>
+        <mat-header-cell *matHeaderCellDef class="justify-end" mat-sort-header="personalRanking" arrowPosition="before">Personal ranking</mat-header-cell>
         <mat-cell *matCellDef="let element" class="justify-end">
             <div>
                 <span class="first-row" matTooltipClass="ranking-tooltip" matTooltipPosition="left"
@@ -71,7 +72,7 @@
     </ng-container>
 
     <ng-container matColumnDef="bonusFromChildrenLife">
-        <mat-header-cell *matHeaderCellDef class="justify-end">Bonus Life</mat-header-cell>
+        <mat-header-cell *matHeaderCellDef class="justify-end" mat-sort-header="bonusFromChildrenLife" arrowPosition="before">Bonus Life</mat-header-cell>
         <mat-cell *matCellDef="let element" class="justify-end">
             <span matTooltipClass="ranking-tooltip" matTooltipPosition="left"
                   [matTooltip]="element.bonusAgreementsLifeAmount ? ('From ' + element.bonusAgreementsLifeAmount + ' agreements') : ''">
@@ -85,7 +86,7 @@
     </ng-container>
 
     <ng-container matColumnDef="bonusFromChildrenDeath">
-        <mat-header-cell *matHeaderCellDef class="justify-end">Bonus Death</mat-header-cell>
+        <mat-header-cell *matHeaderCellDef class="justify-end" mat-sort-header="bonusFromChildrenDeath" arrowPosition="before">Bonus Death</mat-header-cell>
         <mat-cell *matCellDef="let element" class="justify-end">
             <span matTooltipClass="ranking-tooltip" matTooltipPosition="left"
                   [matTooltip]="element.bonusAgreementsDeathAmount ? ('From ' + element.bonusAgreementsDeathAmount + ' agreements') : ''">
@@ -124,6 +125,19 @@
 
     <ng-container matColumnDef="overallDeath-desc">
         <mat-header-cell *matHeaderCellDef class="justify-end">Death + Bonus death</mat-header-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="newClientsAmount">
+        <mat-header-cell *matHeaderCellDef mat-sort-header="newClientsAmount">New clients</mat-header-cell>
+        <mat-cell *matCellDef="let element">
+            <mat-chip-list class="ml-3" *ngIf="element.newClientsAmount">
+                <mat-chip color="primary" selected><mat-icon>person_add_alt_1</mat-icon>{{ element.newClientsAmount }}</mat-chip>
+            </mat-chip-list>
+        </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="newClientsAmount-desc">
+        <mat-header-cell *matHeaderCellDef></mat-header-cell>
     </ng-container>
 
     <mat-header-row *matHeaderRowDef="displayedColumns; sticky: true" class="first-header-row"></mat-header-row>

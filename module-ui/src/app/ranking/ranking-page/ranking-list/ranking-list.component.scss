@@ -32,6 +32,12 @@
   max-width: 7rem;
 }
 
+.mat-column-newClientsAmount,
+.mat-column-newClientsAmount-desc {
+  max-width: 6rem;
+  padding-left: .5rem;
+}
+
 .mat-column-personalRanking {
   font-weight: bold;
 }
@@ -54,6 +60,7 @@
 
   mat-header-cell {
     align-items: flex-end;
+    font-size: .8125rem;
   }
 }
 
@@ -63,5 +70,15 @@
 
   mat-header-cell {
     align-items: flex-start;
+  }
+}
+
+.mat-chip {
+  min-height: 1.5rem !important;
+  padding: 8px !important;
+
+  mat-icon {
+    font-size: 1.25rem;
+    margin-bottom: -0.125rem;
   }
 }

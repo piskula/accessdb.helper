@@ -5,4 +5,4 @@ cd $destinationFolder
 if ((Test-Path -Path accessdb_helper_new.jar -PathType Leaf)) {Move-Item accessdb_helper_new.jar accessdb_helper.jar -Force}
 
 $logFileName = (Get-Date -Format "o").substring(0,16) | ForEach-Object { $_ -replace "[T:-]", "_" }
-java -jar accessdb_helper.jar --logging.file.name="$destinationFolder\$logFileName.log"
+java -jar accessdb_helper.jar --server.port=8085 --logging.file.name="$destinationFolder\$logFileName.log"

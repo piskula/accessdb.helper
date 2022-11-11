@@ -10,6 +10,5 @@ data class UserDTO(
     val birthday: LocalDate?,
     val sex: UserSexDTO?,
     val company: Boolean,
-    val level: Double,
-    val levelName: String,
+    val level: UserLevelDTO,
 )

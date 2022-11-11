@@ -1,0 +1,39 @@
+:host {
+  display: flex;
+  align-items: center;
+}
+
+.mat-chip {
+  min-height: 1.5rem !important;
+  padding: 8px !important;
+}
+
+.level-100,
+.level-90 {
+  background-color: #4C0805 !important;
+  color: white !important;
+}
+.level-80 {
+  background-color: #600B04 !important;
+  color: white !important;
+}
+.level-75 {
+  background-color: #990F02 !important;
+  color: white !important;
+}
+.level-70 {
+  background-color: #A91B0D !important;
+  color: white !important;
+}
+.level-60 {
+  background-color: #D0312D !important;
+  color: white !important;
+}
+.level-55 {
+  background-color: #EF5350 !important;
+  color: white !important;
+}
+.level-50 {
+  background-color: #E57373 !important;
+  color: white !important;
+}

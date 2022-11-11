@@ -10,6 +10,5 @@ data class UserDetail(
     val birthday: LocalDate?,
     val sex: UserSex?,
     val isCompany: Boolean,
-    val level: Double,
-    val levelName: String,
+    val level: UserLevel,
 )

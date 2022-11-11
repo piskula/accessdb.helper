@@ -8,6 +8,7 @@ enum class UserField(val fieldName: String, val original: String, val filterEmpt
     Birthday("birthday", "[Dátum narodenia]", filterEmptyOnOrder = true),
     Sex("sex", "id_pohlavia"),
     Level("lvl", "Units"),
+    LevelId("lvlId", "id_pozicia"),
     LevelName("lvlName", "Pozicia");
 
     fun formatSelect(tableAlias: String? = null) =

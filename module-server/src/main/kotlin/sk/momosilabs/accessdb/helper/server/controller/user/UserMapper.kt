@@ -2,6 +2,7 @@ package sk.momosilabs.accessdb.helper.server.controller.user
 
 import org.springframework.data.domain.Page
 import sk.momosilabs.accessdb.helper.api.dto.user.UserDTO
+import sk.momosilabs.accessdb.helper.api.dto.user.UserLevelDTO
 import sk.momosilabs.accessdb.helper.api.dto.user.UserSexDTO
 import sk.momosilabs.accessdb.helper.api.dto.user.UserSimpleDTO
 import sk.momosilabs.accessdb.helper.server.entity.UserDetail
@@ -25,7 +26,6 @@ fun Page<UserDetail>.toDto() = map {
         birthday = it.birthday,
         sex = it.sex?.let { UserSexDTO.valueOf(it.name) },
         company = it.isCompany,
-        level = it.level,
-        levelName = it.levelName,
+        level = UserLevelDTO.valueOf(it.level.name),
     )
 }

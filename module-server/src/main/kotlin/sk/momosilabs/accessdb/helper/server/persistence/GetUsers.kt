@@ -12,7 +12,7 @@ import sk.momosilabs.accessdb.helper.server.entity.*
 
 @Service
 class GetUsers(
-        private val jdbcTemplate: JdbcTemplate,
+    private val jdbcTemplate: JdbcTemplate,
 ) {
 
     fun retrieveAll(): Collection<UserSimple> =
@@ -65,12 +65,12 @@ class GetUsers(
                 ${UserField.BirthLastName.formatSelect()},
                 ${UserField.Birthday.formatSelect()},
                 ${UserField.Sex.formatSelect()},
-                ${UserField.Level.formatSelect()},
-                ${UserField.LevelName.formatSelect()}
+                ${UserField.LevelId.formatSelect()}
             FROM (
                 SELECT TOP $pageSize * FROM (
-                    SELECT TOP ${pageable.offset + pageSize} * FROM Doklady
-                        LEFT JOIN Pozicie ON Doklady.id_pozicia = Pozicie.id_pozicia
+                    SELECT TOP ${pageable.offset + pageSize} Doklady.*, Pozicie.${UserField.Level.original}, Pozicie.${UserField.LevelName.original}
+                    FROM Doklady LEFT JOIN Pozicie
+                      ON Doklady.id_pozicia = Pozicie.id_pozicia
                     WHERE $whereClause
                     ORDER BY ${pageable.sortString()}
                 ) ORDER BY ${pageable.sortStringInverted()}
@@ -90,15 +90,25 @@ class GetUsers(
                     else -> null
                 },
                 isCompany = firstName.isFirstNameCompany(),
-                level = rs.getDouble(UserField.Level.fieldName),
-                levelName = rs.getString(UserField.LevelName.fieldName),
+                level = UserLevel.instantiate(rs.getLong(UserField.LevelId.fieldName)),
             )
         })
 
         return PageImpl(result, pageable, count)
     }
 
-    private fun Pageable.getSortOrders() = sort.get().toList().plus(object : Sort.Order(Direction.ASC, UserField.Id.name) { })
+    private fun Pageable.getSortOrders(): List<Sort.Order> {
+        val sorts = sort.get().toList().toMutableList()
+
+        // group levels by ID even when value is same
+        val levelIndex = sorts.indexOfFirst { it.property == UserField.Level.name }
+        if (levelIndex >= 0) {
+            sorts.add(levelIndex + 1, object : Sort.Order(Direction.ASC, UserField.LevelId.name) { })
+        }
+
+        return sorts.plus(object : Sort.Order(Direction.ASC, UserField.Id.name) { })
+    }
+
     private fun Pageable.sortString() =
         getSortOrders().joinToString(", ") { "${it.extractAttribute()} ${it.direction}" }
 

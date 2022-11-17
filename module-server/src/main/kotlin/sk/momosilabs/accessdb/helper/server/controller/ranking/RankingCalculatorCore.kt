@@ -5,16 +5,24 @@ import sk.momosilabs.accessdb.helper.server.model.UserNode
 import java.math.BigDecimal
 
 fun UserNode.performCalculation() {
-    val parentsById = this.getSortedListOfParents().associateBy { it.id }
 
-    // ranking calculation process
+    // we sum up personal in all cases
     personalRanking = getScoreSumLife().plus(getScoreSumNonLife())
 
-    contractsLife.propagateTo(parentsById) { parent, contractLife ->
-        parent.propagateLifeBonus(contractLife)
-    }
-    contractsNonLife.propagateTo(parentsById) { parent, contractNonLife ->
-        parent.propagateNonLifeBonus(contractNonLife)
+    if (level.isJunior() && parent != null) {
+        // we move their contracts to parent directly
+        parent.contractsLife = parent.contractsLife.plus(contractsLife)
+        parent.contractsNonLife = parent.contractsNonLife.plus(contractsNonLife)
+    } else {
+        // we propagate bonuses to parents
+        val parentsById = this.getSortedListOfParents().associateBy { it.id }
+
+        contractsLife.propagateTo(parentsById) { parent, contractLife ->
+            parent.propagateLifeBonus(contractLife)
+        }
+        contractsNonLife.propagateTo(parentsById) { parent, contractNonLife ->
+            parent.propagateNonLifeBonus(contractNonLife)
+        }
     }
 }
 

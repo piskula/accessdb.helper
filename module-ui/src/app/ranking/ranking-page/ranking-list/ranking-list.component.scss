@@ -82,3 +82,10 @@
     margin-bottom: -0.125rem;
   }
 }
+
+.junior {
+  mat-cell {
+    color: var(--font-color-secondary);
+    background-color: var(--background);
+  }
+}

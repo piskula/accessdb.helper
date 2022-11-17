@@ -27,6 +27,8 @@ enum class UserLevel(val id: Long, val position: Double) {
     FinancialInstitution(15L, 0.0),
     Supplier(16L, 0.0);
 
+    fun isJunior() = this == JuniorLvl1 || this == JuniorLvl2
+
     companion object {
 
         private val byId = UserLevel.values().associateBy { it.id }

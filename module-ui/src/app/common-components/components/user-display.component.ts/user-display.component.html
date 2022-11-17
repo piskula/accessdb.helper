@@ -1,1 +1,6 @@
-<mat-icon class="mr-5">{{ user.company ? 'factory' : 'person' }}</mat-icon>{{ user.lastName }} {{ user.firstName }}
+<span class="wrapper"
+      [matTooltip]="showLevel ? (levelTranslation + ' (' + levelNr + ')') : ''"
+      matTooltipClass="ranking-tooltip" matTooltipPosition="right">
+    <mat-icon class="pr-5">{{ user.company ? 'factory' : 'person' }}</mat-icon>
+    <span>{{ user.lastName }} {{ user.firstName }}</span>
+</span>

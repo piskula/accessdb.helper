@@ -67,6 +67,7 @@ class GetUserDividers(
               [Rozdelovace Doklady].${USER_SHARE_TO_ID.f()} AS shareToId,
               Doklady.${UserField.FirstName.original} AS firstName,
               Doklady.${UserField.LastName.original} AS lastName,
+              Doklady.${UserField.LevelId.original} AS level,
               [Rozdelovace Doklady].${PERCENTAGE_LIFE.f()} AS percentageLife,
               [Rozdelovace Doklady].${PERCENTAGE_DEATH.f()} AS percentageNonLife
             FROM Rozdelovace
@@ -85,6 +86,7 @@ class GetUserDividers(
                     firstName = firstName,
                     lastName = rs.getString("lastName"),
                     isCompany = firstName.isFirstNameCompany(),
+                    level = UserLevel.instantiate(rs.getLong("level")),
                 ),
                 sharePercentageLife = rs.getBigDecimal("percentageLife")
                     .divide(BigDecimal.TEN, 2, RoundingMode.HALF_UP),

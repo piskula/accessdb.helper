@@ -24,7 +24,7 @@
                 <ng-container matColumnDef="user">
                     <mat-header-cell *matHeaderCellDef>User</mat-header-cell>
                     <mat-cell *matCellDef="let share">
-                        <app-user-display [user]="share.user"></app-user-display>
+                        <app-user-display [user]="share.user" [showLevel]="true"></app-user-display>
                     </mat-cell>
                     <mat-footer-cell *matFooterCellDef></mat-footer-cell>
                 </ng-container>

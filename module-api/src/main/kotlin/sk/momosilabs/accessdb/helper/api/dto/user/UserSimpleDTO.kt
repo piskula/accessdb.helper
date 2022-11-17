@@ -5,4 +5,5 @@ data class UserSimpleDTO(
     val firstName: String,
     val lastName: String,
     val company: Boolean,
+    val level: UserLevelDTO,
 )

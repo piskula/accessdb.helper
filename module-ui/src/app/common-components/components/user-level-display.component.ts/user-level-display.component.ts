@@ -15,49 +15,47 @@ export class UserLevelDisplayComponent implements OnChanges {
   userLevel: UserDTO.LevelEnum;
 
   ngOnChanges(changes: SimpleChanges): void {
-    this.translation = this.userLevel.replace(/([A-Z])/g, ' $1').trim()
-    switch (this.userLevel) {
+    this.translation = UserLevelDisplayComponent.translateRole(this.userLevel)
+    this.value = UserLevelDisplayComponent.extractRoleNr(this.userLevel)
+  }
+
+  static translateRole(role: UserDTO.LevelEnum): string {
+    return role.replace(/([A-Z])/g, ' $1').trim();
+  }
+
+  static extractRoleNr(role: UserDTO.LevelEnum): number {
+    switch (role) {
       case UserDTO.LevelEnum.Central:
       case UserDTO.LevelEnum.CpmPfa:
       case UserDTO.LevelEnum.Michael:
-        this.value = 10.0;
-        break;
+        return 10.0;
       case UserDTO.LevelEnum.Associate:
       case UserDTO.LevelEnum.SeniorDirector:
-        this.value = 8.0;
-        break;
+        return 8.0;
       case UserDTO.LevelEnum.Director:
       case UserDTO.LevelEnum.ZR:
-        this.value = 7.5;
-        break;
+        return 7.5;
       case UserDTO.LevelEnum.SeniorManager:
-        this.value = 7.0;
-        break;
+        return 7.0;
       case UserDTO.LevelEnum.Manager:
       case UserDTO.LevelEnum.ExternalPartner:
       case UserDTO.LevelEnum.Twins:
-        this.value = 6.0;
-        break;
+        return 6.0;
       case UserDTO.LevelEnum.PersonalConsultant:
-        this.value = 5.5;
-        break;
+        return 5.5;
       case UserDTO.LevelEnum.SeniorConsultant:
-        this.value = 5.0;
-        break;
+        return 5.0;
       case UserDTO.LevelEnum.ManagingConsultant:
-        this.value = 4.5;
-        break;
+        return 4.5;
       case UserDTO.LevelEnum.Consultant:
-        this.value = 4.0;
-        break;
+        return 4.0;
       case UserDTO.LevelEnum.JuniorLvl2:
-        this.value = 2.0;
-        break;
+        return 2.0;
       case UserDTO.LevelEnum.JuniorLvl1:
-        this.value = 2.0;
-        break;
+        return 1.0;
+      default:
+        return 0.0;
     }
   }
-
 
 }

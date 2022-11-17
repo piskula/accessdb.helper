@@ -15,6 +15,7 @@ fun UserSimple.toDto() = UserSimpleDTO(
     firstName = firstName,
     lastName = lastName,
     company = isCompany,
+    level = UserLevelDTO.valueOf(level.name),
 )
 
 fun Page<UserDetail>.toDto() = map {

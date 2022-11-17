@@ -109,14 +109,13 @@ class RankingCalculatorService(
     }
 
     private fun User.generateNode(parent: UserNode?) = UserNode(
-            id = id,
-            firstName = firstName,
-            lastName = lastName,
-            level = level,
-            levelName = levelName,
-            treeDepth = parent?.treeDepth?.plus(1) ?: 0,
-            parent = parent,
-            isCompany = isCompany,
+        id = id,
+        firstName = firstName,
+        lastName = lastName,
+        level = level,
+        treeDepth = parent?.treeDepth?.plus(1) ?: 0,
+        parent = parent,
+        isCompany = isCompany,
     )
 
     private fun fillDividersIntoContracts(

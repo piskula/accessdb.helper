@@ -93,16 +93,20 @@ export class RankingPageComponent {
   }
 
   private _userSearch(key: string): UserSimpleDTO[] {
-    const filterValue = key.toLowerCase();
+    const filterValue = this.normalize(key.toLowerCase());
     return this.users.filter(user =>
-      `${user.firstName} ${user.lastName}`!.toLowerCase().startsWith(filterValue) ||
-      `${user.lastName} ${user.firstName}`!.toLowerCase().startsWith(filterValue) ||
+      this.normalize(`${user.firstName} ${user.lastName}`!.toLowerCase()).startsWith(filterValue) ||
+      this.normalize(`${user.lastName} ${user.firstName}`!.toLowerCase()).startsWith(filterValue) ||
       user.id!.toString() === filterValue
     ).slice(0, 20);
   }
 
+  private normalize(value: string): string {
+    return value.normalize("NFD").replace(/[\u0300-\u036f]/g, '');
+  }
+
   displayUserFn(user: UserSimpleDTO): string {
-    return user ? (user?.firstName + ' ' + user?.lastName) : '';
+    return user ? (user?.firstName + ' ' + user?.lastName).normalize('NFD') : '';
   }
 
   setMonthAndYear(normalizedMonthAndYear: Moment, datepicker: MatDatepicker<Moment>, isFrom: boolean) {

@@ -19,22 +19,24 @@ class GetUsers(
         jdbcTemplate.query("""
             SELECT ${UserField.Id.formatSelect()},
                 ${UserField.FirstName.formatSelect()},
-                ${UserField.LastName.formatSelect()}
+                ${UserField.LastName.formatSelect()},
+                ${UserField.LevelId.formatSelect()}
             FROM Doklady
-            WHERE [id_pozicia] != 11
+            WHERE [id_pozicia] != ${UserLevel.Client.id}
             ORDER BY ${UserField.Id.original} != 31, ${UserField.LastName.original}, ${UserField.FirstName.original};
         """.trimMargin(), RowMapper { rs, _ ->
-            val firstName = rs.getString("firstName")
+            val firstName = rs.getString(UserField.FirstName.fieldName)
             return@RowMapper UserSimple(
-                    id = rs.getLong("id"),
-                    firstName = firstName,
-                    lastName = rs.getString("lastName"),
-                    isCompany = firstName.isFirstNameCompany(),
+                id = rs.getLong("id"),
+                firstName = firstName,
+                lastName = rs.getString(UserField.LastName.fieldName),
+                isCompany = firstName.isFirstNameCompany(),
+                level =UserLevel.instantiate(rs.getLong(UserField.LevelId.fieldName)),
             )
         })
 
     fun retrievePage(pageable: Pageable, searchKey: String?): Page<UserDetail> {
-        var whereClause = "[id_pozicia] != 11"
+        var whereClause = "[id_pozicia] != ${UserLevel.Client.id}"
         // MS Access sorting is broken when empty fields are considered
         for (field in pageable.sort.get().map { UserField.valueOf(it.property) }.filter { it.filterEmptyOnOrder }) {
             whereClause += " AND ${field.original} IS NOT NULL"

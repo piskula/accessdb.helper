@@ -23,12 +23,7 @@
     <ng-container matColumnDef="name">
         <mat-header-cell *matHeaderCellDef>Name</mat-header-cell>
         <mat-cell *matCellDef="let element">
-            <app-user-display
-                    [user]="element.user"
-                    [matTooltip]="element.level + ' - ' + element.levelName"
-                    matTooltipClass="ranking-tooltip"
-                    matTooltipPosition="right">
-            </app-user-display>
+            <app-user-display [user]="element.user" [showLevel]="true"></app-user-display>
         </mat-cell>
     </ng-container>
 

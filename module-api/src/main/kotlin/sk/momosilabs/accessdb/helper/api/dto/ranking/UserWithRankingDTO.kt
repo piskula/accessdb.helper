@@ -5,8 +5,6 @@ import java.math.BigDecimal
 
 data class UserWithRankingDTO(
     val user: UserSimpleDTO,
-    val level: Double,
-    val levelName: String,
     val personalRanking: BigDecimal,
     val personalLife: BigDecimal,
     val personalDeath: BigDecimal,

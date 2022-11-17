@@ -1,6 +1,8 @@
 package sk.momosilabs.accessdb.helper.server.entity
 
-enum class UserLevel(private val id: Long, val position: Double) {
+import sk.momosilabs.accessdb.helper.server.utils.exception.ApplicationExceptionEnum.CannotFetchRoleOfUser
+
+enum class UserLevel(val id: Long, val position: Double) {
     Central(8L, 10.0),
     Associate(7L, 8.0),
     SeniorDirector(6L, 8.0),
@@ -29,7 +31,8 @@ enum class UserLevel(private val id: Long, val position: Double) {
 
         private val byId = UserLevel.values().associateBy { it.id }
 
-        fun instantiate(id: Long) = byId[id]!!
+        fun instantiate(id: Long) = byId[id]
+            ?: throw CannotFetchRoleOfUser.build(detailMessage = "Position id=$id")
 
     }
 

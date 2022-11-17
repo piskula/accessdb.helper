@@ -5,4 +5,5 @@ data class UserSimple(
     val firstName: String,
     val lastName: String,
     val isCompany: Boolean,
+    val level: UserLevel,
 )

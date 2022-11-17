@@ -4,7 +4,6 @@ data class User(
     val id: Long,
     val firstName: String,
     val lastName: String,
-    val level: Double,
-    val levelName: String,
+    val level: UserLevel,
     val isCompany: Boolean,
 )

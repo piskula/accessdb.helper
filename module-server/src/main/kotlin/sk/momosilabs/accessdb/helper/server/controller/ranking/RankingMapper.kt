@@ -2,6 +2,7 @@ package sk.momosilabs.accessdb.helper.server.controller.ranking
 
 import sk.momosilabs.accessdb.helper.api.dto.ranking.RankingOutputDTO
 import sk.momosilabs.accessdb.helper.api.dto.ranking.UserWithRankingDTO
+import sk.momosilabs.accessdb.helper.api.dto.user.UserLevelDTO
 import sk.momosilabs.accessdb.helper.api.dto.user.UserSimpleDTO
 import sk.momosilabs.accessdb.helper.server.model.UserNode
 
@@ -13,9 +14,8 @@ fun List<UserNode>.toDto() = RankingOutputDTO(
                 firstName = it.firstName,
                 lastName = it.lastName,
                 company = it.isCompany,
+                level = UserLevelDTO.valueOf(it.level.name),
             ),
-            level = it.level,
-            levelName = it.levelName,
             personalRanking = it.personalRanking,
             personalLife = it.getScoreSumLife(),
             personalDeath = it.getScoreSumNonLife(),

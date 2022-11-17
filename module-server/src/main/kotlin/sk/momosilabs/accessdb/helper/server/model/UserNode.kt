@@ -1,6 +1,7 @@
 package sk.momosilabs.accessdb.helper.server.model
 
 import sk.momosilabs.accessdb.helper.server.entity.Contract
+import sk.momosilabs.accessdb.helper.server.entity.UserLevel
 import java.math.BigDecimal
 
 data class UserNode(
@@ -8,8 +9,7 @@ data class UserNode(
     val firstName: String,
     val lastName: String,
     val isCompany: Boolean,
-    val level: Double,
-    val levelName: String,
+    val level: UserLevel,
 
         // structure
     val treeDepth: Int,

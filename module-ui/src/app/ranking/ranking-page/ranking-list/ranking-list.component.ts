@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, Input, OnChanges, SimpleChanges, ViewChild } from '@angular/core';
-import { UserWithRankingDTO } from '@cpm/api'
+import { UserWithRankingDTO, UserSimpleDTO } from '@cpm/api';
 import { MatSort } from "@angular/material/sort";
 import { MatTableDataSource } from "@angular/material/table";
 import { tap } from "rxjs";
@@ -10,6 +10,8 @@ import { tap } from "rxjs";
   styleUrls: ['./ranking-list.component.scss'],
 })
 export class RankingListComponent implements OnChanges, AfterViewInit {
+
+  LevelEnum = UserSimpleDTO.LevelEnum;
 
   displayedColumns: string[] = ['nr', 'id', 'name', 'overall', 'personalRanking', 'overallLife',
     'bonusFromChildrenLife', 'overallDeath', 'bonusFromChildrenDeath', 'newClientsAmount'];

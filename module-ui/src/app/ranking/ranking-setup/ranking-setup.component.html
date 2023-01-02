@@ -32,7 +32,7 @@
 
         <mat-form-field appearance="fill" class="mr-5">
             <mat-label>Month From</mat-label>
-            <input matInput [matDatepicker]="dpFrom" formControlName="dateFrom">
+            <input matInput [matDatepicker]="dpFrom" [max]="dateTo.value" formControlName="dateFrom">
             <mat-datepicker-toggle matSuffix [for]="dpFrom"></mat-datepicker-toggle>
             <mat-datepicker #dpFrom
                             startView="year"
@@ -43,7 +43,7 @@
 
         <mat-form-field appearance="fill">
             <mat-label>Month Until</mat-label>
-            <input matInput [matDatepicker]="dpTo" formControlName="dateTo">
+            <input matInput [matDatepicker]="dpTo" [min]="dateFrom.value" formControlName="dateTo">
             <mat-datepicker-toggle matSuffix [for]="dpTo"></mat-datepicker-toggle>
             <mat-datepicker #dpTo
                             startView="year"

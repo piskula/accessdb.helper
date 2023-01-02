@@ -1,117 +1,37 @@
 <h2>Ranking</h2>
 <mat-card>
 
-    <mat-stepper [linear]="true" #stepper orientation="vertical">
-        <mat-step [stepControl]="userSelectGroup">
+    <div *ngIf="loadingResults">
+        <mat-spinner diameter="36" matTooltip="Please, wait"></mat-spinner>
+    </div>
 
-            <mat-spinner diameter="36" *ngIf="loadingUsers" matTooltip="Please, wait"></mat-spinner>
-            <form *ngIf="!loadingUsers" [formGroup]="userSelectGroup" class="mt-5">
-                <ng-template matStepLabel>Please, select user</ng-template>
-                <mat-form-field appearance="fill" class="width-25">
-                    <mat-label>User Identifier</mat-label>
+    <ng-container *ngIf="result">
+        <app-ranking-list class="mt-5" [result]="result!.rankingList || []"></app-ranking-list>
+    </ng-container>
 
-                    <input type="text"
-                           placeholder="Pick one"
-                           aria-label="Number"
-                           matInput
-                           [formControl]="userFilter"
-                           [matAutocomplete]="auto">
-                    <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayUserFn">
-                        <ng-container *ngFor="let user of filteredUsers | async">
-                            <ng-container *ngIf="user.id === 31">
-                                <mat-optgroup label="Favorites">
-                                    <mat-option [value]="user">
-                                        <app-user-display [user]="user"></app-user-display>
-                                    </mat-option>
-                                </mat-optgroup>
-                            </ng-container>
+    <div class="mt-5">
+        <a mat-flat-button color="primary" [routerLink]="['/', 'app', 'ranking', 'setup']">
+            <mat-icon class="mr-3">replay</mat-icon>Reset
+        </a>
 
-                            <mat-option *ngIf="user.id !== 31" [value]="user">
-                                <app-user-display [user]="user"></app-user-display>
-                            </mat-option>
-                        </ng-container>
-                    </mat-autocomplete>
-                    <mat-hint *ngIf="userId.valid">User ID: [{{ userId.value }}]</mat-hint>
-                </mat-form-field>
+        <ng-container *ngIf="result">
+            <button class="float-right ml-3" mat-stroked-button color="warn"
+                    (click)="performCalculationAndStoreToAccess()" [disabled]="loadingAccessSave">
+                <mat-icon *ngIf="!loadingAccessSave" class="mr-3">system_update_alt</mat-icon>
+                <mat-spinner diameter="20" class="mr-3" *ngIf="loadingAccessSave"></mat-spinner>
+                Store to MS Access
+            </button>
 
-                <div>
-                    <button class="mt-5" mat-mini-fab color="primary" matStepperNext [disabled]="!userSelectGroup.valid">
-                        <mat-icon>chevron_right</mat-icon>
-                    </button>
-                </div>
-            </form>
-        </mat-step>
+            <button class="float-right ml-3" mat-stroked-button color="primary"
+                    (click)="performCalculationAndSaveToExcel()" [disabled]="loadingExcel">
+                <mat-icon *ngIf="!loadingExcel" class="mr-3">file_download</mat-icon>
+                <mat-spinner diameter="20" class="mr-3" *ngIf="loadingExcel"></mat-spinner>
+                Excel
+            </button>
 
-        <mat-step [stepControl]="dateRangeGroup" label="Select date range">
-
-            <form [formGroup]="dateRangeGroup" class="mt-5">
-                <mat-form-field appearance="fill" class="mr-5">
-                    <mat-label>Month From</mat-label>
-                    <input matInput [matDatepicker]="dpFrom" formControlName="dateFrom">
-                    <mat-datepicker-toggle matSuffix [for]="dpFrom"></mat-datepicker-toggle>
-                    <mat-datepicker #dpFrom
-                                    startView="year"
-                                    (monthSelected)="setMonthAndYear($event, dpFrom, true)"
-                                    panelClass="example-month-picker">
-                    </mat-datepicker>
-                </mat-form-field>
-
-                <mat-form-field appearance="fill">
-                    <mat-label>Month Until</mat-label>
-                    <input matInput [matDatepicker]="dpTo" formControlName="dateTo">
-                    <mat-datepicker-toggle matSuffix [for]="dpTo"></mat-datepicker-toggle>
-                    <mat-datepicker #dpTo
-                                    startView="year"
-                                    (monthSelected)="setMonthAndYear($event, dpTo, false)"
-                                    panelClass="example-month-picker">
-                    </mat-datepicker>
-                </mat-form-field>
-
-                <p>
-                    <mat-checkbox formControlName="allowInconsistentData">
-                        Allow additional fetching of dividers out of current time scope
-                    </mat-checkbox>
-                </p>
-
-                <div>
-                    <button mat-mini-fab matStepperPrevious class="mr-5">
-                        <mat-icon>chevron_left</mat-icon>
-                    </button>
-                    <button mat-mini-fab color="primary" matStepperNext (click)="performCalculation()"
-                            [disabled]="loadingResults || !dateFrom.valid || !dateTo.valid || dateTo.value < dateFrom.value">
-                        <mat-icon>{{ loadingResults ? 'timelapse' : 'chevron_right' }}</mat-icon>
-                    </button>
-                </div>
-            </form>
-        </mat-step>
-
-        <mat-step>
-            <ng-template matStepLabel>Ranking for selected user</ng-template>
-
-            <ng-container *ngIf="result">
-                <app-ranking-list class="mt-5" [result]="result!.rankingList || []"></app-ranking-list>
-            </ng-container>
-
-            <div class="mt-5">
-                <button mat-mini-fab matStepperPrevious class="mr-5">
-                    <mat-icon>chevron_left</mat-icon>
-                </button>
-                <button mat-flat-button color="primary" (click)="reset()"><mat-icon class="mr-3">delete</mat-icon>Reset</button>
-
-                <button class="float-right ml-3" mat-stroked-button color="warn"
-                        (click)="performCalculationAndStoreToAccess()" [disabled]="loadingAccessSave">
-                    <mat-icon *ngIf="!loadingAccessSave" class="mr-3">system_update_alt</mat-icon>
-                    <mat-spinner diameter="20" class="mr-3" *ngIf="loadingAccessSave"></mat-spinner>Store to MS Access
-                </button>
-                <button class="float-right ml-3" mat-stroked-button color="primary"
-                        (click)="performCalculationAndSaveToExcel()" [disabled]="loadingExcel">
-                    <mat-icon *ngIf="!loadingExcel" class="mr-3">file_download</mat-icon>
-                    <mat-spinner diameter="20" class="mr-3" *ngIf="loadingExcel"></mat-spinner>Excel
-                </button>
-                <button class="float-right ml-3" mat-stroked-button color="accent"><mat-icon class="mr-3">file_download</mat-icon>PDF</button>
-            </div>
-
-        </mat-step>
-    </mat-stepper>
-
+            <button class="float-right ml-3" mat-stroked-button color="accent">
+                <mat-icon class="mr-3">file_download</mat-icon>PDF
+            </button>
+        </ng-container>
+    </div>
 </mat-card>

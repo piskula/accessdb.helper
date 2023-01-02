@@ -1,0 +1,67 @@
+<h2>Ranking calculation setup</h2>
+<mat-card>
+    <mat-spinner diameter="36" *ngIf="loadingUsers" matTooltip="Please, wait"></mat-spinner>
+    <form *ngIf="!loadingUsers" [formGroup]="service.filterForm" class="mt-5">
+        <div>
+            <mat-form-field appearance="fill" class="width-25 mr-5">
+                <mat-label>User Identifier</mat-label>
+                <input type="text"
+                       placeholder="Pick one"
+                       aria-label="Number"
+                       matInput
+                       [formControl]="userFilter"
+                       [matAutocomplete]="auto">
+                <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayUserFn">
+                    <ng-container *ngFor="let user of filteredUsers | async">
+                        <ng-container *ngIf="user.id === 31">
+                            <mat-optgroup label="Favorites">
+                                <mat-option [value]="user">
+                                    <app-user-display [user]="user"></app-user-display>
+                                </mat-option>
+                            </mat-optgroup>
+                        </ng-container>
+
+                        <mat-option *ngIf="user.id !== 31" [value]="user">
+                            <app-user-display [user]="user"></app-user-display>
+                        </mat-option>
+                    </ng-container>
+                </mat-autocomplete>
+                <mat-hint *ngIf="userId.valid">User ID: [{{ userId.value }}]</mat-hint>
+            </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="fill" class="mr-5">
+            <mat-label>Month From</mat-label>
+            <input matInput [matDatepicker]="dpFrom" formControlName="dateFrom">
+            <mat-datepicker-toggle matSuffix [for]="dpFrom"></mat-datepicker-toggle>
+            <mat-datepicker #dpFrom
+                            startView="year"
+                            (monthSelected)="setMonthAndYear($event, dpFrom, true)"
+                            panelClass="example-month-picker">
+            </mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+            <mat-label>Month Until</mat-label>
+            <input matInput [matDatepicker]="dpTo" formControlName="dateTo">
+            <mat-datepicker-toggle matSuffix [for]="dpTo"></mat-datepicker-toggle>
+            <mat-datepicker #dpTo
+                            startView="year"
+                            (monthSelected)="setMonthAndYear($event, dpTo, false)"
+                            panelClass="example-month-picker">
+            </mat-datepicker>
+        </mat-form-field>
+
+        <p>
+            <mat-checkbox formControlName="allowInconsistentData">
+                Allow additional fetching of dividers out of current time scope
+            </mat-checkbox>
+        </p>
+
+        <button mat-flat-button color="primary" (click)="performCalculation()" type="submit"
+                [disabled]="!dateFrom.valid || !dateTo.valid || dateTo.value < dateFrom.value || !userId.valid">
+            Perform calculation
+        </button>
+    </form>
+
+</mat-card>

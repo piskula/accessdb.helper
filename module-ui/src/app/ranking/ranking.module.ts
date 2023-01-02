@@ -5,10 +5,12 @@ import { RouterModule } from '@angular/router';
 import { MomentDateAdapter, MAT_MOMENT_DATE_ADAPTER_OPTIONS } from "@angular/material-moment-adapter";
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from "@angular/material/core";
 
-import { SharedModule } from "@common/shared-module";
-import { RankingPageComponent } from "./ranking-page/ranking-page.component";
-import { RankingListComponent } from "./ranking-page/ranking-list/ranking-list.component";
+import { SharedModule } from '@common/shared-module';
+import { RankingPageComponent } from './ranking-page/ranking-page.component';
+import { RankingSetupComponent } from './ranking-setup/ranking-setup.component';
+import { RankingListComponent } from './ranking-page/ranking-list/ranking-list.component';
 import { routes } from './ranking-routing.module';
+import {RankingSetupService} from "./ranking-setup/ranking-setup.service";
 
 export const MY_FORMATS = {
   parse: {
@@ -25,6 +27,7 @@ export const MY_FORMATS = {
 @NgModule({
   declarations: [
     RankingPageComponent,
+    RankingSetupComponent,
     RankingListComponent,
   ],
   imports: [
@@ -41,6 +44,7 @@ export const MY_FORMATS = {
       deps: [MAT_DATE_LOCALE, MAT_MOMENT_DATE_ADAPTER_OPTIONS],
     },
     {provide: MAT_DATE_FORMATS, useValue: MY_FORMATS},
+    RankingSetupService,
   ]
 })
 export class RankingModule {

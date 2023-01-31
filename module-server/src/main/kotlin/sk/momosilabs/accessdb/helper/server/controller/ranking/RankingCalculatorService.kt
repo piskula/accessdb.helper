@@ -59,7 +59,10 @@ class RankingCalculatorService(
         }
 
         logger.info("calculateRanking finished")
-        return allUsersCollection.filter { !it.isResultWiseEmpty() }.sortedByDescending { it.personalRanking }
+        return allUsersCollection
+            .filter { it.isResultWiseImportant() }
+            .filter { it.level.isNotJunior() }
+            .sortedByDescending { it.personalRanking }
     }
 
 

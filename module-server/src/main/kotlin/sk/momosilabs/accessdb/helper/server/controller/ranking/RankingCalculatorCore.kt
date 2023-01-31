@@ -1,6 +1,7 @@
 package sk.momosilabs.accessdb.helper.server.controller.ranking
 
 import sk.momosilabs.accessdb.helper.server.entity.Contract
+import sk.momosilabs.accessdb.helper.server.entity.UserLevel
 import sk.momosilabs.accessdb.helper.server.model.UserNode
 import java.math.BigDecimal
 
@@ -18,10 +19,12 @@ fun UserNode.performCalculation() {
         val parentsById = this.getSortedListOfParents().associateBy { it.id }
 
         contractsLife.propagateTo(parentsById) { parent, contractLife ->
-            parent.propagateLifeBonus(contractLife)
+            if (parent.level.position > this.level.position && parent.level.position >= UserLevel.Manager.position)
+                parent.propagateLifeBonus(contractLife)
         }
         contractsNonLife.propagateTo(parentsById) { parent, contractNonLife ->
-            parent.propagateNonLifeBonus(contractNonLife)
+            if (parent.level.position > this.level.position && parent.level.position >= UserLevel.Manager.position)
+                parent.propagateNonLifeBonus(contractNonLife)
         }
     }
 }

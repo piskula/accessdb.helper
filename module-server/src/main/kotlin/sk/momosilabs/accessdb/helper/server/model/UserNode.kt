@@ -59,4 +59,6 @@ data class UserNode(
     fun isResultWiseEmpty() = contractsLife.isEmpty() && contractsNonLife.isEmpty()
         && bonusFromChildrenLifeContracts.isEmpty() && bonusFromChildrenNonLifeContracts.isEmpty()
 
+    fun isResultWiseImportant() = !isResultWiseEmpty()
+
 }
